@@ -1,0 +1,127 @@
+/* Event journal presentation aligned with the shared platform guide.
+   Keep overrides within this module; the seven platform colors live in styles.css. */
+.event-journal {
+  min-width: 0;
+  --event-radius: 20px;
+  --event-shadow: 0 6px 24px rgb(53 75 67 / 4%);
+  --event-warm: #F3EEDC;
+  --event-blue: #EAF0F2;
+  --event-selected-line: #B6C5AA;
+  --event-font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-family: var(--event-font);
+  color: var(--ink);
+  background: var(--paper);
+}
+.event-journal :is(button, input, textarea, select) { font-family: var(--event-font); }
+.event-journal .shell { max-width: 1200px; }
+.event-journal .header { min-height: 96px; }
+.event-journal .brand { letter-spacing: .035em; }
+.event-journal .header nav { gap: 24px; }
+.event-journal .nav-current { color: var(--green); }
+.event-journal :is(h1, h2, h3) { letter-spacing: .035em; }
+.event-journal .hero {
+  margin: 32px 0 28px;
+  padding: 32px 40px;
+  min-height: 270px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(120deg, var(--event-warm), var(--soft) 64%);
+}
+.event-journal .hero h1 { font-size: clamp(1.9rem, 3.5vw, 2.4rem); }
+.event-journal .hero-line { max-width: 400px; color: var(--muted); font-size: 1rem; }
+.event-journal .hero .primary { margin-top: 22px; }
+.event-journal .island { width: 33%; max-width: 310px; }
+.event-journal :is(.primary, .secondary) { border-radius: 12px; padding: 11px 20px; }
+.event-journal .primary { background: var(--green); border-color: var(--green); box-shadow: 0 3px 9px rgb(53 75 67 / 6%); }
+.event-journal .secondary { color: var(--green); background: var(--soft); border-color: var(--line); }
+.event-journal :is(.text-button, .card-bottom button) { border-radius: 8px; }
+.event-journal :is(.event-card, .form-card, .detail-section, .mood-jar-panel, dialog) {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--event-radius);
+  box-shadow: var(--event-shadow);
+}
+.event-journal .event-card { padding: 24px; }
+.event-journal .card-top { margin-bottom: 16px; }
+.event-journal .card-story { line-height: 1.85; }
+.event-journal .category-tag { background: var(--soft); color: var(--ink); border-radius: 8px; }
+.event-journal .event-card[data-category="親師溝通"] .category-tag { background: var(--event-warm); color: var(--ink); }
+.event-journal .event-card[data-category="教學互動"] .category-tag { background: var(--event-blue); color: var(--ink); }
+.event-journal .card-emotions span { background: var(--soft); }
+.event-journal .collection-head { margin-bottom: 20px; }
+.event-journal .record-count { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
+.event-journal :is(.filters button, .emotion-options span) { background: var(--white); border-color: var(--line); }
+.event-journal :is(.filters button[aria-pressed="true"], .emotion-options input:checked + span) {
+  background: var(--soft); border-color: var(--event-selected-line); color: var(--ink);
+}
+.event-journal .filters button[aria-pressed="true"]::before,
+.event-journal .emotion-options input:checked + span::before { content: "✓ "; }
+.event-journal :is(input, textarea, select) { background: var(--white); border-color: var(--line); border-radius: 12px; font-size: 1rem; }
+.event-journal :is(input, textarea, select):focus { border-color: var(--green); }
+.event-journal .emotion-options input:focus-visible + span,
+.event-journal :is(button, input, textarea, select, a):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.event-journal .aside-note { border: 1px solid var(--line); border-radius: var(--event-radius); background: var(--soft); }
+.event-journal .aside-note hr { border-color: var(--line); }
+.event-journal .custom-category { border: 1px solid var(--line); border-radius: 12px; }
+.event-journal .page-heading { margin: 24px 0 28px; }
+.event-journal .page-heading h1 { font-size: clamp(1.75rem, 3vw, 2rem); }
+.event-journal .page-heading .muted { max-width: 640px; }
+.event-journal :is(.form-card, .detail-section) { padding: 28px; }
+.event-journal .form-card h2 { margin-bottom: 24px; }
+.event-journal .notice { background: var(--event-warm); border-color: var(--line); border-radius: 12px; }
+.event-journal [aria-invalid="true"] { background: var(--event-warm); border-color: #9A7F5A; }
+.event-journal .quiet-delete { background: var(--white); color: #795F4E; border-color: #D9CFC3; }
+.event-journal .empty { border-color: var(--line); background: var(--white); border-radius: var(--event-radius); }
+.event-journal .mood-jar-panel { grid-template-columns: minmax(0, 1fr) minmax(240px, .8fr); padding: 28px 32px; margin-bottom: 32px; }
+.event-journal .mood-jar-copy .muted { max-width: 340px; font-size: 1rem; }
+.event-journal .mood-jar-summary { text-align: center; margin-bottom: 16px; }
+.event-journal .mood-jar-vessel {
+  max-width: 260px;
+  margin-inline: auto;
+  min-height: 164px;
+  border-color: var(--event-selected-line);
+  border-radius: 26px 26px 38px 38px;
+  background: linear-gradient(180deg, var(--white), var(--soft));
+}
+.event-journal .mood-jar-vessel::before { border-color: var(--event-selected-line); background: var(--soft); }
+.event-journal .mood-jar-vessel.is-empty::after { color: var(--muted); }
+.event-journal .mood-jar-legend { justify-content: center; }
+.event-journal .form-aside .mood-jar-panel { grid-template-columns: 1fr; padding: 20px; margin: 0; }
+.event-journal .form-aside .mood-jar-copy h2 { font-size: 1.125rem; }
+.event-journal .form-aside .mood-jar-vessel { min-height: 144px; }
+.event-journal .dialog-inner { padding: 28px; }
+.event-journal dialog::backdrop { background: rgb(53 75 67 / 35%); backdrop-filter: blur(3px); }
+.event-journal .toast { background: var(--ink); border-radius: 12px; }
+/* Hover is an enhancement; checked states, labels and keyboard focus remain visible. */
+@media (hover: hover) {
+  .event-journal .primary:hover { background: #49674C; }
+  .event-journal .secondary:hover { background: var(--line); }
+  .event-journal :is(.text-button, .card-bottom button):hover { background: var(--soft); }
+  .event-journal .quiet-delete:hover { background: var(--event-warm); }
+}
+@media (max-width: 1000px) {
+  .event-journal .hero { padding: 28px; }
+  .event-journal .mood-jar-panel { padding: 24px; }
+}
+@media (max-width: 760px) {
+  .event-journal .header { min-height: 84px; }
+  .event-journal .header nav { gap: 14px; }
+  .event-journal .hero { margin-top: 24px; padding: 24px; min-height: 0; }
+  .event-journal .mood-jar-panel { grid-template-columns: minmax(0, 1fr) minmax(210px, .8fr); }
+  .event-journal .form-aside .mood-jar-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .event-journal .header { flex-wrap: wrap; gap: 4px 12px; padding-block: 14px; }
+  .event-journal .header nav { margin-left: auto; gap: 12px; }
+  .event-journal .hero { padding: 24px 20px; border-radius: var(--event-radius); margin-bottom: 24px; }
+  .event-journal .hero h1 { font-size: 1.9rem; }
+  .event-journal .hero .primary { width: 100%; }
+  .event-journal .mood-jar-panel { grid-template-columns: 1fr; padding: 22px 20px; gap: 22px; margin-bottom: 28px; }
+  .event-journal .mood-jar-vessel { width: 100%; }
+  .event-journal :is(.form-card, .detail-section) { padding: 24px 20px; }
+  .event-journal .event-card { padding: 22px; }
+  .event-journal .collection-head { flex-wrap: wrap; }
+  .event-journal .collection-actions { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+  .event-journal .dialog-inner { padding: 24px 20px; }
+  .event-journal .form-aside .mood-jar-panel { margin: 0; }
+}

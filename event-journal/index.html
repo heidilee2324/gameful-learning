@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F9F3">
+<meta name="description" content="師在不容易・事件拾光。依自己的步調，記錄校園事件，整理心情與教學中的每一步。">
+<title>事件拾光｜師在不容易</title>
+<link rel="icon" href="./assets/leaf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./event-journal.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body class="event-journal">
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="shell">
+<header class="header">
+<button class="brand" data-action="home" aria-label="師在不容易，返回事件列表"><img src="./assets/leaf.svg" alt="" width="42" height="42"><span>師在不容易<small>新手教師支持與教學共創平台</small></span></button>
+<nav aria-label="主要導覽"><span class="nav-current">事件整理</span><button class="text-button" id="help-open">使用說明</button></nav>
+</header>
+<main id="main" tabindex="-1">
+<div id="storage-warning" class="notice" role="alert" hidden></div>
+<section id="list-view" aria-labelledby="list-title">
+<div class="hero">
+<div class="hero-copy"><p class="eyebrow">心情紀錄與回饋收藏</p><h1 id="list-title" tabindex="-1">事件拾光</h1><p class="hero-line">記下校園片刻，依自己的步調回看與整理。</p><button class="primary" data-action="new"><span aria-hidden="true">＋</span> 記下一件事</button></div>
+<img class="island" src="./assets/island.svg" alt="" width="400" height="255">
+</div>
+<section class="mood-jar-panel" aria-labelledby="mood-jar-title">
+<div class="mood-jar-copy"><p class="eyebrow">留一點位置給感受</p><h2 id="mood-jar-title">我的心情罐</h2><p class="muted">每個事件共用這一罐，收藏你記下的每一種心情。</p></div>
+<div class="mood-jar" id="mood-jar-home" aria-label="共用心情罐"></div>
+</section>
+<div class="collection-head"><div><p class="eyebrow">留在這裡，隨時回看</p><h2>我的事件手帳</h2></div><div class="collection-actions"><button class="text-button" id="trash-open">最近刪除 <span id="trash-count">0</span></button><button class="text-button export-button" id="export">匯出我的紀錄</button></div></div>
+<div class="toolbar"><p class="record-count">我的紀錄 <span id="own-count">0</span></p><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="搜尋事件或心情" aria-label="搜尋事件或心情"></label></div>
+<div class="filters" role="group" aria-label="依事件分類篩選" id="filters"></div>
+<div class="result-info"><p id="result-count" aria-live="polite"></p></div>
+<div class="cards" id="cards"></div>
+<div class="empty" id="empty" hidden><img src="./assets/leaf.svg" alt="" width="52" height="52"><h3 id="empty-title">每一件小事，都值得被好好安放</h3><p id="empty-copy">從今天的一個片刻開始，不需要一次寫得完整。</p><button class="primary" data-action="new">寫下第一筆紀錄</button></div>
+<div class="gentle-note"><span class="note-leaf" aria-hidden="true">❧</span><p>不急著找到答案。<br class="mobile-break">願這裡能讓你先安放經過，再慢慢看見成長。</p></div>
+</section>
+<section id="form-view" hidden aria-labelledby="form-title">
+<button class="text-button back-button" data-action="home">返回事件列表</button>
+<div class="page-heading"><p class="eyebrow">依自己的步調，好好記下來</p><h1 id="form-title" tabindex="-1">記下一件事</h1><p class="muted">先記下發生的事，感受與反思可以之後再補。標示「必填」的欄位請先完成。</p></div>
+<div class="editor-layout">
+<form id="event-form" novalidate>
+<section class="form-card"><h2><span class="section-mark" aria-hidden="true">葉</span>事件的輪廓</h2>
+<label for="title">事件標題 <span class="required">必填</span></label><input id="title" name="title" maxlength="80" placeholder="給這個片刻取一個名字" required aria-describedby="title-error"><p class="field-error" id="title-error" hidden></p>
+<div class="form-row"><div><label for="date">發生日期 <span class="required">必填</span></label><input id="date" name="date" type="date" required aria-describedby="date-error"><p class="field-error" id="date-error" hidden></p></div><div><label for="category">事件分類 <span class="required">必填</span></label><div class="select-wrap"><select id="category" name="category" required aria-describedby="category-error"></select></div><p class="field-error" id="category-error" hidden></p></div></div>
+<div id="custom-category-group" class="custom-category" hidden><label for="custom-category">自行輸入分類 <span class="required">必填</span></label><p id="custom-category-hint" class="field-help">輸入適合這件事的分類，例如「行政事務」或「自我照顧」，最多 40 個字。</p><input id="custom-category" name="customCategory" maxlength="40" placeholder="請輸入分類名稱" disabled aria-describedby="custom-category-hint custom-category-error"><p class="field-error" id="custom-category-error" hidden></p></div>
+<label for="story">發生了什麼事 <span class="required">必填</span></label><p class="field-help" id="story-hint">可以從當時的情境、對話，或讓你在意的一個瞬間開始。</p><textarea id="story" name="story" rows="6" maxlength="12000" placeholder="今天，在教室裡……" required aria-describedby="story-hint story-error"></textarea><p class="field-error" id="story-error" hidden></p>
+</section>
+<section class="form-card"><h2><span class="section-mark" aria-hidden="true">心</span>留一點位置給感受</h2>
+<fieldset class="emotion-fieldset"><legend>當時的心情 <span class="optional">選填・可複選</span></legend><div class="emotion-options" id="emotion-options"></div></fieldset>
+<label for="feeling">我想多說一點 <span class="optional">選填</span></label><textarea id="feeling" name="feeling" rows="3" maxlength="6000" placeholder="那一刻，我的心情是……"></textarea>
+</section>
+<section class="form-card"><h2><span class="section-mark" aria-hidden="true">芽</span>帶著經驗，慢慢往前</h2>
+<label for="response">我的處理方式與結果 <span class="optional">選填</span></label><textarea id="response" name="response" rows="4" maxlength="6000" placeholder="我做了什麼？後來發生了什麼？"></textarea>
+<label for="reflection">留給下一次的自己 <span class="optional">選填</span></label><textarea id="reflection" name="reflection" rows="4" maxlength="6000" placeholder="下次想試試什麼？或是，我希望得到哪些支持？"></textarea>
+</section>
+<div class="form-actions"><p id="save-note">儲存在目前的瀏覽器，只有這台裝置可讀取。</p><div><button type="button" class="secondary" data-action="cancel">取消</button><button class="primary" type="submit" id="save-button">儲存紀錄</button></div></div><p class="notice" id="save-error" role="alert" hidden></p>
+</form>
+<aside class="form-aside"><div class="mood-jar-panel form-mood-jar-panel" aria-labelledby="form-mood-jar-title"><div class="mood-jar-copy"><p class="eyebrow">正在整理的心情</p><h2 id="form-mood-jar-title">我的心情罐</h2><p class="muted">選擇心情後，心情球會即時出現在共用罐子裡。</p></div><div class="mood-jar" id="mood-jar-form" aria-label="共用心情罐，即時預覽"></div></div><div class="aside-note"><img src="./assets/leaf.svg" alt="" width="42" height="42"><h3>不需要一次寫完</h3><p>先留下事件經過就好。當你準備好了，再回來補上感受與反思。</p></div></aside>
+</div>
+</section>
+<section id="detail-view" hidden aria-labelledby="detail-title">
+<button class="text-button back-button" data-action="home">返回事件列表</button>
+<div class="detail-heading"><div><p class="eyebrow">一段值得留下的教學片刻</p><h1 id="detail-title" tabindex="-1"></h1><div id="detail-meta" class="detail-meta"></div></div><div class="detail-actions"><button class="secondary" id="edit-event">編輯紀錄</button><button class="secondary quiet-delete" id="delete-event">刪除事件</button></div></div>
+<div id="detail-demo" class="notice" hidden>這是一筆虛構示範，供填寫參考，可直接編輯。</div>
+<div class="detail-layout"><div id="detail-content"></div><aside class="aside-note"><img src="./assets/leaf.svg" alt="" width="42" height="42"><h3>回望，也是一種照顧</h3><p>你已經為這段經驗留了位置。答案還沒出現，也沒有關係。</p><hr><p id="detail-updated"></p></aside></div>
+</section>
+</main>
+<footer><span>師在不容易 · 事件拾光</span><span>依自己的步調，留住每一步。</span></footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-inner"><p class="eyebrow">這是留給你的安靜角落</p><h2 id="help-title">如何使用事件拾光</h2><ol><li>選擇「記下一件事」，填入標題、日期、分類及經過；選擇「自行輸入」可填寫自己的分類。</li><li>心情、處理方式與反思皆可稍後補充。</li><li>儲存後，可以搜尋、依分類篩選，再回來編輯；回看事件時也能刪除，並從「最近刪除」復原。</li></ol><div class="notice">第一版提供文字紀錄。資料保存在目前瀏覽器，不會同步到其他裝置。建議定期匯出備份；清除網站資料會移除本機紀錄。請避免在共用裝置留下敏感內容。</div><p>「我的紀錄」內預放一筆標示「示範」的虛構紀錄，可直接編輯，也會一併匯出。</p><button class="primary" id="help-close">知道了</button></div></dialog>
+<dialog id="leave-dialog" aria-labelledby="leave-title"><div class="dialog-inner"><h2 id="leave-title">先把這個片刻留下來？</h2><p>內容尚未儲存。你可以繼續編輯，或放棄這次修改。</p><div class="dialog-actions"><button class="secondary" id="discard">放棄修改</button><button class="primary" id="keep-editing">繼續編輯</button></div></div></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"><div class="dialog-inner"><h2 id="delete-title">要刪除這筆事件嗎？</h2><p class="delete-target" id="delete-event-title"></p><p id="delete-description">事件會移到「最近刪除」，之後仍可復原。</p><p id="delete-error" class="notice" role="alert" hidden></p><div class="dialog-actions"><button class="secondary" id="delete-cancel">保留事件</button><button class="primary" id="delete-confirm">確認刪除</button></div></div></dialog>
+<dialog id="trash-dialog" aria-labelledby="trash-title"><div class="dialog-inner"><h2 id="trash-title">最近刪除</h2><p class="muted">需要時，可以把事件復原到「我的紀錄」。</p><div id="trash-list" class="trash-list"></div><p id="trash-empty" class="trash-empty" hidden>目前沒有已刪除的事件。</p><p id="trash-error" class="notice" role="alert" hidden></p><div class="dialog-actions"><button class="primary" id="trash-close">關閉</button></div></div></dialog>
+<noscript>請啟用 JavaScript，才能記錄與回顧事件。</noscript>
+</body></html>
