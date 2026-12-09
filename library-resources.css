@@ -1,0 +1,32 @@
+#teacher-library-home .tl-resources h2 { margin: 8px 0; font-size: clamp(24px, 4vw, 32px); }
+#teacher-library-home .tl-resources-note { font-size: 14px; }
+#teacher-library-home .tl-resources-questions,
+#teacher-library-home .tl-resources-cards { display: grid; gap: 16px; margin: 24px 0; }
+#teacher-library-home .tl-resources-questions details {
+  padding: 18px 20px;
+  border: 1px solid var(--tl-border);
+  border-radius: 16px;
+  background: var(--tl-white);
+  box-shadow: var(--tl-shadow);
+}
+#teacher-library-home .tl-resources-questions summary { cursor: pointer; font-weight: 700; }
+#teacher-library-home .tl-resources-questions summary:focus-visible {
+  outline: 2px solid var(--tl-green);
+  outline-offset: 4px;
+}
+#teacher-library-home .tl-resources-questions details[open] summary { margin-bottom: 12px; }
+#teacher-library-home .tl-resources-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+#teacher-library-home .tl-resources-download {
+  display: inline-block;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--tl-border);
+  border-radius: 10px;
+  background: var(--tl-soft);
+  color: var(--tl-ink);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+#teacher-library-home .tl-resources-download:hover { border-color: var(--tl-green); }
+#teacher-library-home .tl-resources-icon { flex: 0 0 auto; width: 20px; height: 20px; color: var(--tl-green); }

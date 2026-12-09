@@ -3,17 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>教師法律圖書館｜原書架版</title>
-  <style>
-    body { margin: 0; background: #fffdf7; padding: 12px 8px; }
-    #teacher-library-home { max-width: 1080px; margin-inline: auto; }
-    #teacher-library-home .tl-reference-mark {
-      display: inline-block; width: 16px; height: 16px; background: currentColor;
-      mask: var(--reference-mark) center / contain no-repeat;
-    }
-  </style>
+  <title>教師法律圖書館｜師在不容易</title>
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="investigation-guide.css">
+  <link rel="stylesheet" href="library-resources.css">
 </head>
-<body>
+<body class="teacher-library-page">
 <section id="teacher-library-home" lang="zh-Hant" aria-label="教師法律圖書館書架草圖">
   <header class="tl-header">
     <button type="button" class="tl-brand" data-home>
@@ -45,6 +40,104 @@
       </label>
       <button type="submit" class="tl-primary">查館藏</button>
     </form>
+    <section class="tl-guide" data-guide hidden aria-labelledby="guide-title">
+      <button type="button" class="tl-nav" data-guide-back>返回館藏列表</button>
+      <p class="tl-kicker">校事會議自保 · 情境閱讀</p>
+      <h2 id="guide-title" tabindex="-1">收到調查通知，我該怎麼準備？</h2>
+      <p>先看懂通知，再查法規，最後參考真實案例整理自己的資料。</p>
+      <p class="tl-guide-role" data-guide-role-label></p>
+      <nav class="tl-guide-jumps" aria-label="這本書的閱讀目錄">
+        <a href="#guide-procedure">看懂目前的程序</a>
+        <a href="#guide-law">查相關法律</a>
+        <a href="#guide-cases">案例與處理方式</a>
+      </nav>
+      <section class="tl-guide-section" aria-labelledby="guide-procedure">
+        <h3 id="guide-procedure" tabindex="-1">看懂目前的程序</h3>
+        <p>這一頁從「收到調查小組訪談通知」開始。先讀通知，確認自己受通知的身分及訪談事項。</p>
+        <ol class="tl-guide-steps">
+          <li><strong>閱讀通知</strong><span>核對調查原因、目的、時間、地點及不配合調查的效果。</span></li>
+          <li><strong>整理資料</strong><span>依通知事項整理事件日期、相關文件與待說明之處。</span></li>
+          <li><strong>準備訪談</strong><span>查閱輔佐人及訪談紀錄規定，再確認如何提供資料或陳述。</span></li>
+        </ol>
+        <p class="tl-guide-note">上面的整理順序是本館的閱讀建議。法定程序請接著查看下方條文。</p>
+      </section>
+      <section class="tl-guide-section" aria-labelledby="guide-law">
+        <h3 id="guide-law" tabindex="-1">查相關法律</h3>
+        <p class="tl-guide-note">法源核對日期為 2026 年 12 月 8 日。以下摘要依《高級中等以下學校教師解聘不續聘停聘或資遣辦法》整理。</p>
+        <p data-guide-role="">請依通知及身分判讀適用範圍。可用上方「適用身分」切換閱讀提示。</p>
+        <p data-guide-role="正式教師" hidden>正式教師請先確認通知所載事件及適用的調查程序。</p>
+        <p data-guide-role="代理教師" hidden>代理教師涉及解聘、不續聘或終局停聘時，第 61 條規定其調查程序準用本辦法。</p>
+        <p data-guide-role="實習教師" hidden>教育實習人員涉及免職、終止契約或終止運用關係時，第 61 條規定其調查程序準用本辦法。</p>
+        <div class="tl-guide-law-cards">
+          <article class="tl-entry"><h4>書面通知應寫什麼？</h4><p>第 19 條列出調查原因、目的、時間、地點與不配合的效果。</p></article>
+          <article class="tl-entry"><h4>可以有人陪同嗎？</h4><p>第 16 條容許當事人請至多兩名輔佐人偕同接受訪談。</p></article>
+          <article class="tl-entry"><h4>訪談如何留下紀錄？</h4><p>第 19 條規定由學校或調查小組全程錄音或錄影，受訪者不得自行錄製。</p></article>
+        </div>
+        <p><a class="tl-source" href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0060087" target="_blank" rel="noopener">至全國法規資料庫閱讀第 16、19、61 條及完整條文</a></p>
+      </section>
+      <section class="tl-guide-section" aria-labelledby="guide-cases">
+        <h3 id="guide-cases" tabindex="-1">閱讀真實案例與處理方式</h3>
+        <article class="tl-entry">
+          <p class="tl-kicker">公開刑事裁判 · 調查紀錄的證據評價</p>
+          <h4>法院如何比對校園調查紀錄與證詞？</h4>
+          <dl class="tl-guide-case">
+            <dt>事件背景</dt><dd>國中課堂事件中，學生受傷，教師被訴傷害。雙方對動作經過有不同說法。</dd>
+            <dt>處理經過</dt><dd>法院比對學生證詞、校內訪談紀錄、校事會議調查報告及其他資料。</dd>
+            <dt>裁判結果</dt><dd>二審認定證據不足以證明起訴犯行，駁回檢方上訴，維持無罪判決。</dd>
+            <dt>閱讀重點</dt><dd>可觀察法院如何檢視不同階段的陳述，以及資料能否相互支持。</dd>
+          </dl>
+          <p class="tl-guide-note">本案事件發生於民國 112 年，校事會議調查報告作成於 113 年。當前訪談程序請查上方現行法規。</p>
+          <p><a class="tl-source" href="https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=KSHM%2C115%2C%E4%B8%8A%E6%98%93%2C234%2C20260818%2C1" target="_blank" rel="noopener">司法院裁判書 · 高雄高分院 115 年度上易字第 234 號（115 年 8 月 18 日）</a></p>
+        </article>
+        <div class="tl-guide-preparation">
+          <h4>回到自己的情況，可以怎麼整理？</h4>
+          <p>以下是依本案閱讀重點延伸的整理建議。</p>
+          <ul>
+            <li>按日期寫下自己記得的經過，標出不確定或需要補充的部分。</li>
+            <li>將每個待說明事項與手邊相關文件對照，保留原始資料及日期。</li>
+            <li>把尚待確認的問題整理成清單，供訪談或諮詢時使用。</li>
+          </ul>
+        </div>
+      </section>
+      <button type="button" class="tl-nav" data-guide-back>返回館藏列表</button>
+    </section>
+    <section class="tl-resources" data-library-page="faq" hidden aria-labelledby="library-faq-title">
+      <button type="button" class="tl-nav" data-home>返回主題書架</button>
+      <h2 id="library-faq-title" tabindex="-1">教師常見問答</h2>
+      <p>從常見問題找到閱讀入口，點開問題就能查看說明。</p>
+      <div class="tl-resources-questions">
+        <details><summary>不知道法規名稱，可以怎麼找？</summary><p>在上方「查館藏」輸入遇到的情況，例如「調查通知」或「管教」，再依需要選擇適用身分。也可以從主題書架開始閱讀。</p><button type="button" class="tl-nav" data-home>回到書架查找</button></details>
+        <details><summary>收到調查通知，先看哪一頁？</summary><p>進入「校事會議自保」，找到「收到調查訪談通知，要準備什麼？」，點選「閱讀程序、法律與案例」，即可依序查看程序、法規及相關案例。</p><button type="button" class="tl-nav" data-library-shelf="校事會議自保">查看校事會議館藏</button></details>
+        <details><summary>正式、代理與實習教師的資料怎麼分？</summary><p>用上方「適用身分」篩選館藏，再讀各條目的適用範圍。情境閱讀頁也會依選擇的身分顯示提示。</p></details>
+        <details><summary>真實案例會提供哪些資訊？</summary><p>情境閱讀頁整理事件背景、處理經過、裁判結果及閱讀重點，並附司法院裁判書連結、案號與日期。頁面另列可用來整理自身資料的建議。</p><button type="button" class="tl-nav" data-library-shelf="校事會議自保">找到案例閱讀入口</button></details>
+        <details><summary>想找人協助，或想整理事件資料，可以去哪裡？</summary><p>「求助資源地圖」依需求整理法律諮詢與教師支持入口。「教師自保工具箱」提供事件時間線、文件整理及訪談準備範本。</p><div class="tl-resources-actions"><button type="button" class="tl-nav" data-library-panel="help">開啟求助資源地圖</button><button type="button" class="tl-nav" data-library-panel="tools">開啟教師自保工具箱</button></div></details>
+      </div>
+    </section>
+    <section class="tl-resources" data-library-page="help" hidden aria-labelledby="library-help-title">
+      <button type="button" class="tl-nav" data-home>返回主題書架</button>
+      <h2 id="library-help-title" tabindex="-1">求助資源地圖</h2>
+      <p>選擇現在需要的協助，找到可以接著走的方向。</p>
+      <p class="tl-resources-note">資源核對日期為 2026 年 12 月 10 日。各服務的申請方式與適用條件請以來源頁面為準。</p>
+      <div class="tl-resources-cards">
+        <article class="tl-entry"><h3>想先向律師釐清問題</h3><p>從法律扶助基金會的法律諮詢服務開始，依所在地及需求查看諮詢方式。</p><p><a class="tl-source" href="https://www.laf.org.tw/service-legal-des" target="_blank" rel="noopener">法扶法律諮詢服務說明</a></p><p><a class="tl-source" href="https://www.laf.org.tw/service-legal-advice" target="_blank" rel="noopener">法扶現場法律諮詢</a></p></article>
+        <article class="tl-entry"><h3>需要律師協助法律程序</h3><p>查看法律扶助基金會的申請方式與審查流程，再向分會確認所需資料。</p><p><a class="tl-source" href="https://www.laf.org.tw/service-app" target="_blank" rel="noopener">法扶律師申請方式</a></p></article>
+        <article class="tl-entry"><h3>校事調查期間想查法律諮詢資源</h3><p>相關作業要點列有地方政府辦理的教師法律諮詢機制。可向服務學校或所屬教育主管機關詢問當地窗口。</p><p class="tl-resources-note">適用對象與調查階段請詳讀作業要點。</p><p><a class="tl-source" href="https://edu.law.moe.gov.tw/LawContent.aspx?id=GL002420" target="_blank" rel="noopener">教育部教師法律諮詢作業要點</a></p><button type="button" class="tl-nav" data-library-shelf="法律協助">查館內法律協助資料</button></article>
+        <article class="tl-entry"><h3>想找工作壓力與情緒支持</h3><p>教育部主管學校的專任與代理教師，可查看教師諮商輔導支持體系。其他學校可向服務學校或教育主管機關詢問當地方案。</p><p><a class="tl-source" href="https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001997" target="_blank" rel="noopener">教育部教師諮商輔導支持體系</a></p><button type="button" class="tl-nav" data-breathe>前往支持空間</button></article>
+        <article class="tl-entry"><h3>收到措施，想了解申訴方向</h3><p>先依身分查看申訴與救濟館藏，核對措施種類與適用規定。</p><button type="button" class="tl-nav" data-library-shelf="申訴與救濟">查申訴與救濟館藏</button></article>
+      </div>
+    </section>
+    <section class="tl-resources" data-library-page="tools" hidden aria-labelledby="library-tools-title">
+      <button type="button" class="tl-nav" data-home>返回主題書架</button>
+      <h2 id="library-tools-title" tabindex="-1">教師自保工具箱</h2>
+      <p>下載需要的空白範本，再用 Excel 或其他試算表軟體填寫。</p>
+      <p class="tl-resources-note">範本由本館製作，供自行整理資料。填寫內容保存在你自己的檔案中。</p>
+      <div class="tl-resources-cards">
+        <article class="tl-entry"><h3>事件時間線</h3><p>按日期與時間記錄事件經過、在場角色、相關文件，以及還需要確認的部分。</p><a class="tl-resources-download" href="templates/event-timeline.csv" download="教師自保工具箱-事件時間線.csv">下載事件時間線 CSV</a></article>
+        <article class="tl-entry"><h3>文件整理表</h3><p>整理通知、往來訊息及文件的日期、用途與存放位置。</p><a class="tl-resources-download" href="templates/document-register.csv" download="教師自保工具箱-文件整理表.csv">下載文件整理表 CSV</a></article>
+        <article class="tl-entry"><h3>訪談準備單</h3><p>把想說明的事項、相關資料、記憶不確定之處及待確認的問題放在同一張表。</p><a class="tl-resources-download" href="templates/interview-preparation.csv" download="教師自保工具箱-訪談準備單.csv">下載訪談準備單 CSV</a></article>
+      </div>
+      <button type="button" class="tl-nav" data-library-shelf="校事會議自保">搭配校事會議自保館藏閱讀</button>
+    </section>
     <section class="tl-results" data-results hidden>
       <button type="button" class="tl-nav" data-clear>返回主題書架</button>
       <h2 data-result-title>館藏</h2>
@@ -54,6 +147,10 @@
     <section class="tl-shelves" data-shelves aria-labelledby="tl-shelves-heading">
       <h2 id="tl-shelves-heading">主題書架</h2>
       <div class="tl-book-row">
+        <button type="button" class="tl-book tl-book-fern" data-library-panel="faq">
+          <svg viewBox="0 0 24 24" class="tl-resources-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg>
+          <strong>教師常見問答</strong><span>從常見問題快速找到閱讀入口。</span>
+        </button>
         <button type="button" class="tl-book" data-shelf="教師權益">
           <span class="tl-reference-mark" aria-hidden="true" style="--reference-mark:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWJvb2stb3BlbiBwcmV2aWV3LWljb24iIGFyaWEtaGlkZGVuPSJ0cnVlIiBkYXRhLXNpemU9IjEwMDAlIj48cGF0aCBkPSJNMTIgNXYxNiI+PC9wYXRoPjxwYXRoIGQ9Ik0yMC4wMDEgMTlBMiAyIDAgMDAyMiAxN1Y1YTIgMiAwIDAwLTEuOTk5LTJMMTYgMy4wMDJBNSA1IDAgMDAxMiA1YTUgNSAwIDAwLTQtMkg0YTIgMiAwIDAwLTIgMnYxMmEyIDIgMCAwMDEuOTk5IDJIOGE1IDUgMCAwMTQgMiA1IDUgMCAwMTQtMnoiPjwvcGF0aD48L3N2Zz4NCg==)"></span>
           <strong>教師權益</strong>
@@ -64,13 +161,13 @@
           <strong>校事會議自保</strong>
           <span>查流程、訪談準備與相似案例。</span>
         </button>
+      </div>
+      <div class="tl-book-row">
         <button type="button" class="tl-book tl-book-clay" data-shelf="申訴與救濟">
           <span class="tl-reference-mark" aria-hidden="true" style="--reference-mark:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXNpZ25wb3N0IHByZXZpZXctaWNvbiIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2l6ZT0iMTAwMCUiPjxwYXRoIGQ9Ik0xMiAxM3Y4Ij48L3BhdGg+PHBhdGggZD0iTTEyIDN2MyI+PC9wYXRoPjxwYXRoIGQ9Ik0yLjM1NCAxMC4zNTRhMS4yMDcgMS4yMDcgMCAwIDEgMC0xLjcwOGwyLjA2LTIuMDZBMiAyIDAgMCAxIDUuODI4IDZoMTIuMzQ0YTIgMiAwIDAgMSAxLjQxNC41ODZsMi4wNiAyLjA2YTEuMjA3IDEuMjA3IDAgMCAxIDAgMS43MDhsLTIuMDYgMi4wNmEyIDIgMCAwIDEtMS40MTQuNTg2SDUuODI4YTIgMiAwIDAgMS0xLjQxNC0uNTg2eiI+PC9wYXRoPjwvc3ZnPg==)"></span>
           <strong>申訴與救濟</strong>
           <span>查適用身分、程序與期限。</span>
         </button>
-      </div>
-      <div class="tl-book-row">
         <button type="button" class="tl-book tl-book-oat" data-shelf="法律協助">
           <span class="tl-reference-mark" aria-hidden="true" style="--reference-mark:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWhhbmQtaGVhcnQgcHJldmlldy1pY29uIiBhcmlhLWhpZGRlbj0idHJ1ZSIgZGF0YS1zaXplPSIxMDAwJSI+PHBhdGggZD0iTTExIDE0aDJhMiAyIDAgMCAwIDAtNGgtM2MtLjYgMC0xLjEuMi0xLjQuNkwzIDE2Ij48L3BhdGg+PHBhdGggZD0ibTE0LjQ1IDEzLjM5IDUuMDUtNC42OTRDMjAuMTk2IDggMjEgNi44NSAyMSA1Ljc1YTIuNzUgMi43NSAwIDAgMC00Ljc5Ny0xLjgzNy4yNzYuMjc2IDAgMCAxLS40MDYgMEEyLjc1IDIuNzUgMCAwIDAgMTEgNS43NWMwIDEuMi44MDIgMi4yNDggMS41IDIuOTQ2TDE2IDExLjk1Ij48L3BhdGg+PHBhdGggZD0ibTIgMTUgNiA2Ij48L3BhdGg+PHBhdGggZD0ibTcgMjAgMS42LTEuNGMuMy0uNC44LS42IDEuNC0uNmg0YzEuMSAwIDIuMS0uNCAyLjgtMS4ybDQuNi00LjRhMSAxIDAgMCAwLTIuNzUtMi45MSI+PC9wYXRoPjwvc3ZnPg==)"></span>
           <strong>法律協助</strong>
@@ -81,10 +178,15 @@
           <strong>親師溝通與校園事件</strong>
           <span>從遇到的情況找相關資料。</span>
         </button>
-        <button type="button" class="tl-book tl-book-sage" data-breathe>
-          <span class="tl-reference-mark" aria-hidden="true" style="--reference-mark:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWxlYWYgcHJldmlldy1pY29uIiBhcmlhLWhpZGRlbj0idHJ1ZSIgZGF0YS1zaXplPSIxMDAwJSI+PHBhdGggZD0iTTExIDIwYTEwIDEwIDAgMDAxMC0xMCAyNS45IDI1LjkgMCAwMC0xLjA0LTcuMjgxIDEgMSAwIDAwLTEuNzU1LS4zMjVDMTUuODMzIDUuNSAxMyA1LjUgOS44IDYuMUE3IDcgMCAwMDExIDIwIj48L3BhdGg+PHBhdGggZD0iTTIgMjFhNSA1IDAgMDEyLjkxMS00LjU0NEM3LjYxMyAxNS4yMTIgOC4zNTEgMTUuMjQgMTEgMTMiPjwvcGF0aD48L3N2Zz4=)"></span>
-          <strong>我想先喘口氣</strong>
-          <span>短暫停一下，看看可以找誰幫忙。</span>
+      </div>
+      <div class="tl-book-row">
+        <button type="button" class="tl-book tl-book-clay" data-library-panel="help">
+          <svg viewBox="0 0 24 24" class="tl-resources-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/></svg>
+          <strong>求助資源地圖</strong><span>依需要找到法律與教師支持資源。</span>
+        </button>
+        <button type="button" class="tl-book tl-book-fern" data-library-panel="tools">
+          <svg viewBox="0 0 24 24" class="tl-resources-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v3h4v-3"/></svg>
+          <strong>教師自保工具箱</strong><span>下載事件紀錄與訪談準備範本。</span>
         </button>
       </div>
     </section>
@@ -105,135 +207,6 @@
     <button type="button" class="tl-primary" data-home>回圖書館</button>
   </main>
 </section>
-<style>
-  #teacher-library-home {
-    --tl-paper: #f7f4eb;
-    --tl-ink: #253b32;
-    --tl-muted: #4e6258;
-    --tl-green: #264d3e;
-    --tl-border: #d1d9ce;
-    --tl-white: #fffdf7;
-    color: var(--tl-ink);
-    background: var(--tl-paper);
-    border: 1px solid var(--tl-border);
-    border-radius: 18px;
-    font: 15px/1.55 "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  }
-  #teacher-library-home [hidden] { display: none !important; }
-  #teacher-library-home * { box-sizing: border-box; }
-  #teacher-library-home button, #teacher-library-home input, #teacher-library-home select { font: inherit; }
-  #teacher-library-home button { color: inherit; }
-  #teacher-library-home button:focus-visible, #teacher-library-home input:focus-visible,
-  #teacher-library-home select:focus-visible { outline: 2px solid var(--tl-green); outline-offset: 3px; }
-  #teacher-library-home .tl-header {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 8px; padding: 12px clamp(16px, 5vw, 52px); border-bottom: 1px solid var(--tl-border);
-  }
-  #teacher-library-home .tl-brand, #teacher-library-home .tl-nav {
-    background: transparent; border: 0; padding: 8px 2px; min-height: 44px;
-  }
-  #teacher-library-home .tl-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-  #teacher-library-home .tl-nav { color: var(--tl-green); text-decoration: underline; text-underline-offset: 4px; }
-  #teacher-library-home .tl-main { padding: clamp(20px, 5vw, 46px) clamp(16px, 5vw, 52px); }
-  #teacher-library-home .tl-kicker { color: var(--tl-muted); font-size: 13px; letter-spacing: .08em; }
-  #teacher-library-home h1 {
-    color: var(--tl-green); margin: 6px 0 4px; font: 600 clamp(30px, 5.2vw, 52px)/1.2
-      "Noto Serif TC", "PMingLiU", serif;
-  }
-  #teacher-library-home p { color: var(--tl-muted); margin: 8px 0 0; }
-  #teacher-library-home h2 { margin: 0; font: 700 18px/1.4 "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
-  #teacher-library-home .tl-search {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 170px) auto;
-    gap: 12px; align-items: end; margin: 22px 0 28px;
-  }
-  #teacher-library-home label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
-  #teacher-library-home input, #teacher-library-home select {
-    width: 100%; min-height: 44px; padding: 8px 10px; color: var(--tl-ink);
-    background: var(--tl-white); border: 1px solid #a7b5a9; border-radius: 8px; font-size: 16px;
-  }
-  #teacher-library-home input::placeholder { color: var(--tl-muted); }
-  #teacher-library-home .tl-primary {
-    background: var(--tl-green); color: var(--tl-white); border: 1px solid transparent;
-    padding: 8px 16px; border-radius: 8px; min-height: 44px; font-weight: 600;
-  }
-  #teacher-library-home .tl-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 13px;
-  }
-  #teacher-library-home .tl-tile {
-    display: grid; align-content: start; gap: 6px; text-align: start; min-width: 0;
-    min-height: 105px; border-radius: 12px; border: 1px solid var(--tl-border);
-    padding: 14px 15px; background: var(--tl-white); overflow-wrap: anywhere;
-  }
-  #teacher-library-home button.tl-tile:hover { border-color: var(--tl-green); }
-  #teacher-library-home .tl-tile svg { width: 19px; height: 19px; color: var(--tl-green); }
-  #teacher-library-home .tl-tile strong { font-size: 16px; font-weight: 700; }
-  #teacher-library-home .tl-tile span { font-size: 13px; color: var(--tl-muted); }
-  #teacher-library-home .tl-book-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 176px));
-    justify-content: center;
-    align-items: end;
-    gap: clamp(9px, 3vw, 34px);
-    margin-top: 16px;
-    padding: 0 clamp(6px, 5vw, 48px);
-    border-bottom: 9px solid #af8868;
-    border-radius: 0 0 3px 3px;
-    box-shadow: 0 4px 0 #77573e, 0 8px 12px #77573e24;
-  }
-  #teacher-library-home .tl-book {
-    --book-color: #284c3e;
-    --book-text: #fff9e8;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    width: 100%;
-    min-width: 0;
-    min-height: 142px;
-    padding: 15px 10px 13px clamp(12px, 2.3vw, 23px);
-    border: 1px solid #46332545;
-    border-radius: 3px 8px 8px 3px;
-    background:
-      linear-gradient(90deg, #0000002c 0 5px, #ffffff22 6px 8px, transparent 9px),
-      var(--book-color);
-    color: var(--book-text);
-    text-align: start;
-    overflow-wrap: anywhere;
-    box-shadow: 3px 0 #e5d6bb, 5px 2px 7px #38251930;
-    cursor: pointer;
-  }
-  #teacher-library-home .tl-book:hover { transform: translateY(-3px); }
-  #teacher-library-home .tl-book-fern { --book-color: #48604d; }
-  #teacher-library-home .tl-book-clay { --book-color: #704c3d; }
-  #teacher-library-home .tl-book-oat { --book-color: #e5d7b9; --book-text: #3c382c; }
-  #teacher-library-home .tl-book-rust { --book-color: #694337; }
-  #teacher-library-home .tl-book-sage { --book-color: #d7e2d0; --book-text: #294236; }
-  #teacher-library-home .tl-book svg { width: 21px; height: 21px; }
-  #teacher-library-home .tl-book strong { font-size: clamp(14px, 2.2vw, 18px); line-height: 1.25; }
-  #teacher-library-home .tl-book span { font-size: 12px; line-height: 1.4; }
-  #teacher-library-home .tl-result-count { margin: 4px 0 13px; font-size: 13px; }
-  #teacher-library-home .tl-catalog-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  #teacher-library-home .tl-entry {
-    padding: 15px 17px; background: var(--tl-white); border: 1px solid var(--tl-border); border-radius: 9px;
-    overflow-wrap: anywhere;
-  }
-  #teacher-library-home .tl-entry h3 { margin: 0; color: var(--tl-green); font-size: 16px; }
-  #teacher-library-home .tl-entry .tl-plain { color: var(--tl-ink); }
-  #teacher-library-home .tl-entry .tl-scope, #teacher-library-home .tl-entry .tl-kind { font-size: 13px; }
-  #teacher-library-home .tl-entry .tl-sources { margin-top: 8px; padding-inline-start: 1.1em; }
-  #teacher-library-home .tl-source { color: var(--tl-green); text-underline-offset: 3px; }
-  #teacher-library-home .tl-support .tl-primary { margin-top: 20px; }
-  @media (max-width: 610px) {
-    #teacher-library-home .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #teacher-library-home .tl-search { grid-template-columns: minmax(0, 1fr) auto; }
-    #teacher-library-home .tl-search label:first-child { grid-column: 1 / -1; }
-  }
-  @media (max-width: 365px) {
-    #teacher-library-home .tl-grid { grid-template-columns: minmax(0, 1fr); }
-    #teacher-library-home .tl-book { min-height: 158px; }
-    #teacher-library-home .tl-book span { display: none; }
-  }
-</style>
 <script>
   {
     const library = document.getElementById("teacher-library-home");
@@ -242,6 +215,7 @@
     const support = library.querySelector("[data-support]");
     const shelves = library.querySelector("[data-shelves]");
     const results = library.querySelector("[data-results]");
+    const guide = library.querySelector("[data-guide]");
     const resultTitle = library.querySelector("[data-result-title]");
     const resultList = library.querySelector("[data-result-list]");
     const resultCount = library.querySelector("[data-result-count]");
@@ -565,10 +539,19 @@
         sources.append(item);
       }
       row.append(heading, plain, scope, kind, sources);
+      if (entry.title === "收到調查訪談通知，要準備什麼？") {
+        const openGuide = document.createElement("button");
+        openGuide.type = "button";
+        openGuide.className = "tl-primary";
+        openGuide.dataset.guideOpen = "";
+        openGuide.textContent = "閱讀程序、法律與案例";
+        row.append(openGuide);
+      }
       return row;
     }
 
     function showResults(title, entries) {
+      guide.hidden = true;
       resultTitle.textContent = title;
       resultCount.textContent = entries.length
         ? entries.length + " 筆館藏 · 法源查證 " + catalog.checked
@@ -580,6 +563,7 @@
     }
 
     function showHome() {
+      guide.hidden = true;
       support.hidden = true;
       main.hidden = false;
       results.hidden = true;
@@ -620,6 +604,8 @@
     });
   }
 </script>
+<script src="investigation-guide.js"></script>
+<script src="library-resources.js"></script>
 
 <!-- ISC License. Copyright (c) 2026 Lucide Icons and Contributors.
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
