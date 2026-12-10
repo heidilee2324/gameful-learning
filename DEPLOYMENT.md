@@ -1,0 +1,24 @@
+# 師在不容易｜GitHub Pages 部署
+
+## 儲存庫與入口
+
+- GitHub：<https://github.com/heidilee2324/gameful-learning>
+- 事件拾光：<https://heidilee2324.github.io/gameful-learning/event-journal/>
+- 儲存庫原名 `teacher-law-library`。GitHub 名稱不支援中文字，使用 `gameful-learning`；中文專案名稱為「師在不容易」。
+- 事件拾光是獨立子頁，不取代儲存庫根目錄的 `index.html`。網站主畫面的建置由使用者另行決定。
+
+## 發布方式
+
+GitHub Pages 使用 `main` 分支的 `/ (root)`，直接發布靜態網頁，不需要安裝外部套件或另外的編譯步驟。
+
+將本機專案的 `dist/` 內容放進儲存庫 `event-journal/`，保留 `assets/` 與所有檔案的相對位置。根目錄 `.nojekyll` 表示直接提供靜態檔案。
+
+每次更新先執行本機語法與頁面檢查，再提交 `event-journal/` 的變更；等待 GitHub Pages 的建置與部署成功，最後確認正式網址。不要上傳 `backups/`、`tmp/`、測試資料或瀏覽器匯出的個人紀錄。
+
+## 資料與限制
+
+事件資料保存在使用者自己的瀏覽器，網站程式不會將紀錄上傳至 GitHub。正式網站和 `127.0.0.1` 是不同網站來源，不會自動共用紀錄；目前匯出提供 JSON 備份，尚未支援匯入與跨裝置同步。
+
+GitHub Pages 的同一網域下，其他子頁可以存取同來源的 localStorage；事件模組使用既有 `teacher-event-organizer:v1`，未新增其他模組的資料存取。
+
+儲存庫更名後，舊的 GitHub Pages 網址不保證轉址，請使用上述新網址。
