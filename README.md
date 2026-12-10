@@ -4,6 +4,7 @@
 
 ## 已部署模組
 
+- [成就收藏冊](https://heidilee2324.github.io/gameful-learning/achievements/)｜首次紀念、累積徽章、情境任務與解鎖條件跳轉；[範例模式](https://heidilee2324.github.io/gameful-learning/achievements/?demo=1)。
 - [成長手帳](https://heidilee2324.github.io/gameful-learning/daily-tasks/)｜新手任務、每日三項、二十五題情境與中央作答視窗；[每日示範](https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily)。
 - [教師法律圖書館](https://heidilee2324.github.io/gameful-learning/)｜法規查詢、校事會議自保、真實案例、常見問答、求助資源與自保工具箱。
 - [事件拾光](https://heidilee2324.github.io/gameful-learning/event-journal/)｜校園事件紀錄、感受整理、經驗回顧與共用心情罐。
@@ -38,7 +39,8 @@
 
 - 依共用風格指南統一配色、字體、圓角與卡片樣式。
 - 提供桌面與手機版面。
-- 教師法律圖書館、事件拾光與成長手帳已透過 GitHub Pages 上線，快速連結列於上方。
+- 教師法律圖書館、事件拾光、成長手帳與成就收藏冊透過 GitHub Pages 提供獨立入口，快速連結列於上方。
+- 成就收藏冊匯入同瀏覽器的任務完成紀錄，提供條件文字跳轉；[操作與整合限制](./achievements/README.md)。
 
 ## 未完成項目
 

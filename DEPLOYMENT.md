@@ -1,5 +1,15 @@
 # 師在不容易｜GitHub Pages 部署
 
+## 成就收藏冊
+
+- 正式入口：<https://heidilee2324.github.io/gameful-learning/achievements/>
+- 範例模式：<https://heidilee2324.github.io/gameful-learning/achievements/?demo=1>
+- 模組直接放在 `achievements/`，以相對路徑重用 `daily-tasks/`，不取代首頁或既有模組。
+- 本機檢查：`node tools/serve-site.mjs`；測試：`node --test achievements/tests/achievements.test.mjs daily-tasks/tests/*.test.mjs`。
+- 進度僅保存在目前瀏覽器，未串接帳號或跨裝置同步；登入徽章需正式登入驗證，範例紀錄不儲存。
+- 情境題依不同題目完成數累積，目前總題庫 25 題，30 題門檻等待題庫擴充。未派發情境題時維持每日固定三項。
+- 心情氣象島入口及小島飾品擺放仍待平台整合；詳見 `achievements/README.md`。
+
 ## 儲存庫與入口
 
 - GitHub：<https://github.com/heidilee2324/gameful-learning>
