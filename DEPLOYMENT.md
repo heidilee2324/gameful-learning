@@ -22,3 +22,13 @@ GitHub Pages 使用 `main` 分支的 `/ (root)`，直接發布靜態網頁，不
 GitHub Pages 的同一網域下，其他子頁可以存取同來源的 localStorage；事件模組使用既有 `teacher-event-organizer:v1`，未新增其他模組的資料存取。
 
 儲存庫更名後，舊的 GitHub Pages 網址不保證轉址，請使用上述新網址。
+
+## 成長手帳與每日任務
+
+- 一般模式：<https://heidilee2324.github.io/gameful-learning/daily-tasks/>
+- 每日示範：<https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily>
+- 原始碼與測試放在 `daily-tasks/`，不更動根目錄法律圖書館或 `event-journal/` 的入口。
+- 無須編譯，模組的相對樣式與 JavaScript 路徑已按子目錄部署檢查；情境題改為中央視窗。
+- 本機啟動：`node daily-tasks/tools/serve.mjs`。機制檢查：`node --test daily-tasks/tests/task-engine.test.mjs daily-tasks/tests/scenarios.test.mjs`。
+- 使用 `teacher-tasks:journal:v1` 保存目前瀏覽器進度，不讀寫事件拾光的儲存鍵。與先前網站或本機預覽不會自動同步紀錄。
+- 題庫目前每學段五題、共二十五題，待教育專業審閱；未建立自動補題排程。

@@ -1,0 +1,23 @@
+:root {
+  --ink: #354b43;
+  --muted: #66786d;
+  --green: #58765b;
+  --line: #e3e8dc;
+  --paper: #f8f9f3;
+  --white: #fffffb;
+  --soft: #edf1e7;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+}
+body { margin: 0; min-width: 320px; }
+button { font: inherit; }
+.host-rest { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; box-sizing: border-box; text-align: center; }
+.host-rest[hidden] { display: none; }
+.host-rest h1 { font-size: 1.6rem; margin: 0; }
+.host-rest p { color: var(--muted); margin: 0 0 .5rem; }
+.host-leaf { font-size: 4rem; color: var(--green); }
+.host-rest button { border: 1px solid var(--green); border-radius: 14px; padding: .8rem 1.4rem; background: var(--green); color: var(--white); cursor: pointer; }
+.host-rest button:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }

@@ -4,6 +4,7 @@
 
 ## 已部署模組
 
+- [成長手帳](https://heidilee2324.github.io/gameful-learning/daily-tasks/)｜新手任務、每日三項、二十五題情境與中央作答視窗；[每日示範](https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily)。
 - [教師法律圖書館](https://heidilee2324.github.io/gameful-learning/)｜法規查詢、校事會議自保、真實案例、常見問答、求助資源與自保工具箱。
 - [事件拾光](https://heidilee2324.github.io/gameful-learning/event-journal/)｜校園事件紀錄、感受整理、經驗回顧與共用心情罐。
 
@@ -26,11 +27,18 @@
 - 事件移至最近刪除，並可從最近刪除復原。
 - 瀏覽器本機儲存，以及 JSON 格式的紀錄備份匯出。
 
+### 成長手帳
+
+- 每日固定三項，台灣時間 06:00 更新，領獎後不補第四項。
+- 情境題在中央手帳視窗呈現，支援單選、一句話回答與三段分支。
+- 五個學段／類別各五則原創試行情境，已派題不再抽；題庫耗盡後改派其他每日任務。
+- 本機保存作答與派題紀錄，示範模式不寫入一般進度。詳見 [成長手帳說明](./daily-tasks/README.md)。
+
 ### 共用介面與發布
 
 - 依共用風格指南統一配色、字體、圓角與卡片樣式。
 - 提供桌面與手機版面。
-- 教師法律圖書館與事件拾光已透過 GitHub Pages 上線，快速連結列於上方。
+- 教師法律圖書館、事件拾光與成長手帳已透過 GitHub Pages 上線，快速連結列於上方。
 
 ## 未完成項目
 

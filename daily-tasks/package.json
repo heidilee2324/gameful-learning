@@ -1,0 +1,9 @@
+{
+  "name": "teacher-task-journal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node --check daily-tasks.js && node --check app.js && node --check daily-scenarios-data.js && node --check daily-scenarios-extra.js && node --check daily-scenarios-state.js && node --check daily-scenarios-ui.js && node --test tests/task-engine.test.mjs tests/scenarios.test.mjs"
+  }
+}
