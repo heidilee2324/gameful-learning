@@ -4,6 +4,7 @@
 
 ## 已部署模組
 
+- [教師法律圖書館](https://heidilee2324.github.io/gameful-learning/)｜法規查詢、校事會議自保、真實案例、常見問答、求助資源與自保工具箱。
 - [事件拾光](https://heidilee2324.github.io/gameful-learning/event-journal/)：校園事件紀錄、感受整理、經驗回顧與共用心情罐。
 - 事件拾光位於 `event-journal/`，不作為網站首頁。主畫面的建置由使用者另行決定。
 - 原有法律圖書館的 `index.html` 及其他組員檔案繼續保留。
