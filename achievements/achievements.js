@@ -1,5 +1,5 @@
 import { CATEGORIES, FEATURES, BADGE_BY_ID, FEATURE_BY_ID, DEFAULT_FEATURES, rewardFor, destinationForBadge } from './achievements-data.js';
-import { AchievementEngine, STORAGE_KEY, historyFromTasks } from './achievements-engine.js';
+import { AchievementEngine, STORAGE_KEY, historyFromTasks, historyFromScenarios } from './achievements-engine.js';
 import { emblem, decoration, icon } from './achievements-art.js';
 
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -9,7 +9,7 @@ let instance=0;
 class TeacherAchievements {
   constructor(root,options) {
     this.root=root; this.options=options; this.prefix=`teacher-badges-${++instance}`;
-    this.storageKey=options.storageKey || STORAGE_KEY; this.taskStorageKey=options.taskStorageKey || 'teacher-tasks:journal:v1';
+    this.storageKey=options.storageKey || STORAGE_KEY; this.taskStorageKey=options.taskStorageKey || 'teacher-tasks:journal:v1';this.scenarioStorageKey=options.scenarioStorageKey || 'teacher-tasks:scenarios:v1';
     this.category=options.category || 'care'; this.listeners=[]; this.toastIds=[]; this.dialogId=null; this.destroyed=false;
     this.navigating=false; this.navigationMessage='';
     this.root.classList.add('ab-root'); this.storage=null; let saved=null;
@@ -35,7 +35,7 @@ class TeacherAchievements {
   renderShell() {
     const p=this.prefix;
     this.root.innerHTML=`<section class="ab-shell" aria-label="成就收藏冊">
-      <header class="ab-header"><div><p class="ab-brand">師在不容易</p><h1 class="ab-title">成就收藏冊</h1></div><div class="ab-header-actions">${this.options.demo?'<span class="ab-demo">範例紀錄</span>':''}<button class="ab-close" type="button" data-action="close" aria-label="收好成就收藏冊">${icon('close')}</button></div></header>
+      <header class="ab-header"><div><p class="ab-brand">師在不容易</p><h1 class="ab-title">成就收藏冊</h1></div><div class="ab-header-actions"><button class="ab-close" type="button" data-action="close" aria-label="收好成就收藏冊">${icon('close')}</button></div></header>
       <div class="ab-toolbar"><label class="ab-category-wrap"><span class="ab-sr">徽章分類</span><select class="ab-category" aria-label="徽章分類"></select>${icon('chevron','ab-select-chevron')}</label><p class="ab-total" aria-live="polite"></p></div>
       <main class="ab-ground"><p class="ab-storage-note" hidden>目前無法在此瀏覽器保存進度，離開前請確認平台同步。</p><p class="ab-context"></p><div class="ab-sections"></div><p class="ab-footer">${icon('leaf')}<span>照自己的步調，慢慢收藏。</span></p></main>
     </section>
@@ -179,6 +179,7 @@ class TeacherAchievements {
   syncTaskHistory({source='history'}={}) {
     if(!this.storage) return;
     try {const state=JSON.parse(this.storage.getItem(this.taskStorageKey) || 'null');if(state)this.importHistory(historyFromTasks(state),{source});}catch{}
+    try {const state=JSON.parse(this.storage.getItem(this.scenarioStorageKey) || 'null');if(state)this.importHistory(historyFromScenarios(state),{source});}catch{}
   }
   setAuthenticated(authenticated) {
     this.authenticated=authenticated===true;clearTimeout(this.loginTimer);
@@ -208,7 +209,7 @@ class TeacherAchievements {
     this.listen(window,'teacher-tasks:changed',event=>{if(event.detail?.demo && !this.options.demo)return;this.syncTaskHistory({source:'activity'});});
     this.listen(window,'teacher-badges:login',event=>this.recordLogin(event.detail));
     this.listen(window,'focus',()=>{if(this.authenticated)this.setAuthenticated(true);this.syncTaskHistory();});
-    this.listen(window,'storage',event=>{if(event.key===this.storageKey){try{this.engine.mergeState(JSON.parse(event.newValue || 'null'),{commit:false});this.render();}catch{}}else if(event.key===this.taskStorageKey)this.syncTaskHistory();});
+    this.listen(window,'storage',event=>{if(event.key===this.storageKey){try{this.engine.mergeState(JSON.parse(event.newValue || 'null'),{commit:false});this.render();}catch{}}else if(event.key===this.taskStorageKey || event.key===this.scenarioStorageKey)this.syncTaskHistory();});
     this.listen(document,'visibilitychange',()=>{if(document.visibilityState==='visible' && this.authenticated)this.setAuthenticated(true);});
     this.listen(this.query('.ab-toast'),'pointerenter',()=>clearTimeout(this.toastTimer));
     this.listen(this.query('.ab-toast'),'focusin',()=>clearTimeout(this.toastTimer));

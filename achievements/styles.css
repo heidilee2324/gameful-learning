@@ -1,12 +1,8 @@
-:root{--ink:#354b43;--muted:#66786d;--green:#58765b;--line:#e3e8dc;--paper:#f8f9f3;--white:#fffffb;--soft:#edf1e7;font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}body{margin:0;min-width:280px}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:4px}[hidden]{display:none!important}.preview-bar{max-width:1100px;margin:0 auto;padding:12px 28px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.875rem}.preview-bar>div{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}.preview-bar a{color:var(--green);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}.preview-bar button{background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--green);font-size:.875rem;min-height:44px;padding:6px 12px;cursor:pointer}.host-rest{min-height:85dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;box-sizing:border-box}.host-rest>span{font-size:5rem;color:var(--green)}.host-rest h1{font-size:1.5rem}.host-rest p{color:var(--muted)}.host-rest button{padding:12px 24px;border-radius:12px;background:var(--green);color:var(--white);border:0;cursor:pointer}@media(max-width:540px){.preview-bar{padding:10px 20px 0;flex-wrap:wrap;gap:0}.preview-bar>div{gap:12px}.preview-bar button{padding:6px 8px}.preview-bar>span{width:100%}}
+:root{--ink:#354b43;--muted:#66786d;--green:#58765b;--line:#e3e8dc;--paper:#f8f9f3;--white:#fffffb;--soft:#edf1e7;font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}body{margin:0;min-width:280px}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:4px}[hidden]{display:none!important}.host-rest{min-height:85dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;box-sizing:border-box}.host-rest>span{font-size:5rem;color:var(--green)}.host-rest h1{font-size:1.5rem}.host-rest p{color:var(--muted)}.host-rest button{padding:12px 24px;border-radius:12px;background:var(--green);color:var(--white);border:0;cursor:pointer}
 
-/* 獨立預覽外殼也使用共用指南的按鈕樣式；不會帶入主平台。 */
-.preview-bar button {
-  border-radius: 12px;
-  background: var(--soft);
-  font-weight: 600;
-}
-.preview-bar button:hover { background: var(--white); }
+/* 收好收藏冊後的返回畫面，沿用共用指南樣式。 */
+
+
 .host-rest h1 { font-weight: 700; }
 .host-rest button { border: 1px solid var(--green); font-weight: 600; }
 .host-rest button:hover { box-shadow: 0 3px 12px #354b4314; }

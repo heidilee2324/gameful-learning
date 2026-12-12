@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#58765b">
+  <meta name="description" content="瀏覽教育現場情境，選擇自己想練習的題目。">
+  <title>情境練習｜師在不容易</title>
+  <link rel="stylesheet" href="../daily-tasks/styles.css">
+  <link rel="stylesheet" href="../daily-tasks/daily-tasks.css">
+  <link rel="stylesheet" href="../daily-tasks/daily-scenarios.css">
+  <link rel="stylesheet" href="./scenario-practice.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body><div id="scenario-app" class="ttm-root sp-root">
+  <section class="ttm-shell" aria-label="情境練習">
+    <header class="ttm-header"><div><p class="ttm-brand">師在不容易</p><h1 class="ttm-title">情境練習</h1></div></header>
+    <main class="ttm-ground sp-ground">
+      <div class="sp-intro"><p class="ttm-eyebrow">替未來的自己，多準備一種回應</p><h2 class="ttm-heading">今天，想先練習哪個情境？</h2><p>先看看有哪些教育現場的小時刻，選一個你想聊聊的題目。沒有固定順序，照自己的步調就好。</p></div>
+      <p class="sp-storage-note" role="status" hidden>目前瀏覽器無法保存進度，離開或重新整理後可能無法保留作答。</p>
+      <section class="sp-catalog" aria-labelledby="sp-catalog-title">
+        <div class="sp-catalog-header"><h3 id="sp-catalog-title">情境題目一覽</h3><p class="sp-progress" role="status" aria-live="polite"></p></div>
+        <div class="sp-tools"><label class="sp-search"><span>尋找情境</span><input type="search" placeholder="輸入題目或情境關鍵字" autocomplete="off"></label>
+          <div class="sp-filters" role="group" aria-label="依練習狀態篩選"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="not-started" aria-pressed="false">未開始</button><button type="button" data-filter="in-progress" aria-pressed="false">進行中</button><button type="button" data-filter="completed" aria-pressed="false">已完成</button></div>
+        </div>
+        <p class="sp-result-count" role="status" aria-live="polite"></p>
+        <div class="sp-grid"></div><p class="sp-empty" hidden>目前沒有符合的情境。可以換個關鍵字，或選擇「全部」。</p>
+      </section>
+      <p class="sp-footnote">所有人共用同一份題目清單。首次開題隨機呈現單選、一句話回答或分段情境；之後保留原題型與作答。練習不占每日任務名額。</p>
+      <p class="sp-notice" role="status" hidden></p>
+    </main>
+  </section>
+</div><noscript>請開啟 JavaScript 以瀏覽題目與進行情境練習。</noscript></body>
+</html>

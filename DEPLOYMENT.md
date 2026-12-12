@@ -7,7 +7,7 @@
 - 模組直接放在 `achievements/`，以相對路徑重用 `daily-tasks/`，不取代首頁或既有模組。
 - 本機檢查：`node tools/serve-site.mjs`；測試：`node --test achievements/tests/achievements.test.mjs daily-tasks/tests/*.test.mjs`。
 - 進度僅保存在目前瀏覽器，未串接帳號或跨裝置同步；登入徽章需正式登入驗證，範例紀錄不儲存。
-- 情境題依不同題目完成數累積，目前總題庫 25 題，30 題門檻等待題庫擴充。未派發情境題時維持每日固定三項。
+- 情境題依不同題目完成數累積，目前總題庫 25 題，30 題門檻等待題庫擴充。情境條件連往獨立情境練習頁，不占每日任務名額。
 - 心情氣象島入口及小島飾品擺放仍待平台整合；詳見 `achievements/README.md`。
 
 ## 儲存庫與入口
@@ -38,7 +38,26 @@ GitHub Pages 的同一網域下，其他子頁可以存取同來源的 localStor
 - 一般模式：<https://heidilee2324.github.io/gameful-learning/daily-tasks/>
 - 每日示範：<https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily>
 - 原始碼與測試放在 `daily-tasks/`，不更動根目錄法律圖書館或 `event-journal/` 的入口。
-- 無須編譯，模組的相對樣式與 JavaScript 路徑已按子目錄部署檢查；情境題改為中央視窗。
+- 無須編譯，模組的相對樣式與 JavaScript 路徑已按子目錄部署檢查；每日清單不再派發情境卡。
 - 本機啟動：`node daily-tasks/tools/serve.mjs`。機制檢查：`node --test daily-tasks/tests/task-engine.test.mjs daily-tasks/tests/scenarios.test.mjs`。
 - 使用 `teacher-tasks:journal:v1` 保存目前瀏覽器進度，不讀寫事件拾光的儲存鍵。與先前網站或本機預覽不會自動同步紀錄。
-- 題庫目前每學段五題、共二十五題，待教育專業審閱；未建立自動補題排程。
+
+## 情境練習
+
+- 正式入口：<https://heidilee2324.github.io/gameful-learning/scenario-practice/>
+- 線上示範：<https://heidilee2324.github.io/gameful-learning/scenario-practice/?demo=1>
+- 程式放在 `scenario-practice/`，重用 `daily-tasks/daily-scenarios*` 的題庫、作答邏輯與中央視窗；發布時需保留兩個目錄。
+- 由儲存庫根目錄執行 `node tools/serve-site.mjs`，預覽 `http://localhost:4175/gameful-learning/scenario-practice/`。
+- 全部機制檢查：`node --test daily-tasks/tests/*.test.mjs scenario-practice/tests/*.test.mjs achievements/tests/*.test.mjs`。
+- 新儲存鍵為 `teacher-tasks:scenarios:v1`。首次開啟會匯入同來源舊任務的派題歷史與作答，不清空舊資料。
+- 已完成的舊情境仍保留原每日獎勵；未領獎的已完成卡自動結算並占原名額，避免當天再領第四項。未完成的舊情境改在新頁繼續，每日原位置補入一般任務。
+- 情境完成會保留新手初體驗與成就的完成計數，不增加每日完成數或每日點數。
+- 暫不分學段，二十五個情境顯示於同一份清單，由操作者選題；三種互動方式仍隨機。題目待教育專業審閱；未建立自動補題排程。
+
+## 2026-12-12 版本更新
+
+本版直接更新既有 `daily-tasks/` 與 `achievements/`，另新增 `scenario-practice/`，一般入口不帶示範參數。各頁保留 `?demo=1` 的記憶體示範模式；成長手帳可加 `&view=daily` 查看每日任務。未建立另一份會分岔的示範程式。
+
+成長手帳移除示範資料標示與情境入口；情境頁移除兩個導覽入口與示範標示；成就收藏冊移除範例紀錄標示、模式切換與試看提示按鈕。已有的本機真實紀錄不清除。
+
+發布前四組機制測試共 52 項通過；瀏覽器驗證每日／新手／紀念冊、共用情境題庫及作答遷移，以及收藏冊一般／示範模式、1280／390／320px、跨頁入口與記憶體示範隔離，均無頁面 JavaScript 錯誤。

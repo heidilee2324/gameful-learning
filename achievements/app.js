@@ -1,6 +1,6 @@
 import { mountTeacherAchievements } from './achievements.js';
 import { AchievementEngine } from './achievements-engine.js';
-import { FEATURE_BY_ID, DEFAULT_FEATURES } from './achievements-data.js';
+import { DEFAULT_FEATURES } from './achievements-data.js';
 const params=new URLSearchParams(location.search),demo=params.get('demo')==='1';
 const now=Date.now(),previewEngine=new AchievementEngine({enabledFeatures:[...DEFAULT_FEATURES,'login']});
 if(demo) previewEngine.importHistory({
@@ -16,9 +16,15 @@ const taskRoot=document.querySelector('#task-preview');
 let taskPreview=null;
 
 async function navigatePreviewTask(destination) {
+  if(destination.module==='scenario') {
+    const url=new URL('../scenario-practice/',document.baseURI);
+    if(demo)url.searchParams.set('demo','1');
+    location.assign(url.href);
+    return {handled:true};
+  }
   // Reuse the existing task module. Other features are connected by the island
   // host through onNavigate once their actual panels or URLs are available.
-  if(!['teacher-tasks','scenario'].includes(destination.module)) return false;
+  if(destination.module!=='teacher-tasks') return false;
   let tasksModule=window.__teacherTaskPreview;
   if(!tasksModule) {
     if(!document.querySelector('[data-preview-task-style]')) {
@@ -34,19 +40,13 @@ async function navigatePreviewTask(destination) {
     demo,
     previewView:demo?'daily':null,
     onClose(){
-      taskRoot.hidden=true;document.querySelector('#task-navigation-note').hidden=true;document.querySelector('.preview-bar').hidden=false;
+      taskRoot.hidden=true;document.querySelector('#task-navigation-note').hidden=true;
       collection.open();root.scrollIntoView({block:'start',behavior:'auto'});
     }
   });
-  taskPreview.open({view:destination.module==='scenario'?'daily':destination.view});
+  taskPreview.open({view:destination.view});
   const note=document.querySelector('#task-navigation-note');
   note.hidden=true;
-  if(destination.module==='scenario') {
-    const scenarioTask=taskPreview.getState().daily.find(task=>task.catalogId.startsWith('scenario-') && !task.legacyClaim);
-    if(scenarioTask) taskRoot.querySelector(`[data-open-daily="${scenarioTask.id}"]`)?.click();
-    else {note.textContent='情境任務依今日任務派發；若今天未安排，會在後續每日任務中抽選。';note.hidden=false;}
-  }
-  document.querySelector('.preview-bar').hidden=true;
   return {handled:true,scrollTarget:taskRoot,focusTarget:taskRoot.querySelector('[role="tab"][aria-selected="true"]')};
 }
 const collection=mountTeacherAchievements(root,{
@@ -56,18 +56,5 @@ const collection=mountTeacherAchievements(root,{
   onNavigate:navigatePreviewTask,
   onClose(){rest.hidden=false;document.querySelector('#reopen').focus();}
 });
-document.querySelector('#preview-label').textContent=demo?'互動預覽・範例紀錄不會保存':'成就收藏冊・本機進度';
-const link=document.querySelector('#preview-switch');link.textContent=demo?'查看全新狀態':'使用範例紀錄';link.href=demo?'./':'?demo=1';
-const award=document.querySelector('#preview-award');award.hidden=!demo;
-award.addEventListener('click',()=>{
-  const state=collection.getState();
-  const feature=FEATURE_BY_ID[document.querySelector('.ab-category').value==='practice'?'scenario':'mood'];
-  const current=state.records[feature.id].length,target=feature.levels.find(value=>value>current);
-  if(target) {
-    const time=Date.now();
-    for(let i=0;i<target-current;i++)collection.recordActivity({id:`demo-added-${feature.id}-${current+i}`,entityId:`demo-added-${feature.id}-${current+i}`,type:feature.event,occurredAt:time});
-  } else award.disabled=true;
-});
-root.addEventListener('change',()=>{award.disabled=false;});
 document.querySelector('#reopen').addEventListener('click',()=>{rest.hidden=true;collection.open();});
 window.teacherAchievements=collection;

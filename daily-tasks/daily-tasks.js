@@ -1,7 +1,7 @@
 import { NOVICE_TASKS, DAILY_POOL, DAILY_ONCE, TASK_EVENTS } from './daily-tasks-data.js';
 import { TaskEngine, STORAGE_KEY, REWARDS, makeDemoState, nextResetAt } from './daily-tasks-engine.js';
-import { SCHOOL_LEVELS } from './daily-scenarios-data.js';
-import { ScenarioUI } from './daily-scenarios-ui.js';
+
+
 
 export { TASK_EVENTS } from './daily-tasks-data.js';
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -60,17 +60,10 @@ class TeacherTaskJournal {
       onComplete: completion => queueMicrotask(() => { if (!this.destroyed) this.emit(TASK_EVENTS.complete, completion); })
     });
     this.renderChrome();
-    this.scenarios = new ScenarioUI({
-      root: this.query('.ttm-shell'), prefix: this.prefix, engine: this.engine,
-      beforeAction: () => this.checkReset(),
-      onChange: () => { this.renderDaily(); this.renderNewbie(); this.emitChanged(); },
-      onNotice: message => this.toast(message)
-    });
     this.activeTab = options.demo && options.previewView === 'album' ? 'newbie' : options.demo && options.previewView === 'daily' ? 'daily' : this.engine.allNoviceClaimed() ? 'daily' : 'newbie';
     this.render();
     this.bindEvents();
     this.scheduleReset();
-    this.later(() => { if (!this.root.hidden && this.activeTab === 'daily') this.scenarios.requireLevel(); }, 0);
   }
 
   query(selector) { return this.root.querySelector(selector); }
@@ -84,7 +77,7 @@ class TeacherTaskJournal {
   renderChrome() {
     const p = this.prefix;
     this.root.innerHTML = `<section class="ttm-shell" aria-label="任務手帳">
-      <header class="ttm-header"><div><p class="ttm-brand">師在不容易</p><h1 class="ttm-title">成長手帳</h1></div><div class="ttm-header-actions">${this.options.demo ? '<span class="ttm-demo-label">示範資料</span>' : ''}<button class="ttm-close" type="button" data-action="close" aria-label="關閉任務頁，返回小島">${icon('close')}</button></div></header>
+      <header class="ttm-header"><div><p class="ttm-brand">師在不容易</p><h1 class="ttm-title">成長手帳</h1></div><div class="ttm-header-actions"><button class="ttm-close" type="button" data-action="close" aria-label="關閉任務頁，返回小島">${icon('close')}</button></div></header>
       <nav class="ttm-tabs" role="tablist" aria-label="任務分頁"><button class="ttm-tab" id="${p}-tab-newbie" type="button" role="tab" data-tab="newbie" aria-controls="${p}-newbie" aria-selected="true">新手任務</button><button class="ttm-tab" id="${p}-tab-daily" type="button" role="tab" data-tab="daily" aria-controls="${p}-daily" aria-selected="false">每日任務</button></nav>
       <main class="ttm-ground"><section id="${p}-newbie" role="tabpanel" aria-labelledby="${p}-tab-newbie" class="ttm-newbie-panel"></section><section id="${p}-daily" role="tabpanel" aria-labelledby="${p}-tab-daily" class="ttm-daily-panel" hidden></section><div class="ttm-grass-edge" aria-hidden="true"><span>〃</span><span>·</span><span>〃</span><span>·</span><span>〃</span></div></main>
       <div class="ttm-floats" aria-hidden="true"></div><p class="ttm-toast" role="status" hidden></p><p class="ttm-sr" role="status" aria-live="polite"></p>
@@ -97,7 +90,6 @@ class TeacherTaskJournal {
     this.renderDaily();
     this.updateTabState();
     this.refreshDialog();
-    this.scenarios?.refresh();
   }
 
   renderNewbie(newBloomId = null) {
@@ -122,10 +114,8 @@ class TeacherTaskJournal {
     return `<article class="ttm-task${claimed ? ' is-claimed' : ''}" data-instance="${instance.id}"><button class="ttm-icon-frame${ready ? ' is-ready' : ''}${claimed ? ' is-claimed' : ''}" type="button" data-daily-icon="${instance.id}" aria-label="${ready ? '領取獎勵：' : claimed ? '已領取獎勵，查看任務：' : '查看任務：'}${escapeHTML(title)}">${icon(task.icon)}${claimed ? '<span class="ttm-claimed-check" aria-hidden="true">✓</span>' : ''}</button><button class="ttm-task-open" type="button" data-open-daily="${instance.id}" aria-label="查看${escapeHTML(title)}的詳情"><span class="ttm-task-title">${escapeHTML(title)}</span><span class="ttm-task-state"><span class="ttm-task-progress">${instance.current}／${instance.target}</span>${claimed ? '<span class="ttm-claimed-label">已領取</span>' : ''}</span></button></article>`;
   }
   renderDaily() {
-    const allClaimed = this.engine.state.daily.every(t => Number.isFinite(t.claimedAt));
-    const level = SCHOOL_LEVELS.find(item => item.id === this.engine.state.schoolLevel);
-    const exhausted = !!level && !this.engine.hasUnassignedScenarios() && !this.engine.state.daily.some(task => this.engine.template(task).kind === 'scenario');
-    this.query('.ttm-daily-panel').innerHTML = `<div class="ttm-section-head"><div><p class="ttm-eyebrow">一點點，就很好</p><h2 class="ttm-heading">今天，做一件小事</h2></div><p class="ttm-refresh-time">每日 3 項・06:00 更新</p></div><div class="ttm-level-setting"><span>情境題的學段／類別：${level ? level.label : '尚未選擇'}</span><button type="button" class="ttm-route-link" data-action="school-level">${level ? '更改' : '選擇學段／類別'}</button></div>${exhausted ? '<p class="ttm-scenario-exhausted" role="status">這個學段／類別的情境題已派完，先安排其他每日任務。新題加入後會再納入抽選。</p>' : ''}<div class="ttm-list" aria-label="今天固定的三個每日任務">${this.engine.state.daily.map(t => this.dailyMarkup(t)).join('')}</div>${allClaimed ? '<p class="ttm-daily-finished" role="status">今天的三個任務都完成了，明天早上 6 點再來看看。</p>' : ''}`;
+    const allClaimed=this.engine.state.daily.every(t=>Number.isFinite(t.claimedAt));
+    this.query('.ttm-daily-panel').innerHTML=`<div class="ttm-section-head"><div><p class="ttm-eyebrow">一點點，就很好</p><h2 class="ttm-heading">今天，做一件小事</h2></div><p class="ttm-refresh-time">每日 3 項・06:00 更新</p></div><div class="ttm-list" aria-label="今天固定的三個每日任務">${this.engine.state.daily.map(t=>this.dailyMarkup(t)).join('')}</div>${allClaimed?'<p class="ttm-daily-finished" role="status">今天的三個任務都完成了，明天早上 6 點再來看看。</p>':''}`;
   }
 
   updateTabState() {
@@ -140,12 +130,10 @@ class TeacherTaskJournal {
   selectTab(tab, focus = false) {
     if (!['newbie','daily'].includes(tab)) return;
     this.closeDetails();
-    this.scenarios.closeAll();
     this.activeTab = tab;
     this.query('.ttm-floats').replaceChildren();
     this.updateTabState();
     if (focus) this.query(`[data-tab="${tab}"]`).focus();
-    if (tab === 'daily') this.scenarios.requireLevel();
   }
 
   bindEvents() {
@@ -162,7 +150,6 @@ class TeacherTaskJournal {
         if (task.current >= task.target && !Number.isFinite(task.claimedAt)) this.claimDaily(task.id, target);
         else this.openDetails('daily', task.id);
       } else if (target.dataset.action === 'close') this.close();
-      else if (target.dataset.action === 'school-level') this.scenarios.openLevel();
       else if (target.dataset.action === 'original-route') { this.viewOriginalRoute = true; this.renderNewbie(); }
       else if (target.dataset.action === 'album') { this.viewOriginalRoute = false; this.renderNewbie(); }
     });
@@ -192,11 +179,6 @@ class TeacherTaskJournal {
   openDetails(scope, id) {
     if (this.checkReset()) return;
     const instance = scope === 'daily' ? this.engine.state.daily.find(task => task.id === id) : null;
-    if (instance && this.engine.template(instance).kind === 'scenario' && !instance.legacyClaim) {
-      this.closeDetails(true);
-      this.scenarios.open(id);
-      return;
-    }
     this.dialogTask = { scope, id };
     if (!this.refreshDialog()) return;
     const dialog = this.query('.ttm-dialog');
@@ -270,7 +252,6 @@ class TeacherTaskJournal {
   checkReset() {
     const previousRewards = this.engine.state.rewards.length;
     if (!this.engine.rollover()) return false;
-    this.scenarios?.closeAll();
     this.closeDetails(true);
     this.render();
     this.scheduleReset();
@@ -289,18 +270,15 @@ class TeacherTaskJournal {
   open(request = {}) {
     const requestedView = ['daily','newbie'].includes(request?.view) ? request.view : null;
     this.closeDetails(true);
-    this.scenarios.closeAll();
     this.root.hidden = false;
     this.checkReset();
     this.viewOriginalRoute = requestedView === 'newbie';
     this.activeTab = requestedView || (this.engine.allNoviceClaimed() ? 'daily' : 'newbie');
     this.render();
     this.query(`[data-tab="${this.activeTab}"]`).focus({ preventScroll: true });
-    if (this.activeTab === 'daily') this.scenarios.requireLevel();
   }
   close() {
     this.closeDetails(true);
-    this.scenarios.closeAll();
     this.root.hidden = true;
     this.emit(TASK_EVENTS.close, {});
     this.options.onClose?.();
@@ -311,7 +289,6 @@ class TeacherTaskJournal {
     clearTimeout(this.resetTimer);
     this.timers.forEach(clearTimeout);
     this.eventListeners.forEach(remove => remove());
-    this.scenarios.destroy();
     this.closeDetails(true);
     this.root.replaceChildren();
     this.root.classList.remove('ttm-root');

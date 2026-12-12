@@ -5,8 +5,8 @@ const levelLabel = value => SCHOOL_LEVELS.find(level => level.id === value)?.lab
 function avatar() { return '<span class="ttm-s-avatar" aria-hidden="true"><span class="ttm-s-shirt"></span><span class="ttm-s-face"><span class="ttm-s-eyes"></span><span class="ttm-s-mouth"></span></span><span class="ttm-s-hair"></span></span>'; }
 
 export class ScenarioUI {
-  constructor({ root, prefix, engine, beforeAction, onChange, onNotice }) {
-    Object.assign(this, { root, prefix, engine, beforeAction, onChange, onNotice });
+  constructor({ root, prefix, engine, beforeAction, onChange, onNotice, onClose = () => {} }) {
+    Object.assign(this, { root, prefix, engine, beforeAction, onChange, onNotice, onClose });
     this.taskId = null;
     this.pendingId = null;
     this.listeners = [];
@@ -14,14 +14,14 @@ export class ScenarioUI {
     this.container = document.createElement('div');
     this.container.className = 'ttm-scenario-ui';
     this.container.innerHTML = `
-      <dialog class="ttm-level-dialog" aria-labelledby="${prefix}-level-title">
-        <div class="ttm-level-paper"><div class="ttm-s-toolbar"><p class="ttm-eyebrow">每日任務</p><button type="button" class="ttm-s-close" data-s-action="close-level">稍後選擇</button></div>
+      ${engine.sharedBank ? '' : `<dialog class="ttm-level-dialog" aria-labelledby="${prefix}-level-title">
+        <div class="ttm-level-paper"><div class="ttm-s-toolbar"><p class="ttm-eyebrow">${engine.scenarioOnly ? '情境練習' : '每日任務'}</p><button type="button" class="ttm-s-close" data-s-action="close-level">稍後選擇</button></div>
           <h2 id="${prefix}-level-title">你在哪個教育現場？</h2><p class="ttm-level-description">選擇學段或類別，讓情境題更貼近你的日常。之後也可以更改。</p>
           <div class="ttm-level-options" role="radiogroup" aria-label="學段或類別">${SCHOOL_LEVELS.map(level => `<label class="ttm-s-choice"><input type="radio" name="${prefix}-level" value="${level.id}"><span>${level.label}</span></label>`).join('')}</div>
           <p class="ttm-level-change-note">更改只套用至下次新派發的情境任務，目前的題目與進度會保留。</p>
           <button type="button" class="ttm-s-primary ttm-level-save" data-s-action="save-level" disabled>儲存選擇</button>
         </div>
-      </dialog>
+      </dialog>`}
       <dialog class="ttm-scenario-drawer" aria-labelledby="${prefix}-scenario-title">
         <div class="ttm-s-paper"><div class="ttm-s-toolbar"><p class="ttm-eyebrow">情境任務</p><button type="button" class="ttm-s-close" data-s-action="close" autofocus>關閉</button></div>
           <p class="ttm-s-meta"></p><h2 class="ttm-s-title" id="${prefix}-scenario-title"></h2>
@@ -54,11 +54,11 @@ export class ScenarioUI {
     });
     this.listen(this.container, 'change', event => {
       if (!event.target.matches('input[type="radio"]')) return;
-      if (this.levelDialog.contains(event.target)) this.q('.ttm-level-save').disabled = false;
+      if (this.levelDialog?.contains(event.target)) this.q('.ttm-level-save').disabled = false;
       else this.act({ type: 'choice', value: Number(event.target.value) }, false);
     });
     this.listen(this.q('.ttm-s-text'), 'input', event => this.act({ type: 'answer', value: event.target.value }, false));
-    for (const dialog of [this.drawer, this.levelDialog]) {
+    for (const dialog of [this.drawer, this.levelDialog].filter(Boolean)) {
       this.listen(dialog, 'cancel', event => { event.preventDefault(); dialog === this.drawer ? this.close() : this.closeLevel(); });
       this.listen(dialog, 'click', event => {
         const rect = dialog.getBoundingClientRect();
@@ -68,8 +68,9 @@ export class ScenarioUI {
   }
   q(selector) { return this.container.querySelector(selector); }
   listen(target, type, handler) { target.addEventListener(type, handler); this.listeners.push(() => target.removeEventListener(type, handler)); }
-  requireLevel() { if (!this.engine.state.schoolLevel && !this.levelDialog.open) this.openLevel(); }
+  requireLevel() { if (this.levelDialog && !this.engine.state.schoolLevel && !this.levelDialog.open) this.openLevel(); }
   openLevel(pendingId = null) {
+    if (!this.levelDialog) return;
     if (this.beforeAction()) return;
     this.pendingId = pendingId;
     this.levelOpener = document.activeElement;
@@ -91,12 +92,12 @@ export class ScenarioUI {
   }
   closeLevel() {
     this.pendingId = null;
-    if (this.levelDialog.open) this.levelDialog.close();
+    if (this.levelDialog?.open) this.levelDialog.close();
     if (this.levelOpener?.isConnected) this.levelOpener.focus({ preventScroll: true });
   }
   open(id) {
     if (this.beforeAction()) return;
-    if (!this.engine.state.schoolLevel) { this.openLevel(id); return; }
+    if (!this.engine.sharedBank && !this.engine.state.schoolLevel) { this.openLevel(id); return; }
     const session = this.engine.ensureScenario(id);
     if (!session) return;
     clearTimeout(this.closeTimer);
@@ -106,12 +107,12 @@ export class ScenarioUI {
     if (!this.drawer.open) this.drawer.showModal();
     requestAnimationFrame(() => { if (!this.destroyed && this.drawer.open) this.drawer.classList.add('is-visible'); });
   }
-  current() { return this.engine.state.daily.find(task => task.id === this.taskId)?.scenario; }
+  current() { return this.engine.scenarioOnly ? this.engine.getScenario(this.taskId) : this.engine.state.daily.find(task => task.id === this.taskId)?.scenario; }
   render() {
     const session = this.current();
     if (!session) { this.close(true); return; }
     const node = scenarioNode(session), branch = session.mode === 'branch', text = session.mode === 'text', confirmed = session.confirmed[session.step];
-    this.q('.ttm-s-meta').textContent = `${levelLabel(session.level)}・${SCENARIO_MODES[session.mode]}${branch ? ` ${session.step + 1}／3` : ''}`;
+    this.q('.ttm-s-meta').textContent = `${this.engine.sharedBank ? '' : levelLabel(session.level) + '・'}${SCENARIO_MODES[session.mode]}${branch ? ` ${session.step + 1}／3` : ''}`;
     this.q('.ttm-s-title').textContent = node.title;
     this.q('.ttm-s-background').textContent = node.background;
     this.q('.ttm-s-conversation').innerHTML = node.lines.slice(0, session.revealed).map(item => `<div class="ttm-s-message ${item.kind}">${avatar()}<div class="ttm-s-message-copy"><span class="ttm-s-role">${esc(item.role)}</span><p class="ttm-s-bubble">${esc(item.text)}</p></div></div>`).join('');
@@ -130,8 +131,8 @@ export class ScenarioUI {
     this.q('.ttm-s-reference').textContent = fb.reference; this.q('.ttm-s-reason').textContent = fb.reason; this.q('.ttm-s-caution').textContent = fb.caution;
     this.q('.ttm-s-continue-row').hidden = !(branch && confirmed && session.step < 2);
     this.q('.ttm-s-complete').hidden = !scenarioComplete(session);
-    const task = this.engine.state.daily.find(item => item.id === this.taskId);
-    this.q('.ttm-s-complete').textContent = Number.isFinite(task?.claimedAt) ? '✓ 本次情境任務已完成並領獎。' : '✓ 本次情境任務已完成。關閉後，點發亮的圖示領取獎勵。';
+    const task = this.engine.scenarioOnly ? null : this.engine.state.daily.find(item => item.id === this.taskId);
+    this.q('.ttm-s-complete').textContent = this.engine.scenarioOnly ? '✓ 這次情境練習已完成，關閉後可回到清單選擇其他題目。' : Number.isFinite(task?.claimedAt) ? '✓ 本次情境任務已完成並領獎。' : '✓ 本次情境任務已完成。關閉後，點發亮的圖示領取獎勵。';
     const history = this.q('.ttm-s-history');
     const expanded = new Set([...history.querySelectorAll('details[open]')].map(item => item.dataset.step));
     history.hidden = !branch || session.step === 0;
@@ -171,6 +172,7 @@ export class ScenarioUI {
       if (button) button.focus({ preventScroll: true });
       else if (this.opener?.isConnected) this.opener.focus({ preventScroll: true });
       this.taskId = null;
+      if (!this.destroyed) this.onClose();
     };
     if (immediate) finish(); else this.closeTimer = setTimeout(finish, 250);
   }

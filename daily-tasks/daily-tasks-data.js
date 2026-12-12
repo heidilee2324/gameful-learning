@@ -33,10 +33,8 @@ export const DAILY_POOL = [
   { id: 'outfit-c', kind: 'outfit', title: '試試不一樣的搭配', icon: 'shirt', activity: 'avatar.updated', target: 1, description: '更換角色的一項外觀，試一種不同的搭配。', location: '前往角色外觀設定，更換服飾或配件並儲存。' },
   { id: 'game-a', kind: 'game', title: '玩一局，換換心情', icon: 'game', activity: 'minigame.completed', target: 1, description: '完成一局紓壓小遊戲，依照自己的步調遊玩。', location: '從小島進入紓壓小遊戲，選一款遊戲並完成一局。' },
   { id: 'game-b', kind: 'game', title: '留一小段遊戲時間', icon: 'game', activity: 'minigame.completed', target: 1, description: '選一款想玩的紓壓小遊戲，輕鬆完成一局。', location: '前往紓壓小遊戲區，選擇喜歡的遊戲並完成一局。' },
-  { id: 'game-c', kind: 'game', title: '讓自己輕鬆一下', icon: 'game', activity: 'minigame.completed', target: 1, description: '暫時把待辦放在一旁，玩一局自己選擇的小遊戲。', location: '前往紓壓小遊戲區，依照遊戲提示完成一局。' },
-  { id: 'scenario-a', kind: 'scenario', title: '情境任務：教室裡的小練習', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '讀一段教育現場的小情境，試著回應，並閱讀參考回饋。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' },
-  { id: 'scenario-b', kind: 'scenario', title: '情境任務：接住一個教學時刻', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '從一個校園互動時刻開始，想想可以怎麼處理。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' },
-  { id: 'scenario-c', kind: 'scenario', title: '情境任務：下一步怎麼回應', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '練習一種處理方式，看看後續可以如何關心。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' }
+  { id: 'game-c', kind: 'game', title: '讓自己輕鬆一下', icon: 'game', activity: 'minigame.completed', target: 1, description: '暫時把待辦放在一旁，玩一局自己選擇的小遊戲。', location: '前往紓壓小遊戲區，依照遊戲提示完成一局。' }
+
 ];
 
 export const TASK_EVENTS = Object.freeze({
@@ -47,3 +45,10 @@ export const TASK_EVENTS = Object.freeze({
   open: 'teacher-tasks:open',
   change: 'teacher-tasks:changed'
 });
+
+// Read-only compatibility catalog; never used for new daily assignments.
+export const LEGACY_SCENARIO_TASKS = [
+  { id: 'scenario-a', kind: 'scenario', title: '情境任務：教室裡的小練習', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '讀一段教育現場的小情境，試著回應，並閱讀參考回饋。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' },
+  { id: 'scenario-b', kind: 'scenario', title: '情境任務：接住一個教學時刻', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '從一個校園互動時刻開始，想想可以怎麼處理。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' },
+  { id: 'scenario-c', kind: 'scenario', title: '情境任務：下一步怎麼回應', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '練習一種處理方式，看看後續可以如何關心。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' }
+];

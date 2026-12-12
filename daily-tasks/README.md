@@ -1,51 +1,44 @@
 # 師在不容易｜成長手帳
 
-新手任務、每日任務與情境練習的獨立靜態模組。
+新手任務、每日任務與成長紀念冊的靜態模組。情境練習已拆成獨立頁面。
 
 - [一般模式](https://heidilee2324.github.io/gameful-learning/daily-tasks/)
 - [每日任務示範](https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily)
 - [新手紀念冊示範](https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=album)
+- [獨立情境練習](https://heidilee2324.github.io/gameful-learning/scenario-practice/)
 
-## 使用方式
+## 每日任務
 
-開啟每日任務，首次可選幼兒園、國小、國中、高中職或特殊教育。點情境卡後，題目在畫面中央以手帳視窗呈現；手機保留四周留白。點「繼續對話」逐句閱讀，完成作答後顯示參考回饋。
+每天台灣時間 06:00 更新，固定為心情覺察、微小成就各一項，加上從教學靈感、回顧反思、自我照顧、教學題材發想、布置小島、更換角色外觀、紓壓小遊戲七類抽選的一項。領獎後不補第四張；頁面開著也會自動換日。
 
-點「關閉」、視窗外背景或按 Escape 可關閉。單選、一句話回答與三段分支情境隨新任務隨機派發；重開同一題保留答案與進度。這是練習回饋，不判對錯、不評分，也不使用 AI 評讀自由文字。
+每日清單不再出現情境卡，也不顯示學段選擇視窗。頁首不顯示「示範資料」標示或情境練習入口；情境練習由獨立網址進入。一般任務詳情仍在中央淡入淡出，圖示呼吸微光表示可領獎，已領後保留卡片與進度。
 
-每天台灣時間 06:00 更新，固定為心情覺察、微小成就各一項，加上從八類任務抽選的一項，領獎後不補第四張。情境題共二十五題，各學段／類別五題，皆為待教育專業審閱的原創試行情境。
+## 舊情境資料
 
-一般模式在派題時記錄情境 ID，未完成也不重派。更改學段、領獎與換日不清除派題歷史。某個學段題目耗盡後先改派其他每日任務，未來加入新 ID 後再納入抽選。舊版沒有完整派題紀錄，升級時會保守避開原先五題；正在作答的題目與獎勵保留。
+舊未完成情境存入封存資料並以一般任務替換原卡，在獨立頁面可繼續原作答。舊已完成或已領情境保留原名額；已完成未領的自動結算一次，避免當天多派第四項。點數、新手、每日完成與成就歷史保留。
+
+新頁面會合併舊派題歷史，保留草稿並避免再次派題；新完成情境只計入情境成就與新手初體驗，不增加每日完成數或每日獎勵。詳見 [情境練習說明](../scenario-practice/README.md)。
 
 ## 本機啟動與測試
 
-這個模組無須安裝前端套件。若已安裝 Node.js，在儲存庫根目錄執行：
+無須安裝前端套件或編譯。在儲存庫根目錄執行：
 
 ```sh
-node daily-tasks/tools/serve.mjs
+node tools/serve-site.mjs
+node --test daily-tasks/tests/*.test.mjs scenario-practice/tests/*.test.mjs achievements/tests/*.test.mjs
 ```
 
-再開啟 `http://localhost:4173/?demo=1&view=daily`。或在 `daily-tasks/` 內執行 `node tools/serve.mjs`。
+開啟 `http://localhost:4175/gameful-learning/daily-tasks/?demo=1&view=daily`。單獨預覽每日頁也可執行 `node daily-tasks/tools/serve.mjs`，但跨頁連結需要上述完整網站伺服器。
 
-機制測試：
+瀏覽器腳本 `daily-tasks/tools/browser-check.cjs` 檢查每日、新手與紀念冊，`scenario-practice/tools/browser-check.cjs` 檢查獨立情境、舊資料搬移與成就。需可用的 Playwright 與 Chrome；前者接受 `PREVIEW_URL`，後者接受 `SITE_URL`。
 
-```sh
-node --test daily-tasks/tests/task-engine.test.mjs daily-tasks/tests/scenarios.test.mjs
-```
+## 檔案與資料限制
 
-瀏覽器驗證腳本位於 `tools/`，需要可用的 Playwright 與 Chrome；可用 `PREVIEW_URL` 指定本機伺服器。測試涵蓋中央定位、手機排版、三題型、對話與作答保存、30 項機制檢查及題庫耗盡替代任務。
-
-## 檔案
-
-- `index.html`、`app.js`、`styles.css`：獨立展示頁。
 - `daily-tasks.js`、`daily-tasks.css`：新手、每日清單與領獎介面。
-- `daily-tasks-engine.js`、`daily-tasks-data.js`：換日、派題、獎勵、事件與卡片資料。
-- `daily-scenarios-data.js`、`daily-scenarios-extra.js`：學段與二十五題原創題庫。
-- `daily-scenarios-state.js`、`daily-scenarios-ui.js`、`daily-scenarios.css`：作答狀態、中央視窗與樣式。內部舊類別名稱 `ttm-scenario-drawer` 為相容性保留，實際顯示已改為中央視窗。
+- `daily-tasks-engine.js`、`daily-tasks-data.js`：換日、抽選、獎勵與舊資料轉換；舊情境卡定義僅供相容，不再派出。
+- `daily-scenarios-data.js`、`daily-scenarios-extra.js`：五類、二十五題共用原創題庫。
+- `daily-scenarios-state.js`、`daily-scenarios-ui.js`、`daily-scenarios.css`：供獨立情境頁重用的作答邏輯、中央視窗與樣式。
 
-## 資料與整合限制
+一般模式使用目前瀏覽器的 `teacher-tasks:journal:v1`；自由文字與派題紀錄移由獨立情境頁的 `teacher-tasks:scenarios:v1` 保存，舊封存仍保留。示範只在記憶體運作，不寫入一般進度。沒有帳號、雲端保存或跨裝置同步；不同網站來源的進度不會自動同步。
 
-一般進度與自由文字只保存在目前瀏覽器的 `teacher-tasks:journal:v1`，不送到 GitHub。清除網站資料或換裝置後無法保證不再遇到舊題。示範模式只使用記憶體，重新整理會重置，也不寫入一般存檔。
-
-GitHub Pages 與先前網站、本機預覽為不同來源，進度不會自動搬移。相同 GitHub Pages 網域的其他模組可能存取同來源儲存；本模組不讀寫其他模組的儲存鍵。
-
-心情、資源、布置與小遊戲等外部功能仍需由主平台發送完成事件；目前未接帳號、雲端同步或共用錢包。平台主畫面、小島入口與新手分類搬移維持原先待辦。未啟用自動補題或定期草稿排程。
+心情、資源、布置與小遊戲等外部功能仍需主平台發送完成事件；尚未接共用錢包或小島擺放。未啟用自動補題或草稿排程。

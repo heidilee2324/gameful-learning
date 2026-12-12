@@ -1,4 +1,4 @@
-@import url('./daily-scenarios.css');
+
 
 .ttm-root {
   --ttm-ink: var(--ink, #354b43);
@@ -40,7 +40,6 @@
 .ttm-root .ttm-brand { font-size: .8125rem; letter-spacing: .16em; color: var(--ttm-muted); margin-bottom: 6px; }
 .ttm-root .ttm-title { font-size: 2rem; letter-spacing: .12em; line-height: 1.4; }
 .ttm-root .ttm-header-actions { display: flex; align-items: center; gap: 16px; padding-top: 3px; }
-.ttm-root .ttm-demo-label { color: var(--ttm-muted); font-size: .75rem; border: 1px solid var(--ttm-line); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
 .ttm-root .ttm-close { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--ttm-line); background: var(--ttm-white); transition: background .2s; }
 .ttm-root .ttm-close:hover { background: var(--ttm-soft); }
 .ttm-root .ttm-close svg { width: 20px; height: 20px; }
@@ -142,7 +141,6 @@
   .ttm-root .ttm-title { font-size: 1.625rem; }
   .ttm-root .ttm-brand { font-size: .75rem; }
   .ttm-root .ttm-header-actions { gap: 8px; }
-  .ttm-root .ttm-demo-label { display: none; }
   .ttm-root .ttm-close { width: 44px; height: 44px; }
   .ttm-root .ttm-tabs { padding: 0 22px; gap: 9px; }
   .ttm-root .ttm-tab { min-height: 52px; padding: 12px 23px 14px; font-size: .9375rem; }

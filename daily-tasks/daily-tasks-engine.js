@@ -1,6 +1,6 @@
-import { NOVICE_TASKS, DAILY_ONCE, DAILY_POOL } from './daily-tasks-data.js';
+import { NOVICE_TASKS, DAILY_ONCE, DAILY_POOL, LEGACY_SCENARIO_TASKS } from './daily-tasks-data.js';
 import { isSchoolLevel, LEGACY_SCENARIO_IDS } from './daily-scenarios-data.js';
-import { availableScenarios, createScenario, restoreScenario, updateScenario, scenarioComplete } from './daily-scenarios-state.js';
+import { restoreScenario, scenarioComplete } from './daily-scenarios-state.js';
 
 export const STORAGE_KEY = 'teacher-tasks:journal:v1';
 export const REWARDS = Object.freeze({ novice: 20, daily: 10 });
@@ -8,7 +8,7 @@ export const dayKeyAt = (timestamp = Date.now()) => new Date(timestamp + 2 * 360
 export const nextResetAt = timestamp => Date.parse(dayKeyAt(timestamp) + 'T22:00:00.000Z');
 const iso = timestamp => new Date(timestamp).toISOString();
 const clone = value => JSON.parse(JSON.stringify(value));
-const CATALOG = [...DAILY_ONCE, ...DAILY_POOL];
+const CATALOG = [...DAILY_ONCE, ...DAILY_POOL, ...LEGACY_SCENARIO_TASKS];
 const ACTIVITY_TYPES = new Set([...CATALOG, ...NOVICE_TASKS].map(t => t.activity));
 
 export class TaskEngine {
@@ -22,15 +22,15 @@ export class TaskEngine {
     this.state = this.restore(state);
     this.syncCompletedDaily(false);
     this.rollover();
-    this.resolvePendingScenarios();
     this.persist();
   }
 
   restore(input) {
-    const fresh = { version: 1, dayKey: '', daily: [], novice: {}, seenEvents: [], recentKinds: [], recentVariants: [], points: 0, sequence: 0, rewards: [], completedDaily: [], schoolLevel: null, scenarioHistoryVersion: 1, assignedScenarioIds: [] };
+    const fresh = { version: 1, dayKey: '', daily: [], novice: {}, seenEvents: [], recentKinds: [], recentVariants: [], points: 0, sequence: 0, rewards: [], completedDaily: [], schoolLevel: null, scenarioHistoryVersion: 1, assignedScenarioIds: [], archivedScenarios: [] };
     if (!input || input.version !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(input.dayKey || '')) return fresh;
     try {
       const s = clone(input);
+      s.archivedScenarios = Array.isArray(s.archivedScenarios) ? s.archivedScenarios.filter(t => t && typeof t.id === 'string').map(t => ({...t,scenario:restoreScenario(t.scenario)})).filter(t => t.scenario) : [];
       s.schoolLevel = isSchoolLevel(s.schoolLevel) ? s.schoolLevel : null;
       // Keep stable IDs even when a question is temporarily removed from the bank.
       // Do not cap or reset this history at rollover, claim, or category change.
@@ -67,6 +67,7 @@ export class TaskEngine {
       s.rewards = Array.isArray(s.rewards) ? s.rewards.slice(-200) : [];
       s.completedDaily = Array.isArray(s.completedDaily) ? s.completedDaily.filter(r => r?.scope === 'daily' && typeof r.taskId === 'string' && Number.isFinite(Date.parse(r.completedAt))) : [];
       for (const item of [...s.rewards, ...s.completedDaily]) if (item.kind === 'scenario' && typeof item.questionId === 'string' && item.questionId.length <= 200) assigned.add(item.questionId);
+      s.archivedScenarios.forEach(t=>assigned.add(t.scenario.questionId));
       s.assignedScenarioIds = [...assigned];
       s.points = Number.isFinite(s.points) && s.points >= 0 ? s.points : 0;
       s.sequence = Number.isInteger(s.sequence) && s.sequence >= 0 ? s.sequence : 0;
@@ -99,65 +100,34 @@ export class TaskEngine {
   instance(template, now = this.now()) {
     this.state.sequence += 1;
     const instance = { id: `${this.state.dayKey}:${this.state.sequence}`, catalogId: template.id, current: 0, target: template.target, assignedAt: now, completedAt: null, claimedAt: null, entities: [] };
-    if (template.kind === 'scenario') instance.scenario = this.assignScenario();
     return instance;
   }
 
-  assignScenario() {
-    const session = createScenario(this.state.schoolLevel, this.random, this.state.assignedScenarioIds);
-    // Mark at assignment, not at completion: skipping a question cannot reroll it.
-    if (session) this.state.assignedScenarioIds.push(session.questionId);
-    return session;
-  }
-
-  hasUnassignedScenarios() {
-    return !isSchoolLevel(this.state.schoolLevel) || availableScenarios(this.state.schoolLevel, this.state.assignedScenarioIds).length > 0;
-  }
-
-  resolvePendingScenarios() {
-    if (!isSchoolLevel(this.state.schoolLevel)) return false;
-    let changed = false;
-    for (const task of this.state.daily) {
-      if (this.template(task).kind !== 'scenario' || task.scenario || task.current >= task.target || Number.isFinite(task.claimedAt)) continue;
-      const session = this.assignScenario();
-      if (session) task.scenario = session;
-      else {
-        // Only an unassigned placeholder may be replaced. An active question,
-        // earned reward, or a fourth card is never introduced by exhaustion.
-        Object.assign(task, this.instance(this.chooseRepeat(this.state.daily, 'scenario')));
-        delete task.scenario;
-      }
-      changed = true;
+  archiveLegacyScenarios() {
+    let changed=false;
+    for(const task of this.state.daily) {
+      if(this.template(task).kind!=='scenario' || !task.scenario || this.state.archivedScenarios.some(t=>t.id===task.id)) continue;
+      this.state.archivedScenarios.push(clone(task)); changed=true;
     }
     return changed;
   }
 
-  setSchoolLevel(level) {
-    if (!isSchoolLevel(level)) return false;
-    this.rollover();
-    this.state.schoolLevel = level;
-    // An assigned question keeps its original level, mode and answers.
-    this.resolvePendingScenarios();
-    this.persist();
-    return true;
-  }
-
-  ensureScenario(id) {
-    const task = this.state.daily.find(item => item.id === id);
-    if (!task || this.template(task).kind !== 'scenario' || !isSchoolLevel(this.state.schoolLevel)) return null;
-    if (!task.scenario) { this.resolvePendingScenarios(); this.persist(); }
-    return this.template(task).kind === 'scenario' ? task.scenario : null;
-  }
-
-  updateScenario(id, action) {
-    if (this.rollover()) return false;
-    const session = this.ensureScenario(id);
-    if (!updateScenario(session, action)) return false;
-    if (scenarioComplete(session)) {
-      // One completion ID covers progress, novice unlock and badge notification.
-      this.recordActivity({ id: `scenario:${id}`, type: 'scenario.completed', entityId: id });
-    } else this.persist();
-    return true;
+  migrateSeparatedScenarios() {
+    let changed=false;
+    this.state.daily=this.state.daily.map(task=>{
+      if(this.template(task).kind!=='scenario') return task;
+      changed=true;
+      if(task.current>=task.target) {
+        if(!Number.isFinite(task.claimedAt)) {
+          this.award('daily',task.id,'scenario',true,task.completedAt ?? this.now());
+          task.claimedAt=this.now();
+        }
+        // Keep an earned slot occupied instead of granting a fourth task today.
+        return {...task,catalogId:DAILY_POOL[0].id,legacyClaim:true};
+      }
+      return this.instance(this.chooseRepeat(this.state.daily));
+    });
+    return changed;
   }
 
   migrateFixedDaily() {
@@ -188,7 +158,7 @@ export class TaskEngine {
 
   chooseRepeat(active = [], excluded = '') {
     const kinds = new Set(active.map(t => this.template(t)?.kind));
-    const eligible = DAILY_POOL.filter(t => t.kind !== 'scenario' || this.hasUnassignedScenarios());
+    const eligible = DAILY_POOL;
     let candidates = eligible.filter(t => !kinds.has(t.kind) && t.kind !== excluded && !this.state.recentKinds.includes(t.kind));
     if (!candidates.length) candidates = eligible.filter(t => !kinds.has(t.kind) && t.kind !== excluded);
     const fresh = candidates.filter(t => !this.state.recentVariants.includes(t.id));
@@ -199,8 +169,14 @@ export class TaskEngine {
 
   rollover() {
     const now = this.now(), key = dayKeyAt(now);
+    const archived=this.archiveLegacyScenarios();
     this.syncCompletedDaily();
-    if (key === this.state.dayKey) { this.migrateFixedDaily(); return false; }
+    if (key === this.state.dayKey) {
+      this.migrateFixedDaily();
+      const migrated=this.migrateSeparatedScenarios();
+      if(archived || migrated)this.persist();
+      return migrated;
+    }
     // A completed task never loses its reward just because the teacher left the page.
     for (const task of this.state.daily) if (task.current >= task.target && !Number.isFinite(task.claimedAt)) this.award('daily', task.id, this.template(task).kind, true, task.completedAt || now);
     this.state.dayKey = key;
@@ -291,7 +267,6 @@ export function makeDemoState(view, timestamp = Date.now()) {
   };
   s.daily[0].current = 1; s.daily[0].completedAt = timestamp - 30000;
   s.daily[1].current = 1; s.daily[1].completedAt = timestamp - 10000;
-  if (view === 'daily') { s.daily[2].catalogId = 'scenario-a'; s.daily[2].target = 1; s.daily[2].scenario = null; }
   if (view === 'album') NOVICE_TASKS.forEach((task, i) => { s.novice[task.id] = { completedAt: timestamp - (6 - i) * 3600000, claimedAt: timestamp - (6 - i) * 3600000 + 1000 }; });
   return engine.snapshot();
 }
