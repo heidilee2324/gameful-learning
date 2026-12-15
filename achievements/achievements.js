@@ -36,8 +36,8 @@ class TeacherAchievements {
     const p=this.prefix;
     this.root.innerHTML=`<section class="ab-shell" aria-label="成就收藏冊">
       <header class="ab-header"><div><p class="ab-brand">師在不容易</p><h1 class="ab-title">成就收藏冊</h1></div><div class="ab-header-actions"><button class="ab-close" type="button" data-action="close" aria-label="收好成就收藏冊">${icon('close')}</button></div></header>
-      <div class="ab-toolbar"><label class="ab-category-wrap"><span class="ab-sr">徽章分類</span><select class="ab-category" aria-label="徽章分類"></select>${icon('chevron','ab-select-chevron')}</label><p class="ab-total" aria-live="polite"></p></div>
-      <main class="ab-ground"><p class="ab-storage-note" hidden>目前無法在此瀏覽器保存進度，離開前請確認平台同步。</p><p class="ab-context"></p><div class="ab-sections"></div><p class="ab-footer">${icon('leaf')}<span>照自己的步調，慢慢收藏。</span></p></main>
+      <div class="ab-toolbar"><div class="ab-tabs" role="tablist" aria-label="徽章分類"></div></div>
+      <main class="ab-ground" id="${p}-panel" role="tabpanel"><p class="ab-storage-note" hidden>目前無法在此瀏覽器保存進度，離開前請確認平台同步。</p><p class="ab-total" aria-live="polite"></p><p class="ab-context"></p><div class="ab-sections"></div><p class="ab-footer">${icon('leaf')}<span>照自己的步調，慢慢收藏。</span></p></main>
     </section>
     <dialog class="ab-dialog" aria-labelledby="${p}-detail-title"><div class="ab-paper"></div></dialog>
     <aside class="ab-toast" aria-label="新獲得的徽章" hidden></aside><p class="ab-sr ab-announcement" role="status" aria-live="polite"></p>`;
@@ -53,9 +53,13 @@ class TeacherAchievements {
     const visible=this.engine.getVisibleBadges();
     const categories=CATEGORIES.filter(c=>visible.some(b=>b.category===c.id));
     if(!categories.some(c=>c.id===this.category)) this.category=categories[0]?.id || '';
-    const select=this.query('.ab-category');
-    select.innerHTML=categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
-    select.value=this.category; select.disabled=categories.length<2;
+    const tabs=this.query('.ab-tabs');
+    const focusedTab=document.activeElement?.dataset?.category;
+    tabs.innerHTML=categories.map(c=>`<button type="button" class="ab-tab" role="tab" id="${this.prefix}-tab-${c.id}" data-category="${c.id}" aria-selected="${c.id===this.category}" aria-controls="${this.prefix}-panel" tabindex="${c.id===this.category?0:-1}">${c.name}</button>`).join('');
+    const panel=this.query('.ab-ground');
+    if(this.category) panel.setAttribute('aria-labelledby',`${this.prefix}-tab-${this.category}`);
+    else panel.removeAttribute('aria-labelledby');
+    if(focusedTab) this.query(`[data-category="${focusedTab}"]`)?.focus({preventScroll:true});
     const badges=visible.filter(b=>b.category===this.category);
     const first=badges.filter(b=>b.first), cumulative=badges.filter(b=>!b.first);
     const firstComplete=first.length>0 && first.every(b=>b.earned);
@@ -98,7 +102,7 @@ class TeacherAchievements {
   finishDetails() {
     const previous=this.dialogId;this.dialogId=null;
     this.root.querySelectorAll('[data-badge]').forEach(el=>el.setAttribute('aria-expanded','false'));
-    if(!this.root.hidden) (this.query(`[data-badge="${previous}"]`) || this.query('.ab-category'))?.focus({preventScroll:true});
+    if(!this.root.hidden) (this.query(`[data-badge="${previous}"]`) || this.query('.ab-tab[aria-selected="true"]'))?.focus({preventScroll:true});
   }
   async navigateToTask() {
     if(this.navigating || !this.dialogId) return false;
@@ -162,7 +166,7 @@ class TeacherAchievements {
   dismissToast() {
     const wasFocused=this.query('.ab-toast')?.contains(document.activeElement);
     this.query('.ab-toast').hidden=true;this.toastIds=[];clearTimeout(this.toastTimer);
-    if(wasFocused && !this.root.hidden) this.query('.ab-category')?.focus({preventScroll:true});
+    if(wasFocused && !this.root.hidden) this.query('.ab-tab[aria-selected="true"]')?.focus({preventScroll:true});
   }
   pull() {
     if(!this.storage) return;
@@ -189,10 +193,19 @@ class TeacherAchievements {
     this.loginTimer=setTimeout(()=>this.setAuthenticated(this.authenticated),Math.max(100,next-now+100));
   }
   bind() {
-    this.listen(this.query('.ab-category'),'change',event=>{this.category=event.target.value;this.render();});
+    this.listen(this.query('.ab-tabs'),'keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      const tabs=[...this.root.querySelectorAll('.ab-tab')];if(!tabs.length)return;
+      event.preventDefault();
+      const index=tabs.findIndex(tab=>tab.dataset.category===this.category);
+      const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      this.category=tabs[next].dataset.category;this.render();
+      this.query(`[data-category="${this.category}"]`)?.focus();
+    });
     this.listen(this.root,'click',event=>{
       const button=event.target.closest('button');if(!button || !this.root.contains(button))return;
-      if(button.dataset.badge) this.openDetails(button.dataset.badge);
+      if(button.dataset.category) {this.category=button.dataset.category;this.render();this.query(`[data-category="${this.category}"]`)?.focus({preventScroll:true});}
+      else if(button.dataset.badge) this.openDetails(button.dataset.badge);
       else if(button.dataset.toastBadge) {const id=button.dataset.toastBadge;this.dismissToast();this.openDetails(id);}
       else if(button.dataset.action==='close') this.close();
       else if(button.dataset.action==='close-dialog') this.closeDetails();
@@ -215,7 +228,7 @@ class TeacherAchievements {
     this.listen(this.query('.ab-toast'),'focusin',()=>clearTimeout(this.toastTimer));
   }
   setEnabledFeatures(ids) {return this.engine.setEnabledFeatures(ids);}
-  open() {this.root.hidden=false;this.syncTaskHistory();this.render();this.query('.ab-category')?.focus({preventScroll:true});}
+  open() {this.root.hidden=false;this.syncTaskHistory();this.render();this.query('.ab-tab[aria-selected="true"]')?.focus({preventScroll:true});}
   close() {this.closeDetails();this.root.hidden=true;this.emit('teacher-badges:closed',{});this.options.onClose?.();}
   getState() {return this.engine.getState();}
   getInventory() {return structuredClone(Object.values(this.engine.state.inventory));}

@@ -101,3 +101,41 @@
   .ab-root .ab-context { padding: 10px 12px; }
   .ab-root .ab-first-grid { grid-template-columns: 1fr; }
 }
+
+/* 分類書籤沿用成長手帳的選取底色與底部標記。 */
+.ab-root .ab-toolbar { display: block; padding: 0 42px; }
+.ab-root .ab-tabs { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.ab-root .ab-tab {
+  position: relative;
+  min-height: 56px;
+  padding: 12px 22px 15px;
+  border: 1px solid var(--ab-line);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--ab-white);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+.ab-root .ab-tab:hover { background: var(--ab-soft); }
+.ab-root .ab-tab[aria-selected="true"] { background: #e4ebdc; padding-bottom: 21px; }
+.ab-root .ab-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ab-green);
+}
+.ab-root .ab-total { display: block; text-align: left; margin-bottom: 8px; }
+@media (max-width: 800px) {
+  .ab-root .ab-toolbar { padding-inline: 26px; }
+}
+@media (max-width: 540px) {
+  .ab-root .ab-toolbar { padding-inline: 16px; }
+  .ab-root .ab-tabs { gap: 6px; }
+  .ab-root .ab-tab { flex: 1 1 125px; min-height: 52px; padding: 10px 8px 14px; font-size: .9375rem; }
+  .ab-root .ab-tab[aria-selected="true"] { padding-bottom: 19px; }
+}
