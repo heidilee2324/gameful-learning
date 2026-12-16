@@ -1,6 +1,7 @@
 import { mountTeacherAchievements } from './achievements.js';
 import { AchievementEngine } from './achievements-engine.js';
 import { DEFAULT_FEATURES } from './achievements-data.js';
+import { grantTicketToStorage } from '../daily-tasks/daily-tasks-engine.js';
 const params=new URLSearchParams(location.search),demo=params.get('demo')==='1';
 const now=Date.now(),previewEngine=new AchievementEngine({enabledFeatures:[...DEFAULT_FEATURES,'login']});
 if(demo) previewEngine.importHistory({
@@ -53,8 +54,17 @@ const collection=mountTeacherAchievements(root,{
   demo,initialState:demo?previewEngine.getState():undefined,
   enabledFeatures:demo?[...DEFAULT_FEATURES,'login']:DEFAULT_FEATURES,
   category:params.get('category') || 'care',
+  onEarn:({badgeId})=>{
+    if(demo)return null;
+    const journal=window.teacherTaskJournal || window.__teacherTaskPreview;
+    return typeof journal?.grantTicket==='function'
+      ? journal.grantTicket('achievement',badgeId)
+      : grantTicketToStorage('achievement',badgeId);
+  },
   onNavigate:navigatePreviewTask,
   onClose(){rest.hidden=false;document.querySelector('#reopen').focus();}
 });
+// Convert previously earned badge rewards once; the task ledger deduplicates stable badge IDs.
+if(!demo) for(const badgeId of Object.keys(collection.getState().unlocks)) grantTicketToStorage('achievement',badgeId);
 document.querySelector('#reopen').addEventListener('click',()=>{rest.hidden=true;collection.open();});
 window.teacherAchievements=collection;

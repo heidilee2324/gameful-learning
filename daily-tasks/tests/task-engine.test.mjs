@@ -33,10 +33,10 @@ test('one activity may advance a novice task and its active daily task, without 
   const instance = engine.state.daily[0];
   assert.ok(engine.claimDaily(instance.id));
   assert.equal(engine.claimDaily(instance.id), null);
-  assert.equal(engine.state.points, 10);
+  assert.equal(engine.state.points, 0);
   assert.equal(engine.claimNovice('weather').amount, 20);
   assert.equal(engine.claimNovice('weather'), null);
-  assert.equal(engine.state.points, 30);
+  assert.equal(engine.state.points, 20);
 });
 
 test('the same three cards stay all day and no fourth task appears after claiming', () => {
@@ -53,7 +53,7 @@ test('the same three cards stay all day and no fourth task appears after claimin
   }
   assert.deepEqual(engine.state.daily.map(t => t.id), initialIds);
   assert.equal(engine.state.daily.every(t => Number.isFinite(t.claimedAt)), true);
-  assert.equal(engine.state.points, 30);
+  assert.equal(engine.state.points, 0);
   assert.equal(engine.state.completedDaily.length, 3);
 });
 
@@ -77,14 +77,14 @@ test('06:00 automatically credits ready rewards once, drops incomplete progress,
   setTime('2026-11-24T22:00:00.000Z');
   assert.equal(engine.rollover(), true);
   assert.equal(engine.state.dayKey, '2026-11-25');
-  assert.equal(engine.state.points, 10);
+  assert.equal(engine.state.points, 0);
   assert.equal(rewards.length, 1);
   assert.equal(rewards[0].automatic, true);
   assert.equal(engine.state.daily.length, 3);
   assert.equal(engine.state.daily.every(t => t.current === 0), true);
   assert.equal(engine.state.novice.weather.completedAt, noviceDate);
   assert.equal(engine.rollover(), false);
-  assert.equal(engine.state.points, 10);
+  assert.equal(engine.state.points, 0);
 });
 
 test('free-order novice completion is permanent after a save and reload', () => {
@@ -114,7 +114,7 @@ test('fixed daily cards, claimed markers and completion history survive reload, 
   assert.equal(restored.engine.state.completedDaily.length, 3);
   restored.setTime('2026-11-24T22:00:00.000Z');
   restored.engine.rollover();
-  assert.equal(restored.engine.state.points, 30);
+  assert.equal(restored.engine.state.points, 0);
   assert.equal(restored.rewards.length, 0);
   assert.equal(restored.engine.state.daily.length, 3);
   assert.equal(restored.engine.state.daily.every(t => t.current === 0 && t.claimedAt === null), true);
@@ -134,12 +134,12 @@ test('upgrading a rotating save counts earlier claims toward the three-task dail
   assert.equal(upgraded.engine.state.daily[0].id, originalId);
   assert.equal(upgraded.engine.state.daily[0].legacyClaim, true);
   assert.equal(upgraded.engine.state.daily.filter(t => Number.isFinite(t.claimedAt)).length, 1);
-  assert.equal(upgraded.engine.state.points, 10);
+  assert.equal(upgraded.engine.state.points, 0);
   for (const task of upgraded.engine.state.daily.filter(t => !Number.isFinite(t.claimedAt))) {
     for (let i=0;i<task.target;i++) upgraded.send(upgraded.engine.template(task).activity, {id:'upgrade-'+task.id+'-'+i,entityId:task.id+'-'+i});
     upgraded.engine.claimDaily(task.id);
   }
-  assert.equal(upgraded.engine.state.points, 30);
+  assert.equal(upgraded.engine.state.points, 0);
   assert.equal(upgraded.engine.state.daily.every(t => Number.isFinite(t.claimedAt)), true);
 });
 
@@ -177,7 +177,7 @@ test('upgrading preserves rewards earned on old rotating cards before the daily 
   saved.daily[0]={...saved.daily[0],id:saved.dayKey+':4',catalogId:'reflection-a',current:0,completedAt:null,claimedAt:null};
   saved.daily[1].current=1;saved.daily[1].completedAt=Date.parse('2026-11-25T02:00:00Z');
   const upgraded=make('2026-11-25T02:01:00Z',saved).engine;
-  assert.equal(upgraded.state.points,20);
+  assert.equal(upgraded.state.points,0);
   assert.equal(upgraded.state.daily.filter(t=>Number.isFinite(t.claimedAt)).length,2);
   assert.equal(upgraded.state.daily.length,3);
   assert.ok(upgraded.state.completedDaily.some(t=>t.kind==='achievement'));

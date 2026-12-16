@@ -102,6 +102,20 @@
   .ab-root .ab-first-grid { grid-template-columns: 1fr; }
 }
 
+.ab-root .ab-ticket-reward { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--ab-line); border-radius: 14px; background: #fffaf0; }
+.ab-root .ab-ticket-icon { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 16px; background: #f3e8cf; color: #786548; }
+.ab-root .ab-ticket-icon svg { width: 30px; height: 30px; }
+.ab-root .ab-ticket-reward strong { display: block; }
+.ab-root .ab-ticket-reward p { margin-top: 3px; color: var(--ab-muted); font-size: .875rem; font-weight: 400; }
+.ab-root .ab-toast-art { position: relative; }
+.ab-root .ab-toast-ticket { position: absolute; right: -7px; bottom: -3px; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ab-white); border-radius: 50%; background: #f3e8cf; color: #786548; }
+.ab-root .ab-toast-ticket svg { width: 17px; height: 17px; }
+@media (max-width: 540px) {
+  .ab-root .ab-ticket-reward { align-items: flex-start; gap: 10px; padding: 12px; }
+  .ab-root .ab-ticket-icon { width: 44px; height: 44px; }
+  .ab-root .ab-ticket-reward p { font-size: .8125rem; }
+}
+
 /* 分類書籤沿用成長手帳的選取底色與底部標記。 */
 .ab-root .ab-toolbar { display: block; padding: 0 42px; }
 .ab-root .ab-tabs { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }

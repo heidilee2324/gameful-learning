@@ -37,6 +37,28 @@ export const DAILY_POOL = [
 
 ];
 
+export const RAFFLE_ODDS = Object.freeze({
+  daily: Object.freeze({ common: 0.75, rare: 0.22, epic: 0.03 }),
+  achievement: Object.freeze({ common: 0.60, rare: 0.30, epic: 0.10 })
+});
+
+export const RAFFLE_PRIZES = Object.freeze([
+  ...[
+    ['knit-beanie', '針織毛帽', '🧶'], ['sprout-clip', '嫩芽髮夾', '🌱'], ['straw-hat', '草編帽', '👒'],
+    ['beret', '柔軟貝雷帽', '🧢'], ['round-glasses', '圓框眼鏡', '👓'], ['sunglasses', '太陽眼鏡', '🕶️'],
+    ['star-cheek-patch', '星星臉貼', '⭐'], ['knit-scarf', '針織圍巾', '🧣']
+  ].map(([id, name, icon]) => ({ id, name, icon, tier: 'common' })),
+  ...[
+    ['flower-crown', '花朵冠圈', '🌼'], ['bandana', '印花頭巾', '🎀'], ['bowtie', '小領結', '👔'],
+    ['leaf-cape', '葉片披肩', '🍃'], ['warm-mug', '暖心茶杯', '☕'], ['teaching-notebook', '靈感手札', '📒'],
+    ['star-lantern', '星光提燈', '🏮']
+  ].map(([id, name, icon]) => ({ id, name, icon, tier: 'rare' })),
+  ...[
+    ['clover-bouquet', '幸運草花束', '🍀'], ['wooden-fish', '手作木魚', '🐟'], ['canvas-satchel', '帆布側背包', '🎒'],
+    ['leaf-backpack', '森林葉片背包', '🌿'], ['sunny-pinwheel', '晴日風車', '🌞']
+  ].map(([id, name, icon]) => ({ id, name, icon, tier: 'epic' }))
+]);
+
 export const TASK_EVENTS = Object.freeze({
   activity: 'teacher-tasks:activity',
   complete: 'teacher-tasks:completed',

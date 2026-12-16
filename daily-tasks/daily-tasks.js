@@ -1,4 +1,4 @@
-import { NOVICE_TASKS, DAILY_POOL, DAILY_ONCE, TASK_EVENTS } from './daily-tasks-data.js';
+import { NOVICE_TASKS, DAILY_POOL, DAILY_ONCE, TASK_EVENTS, RAFFLE_ODDS, RAFFLE_PRIZES } from './daily-tasks-data.js';
 import { TaskEngine, STORAGE_KEY, REWARDS, makeDemoState, nextResetAt } from './daily-tasks-engine.js';
 
 
@@ -77,9 +77,9 @@ class TeacherTaskJournal {
   renderChrome() {
     const p = this.prefix;
     this.root.innerHTML = `<section class="ttm-shell" aria-label="任務手帳">
-      <header class="ttm-header"><div><p class="ttm-brand">師在不容易</p><h1 class="ttm-title">成長手帳</h1></div><div class="ttm-header-actions"><button class="ttm-close" type="button" data-action="close" aria-label="關閉任務頁，返回小島">${icon('close')}</button></div></header>
-      <nav class="ttm-tabs" role="tablist" aria-label="任務分頁"><button class="ttm-tab" id="${p}-tab-newbie" type="button" role="tab" data-tab="newbie" aria-controls="${p}-newbie" aria-selected="true">新手任務</button><button class="ttm-tab" id="${p}-tab-daily" type="button" role="tab" data-tab="daily" aria-controls="${p}-daily" aria-selected="false">每日任務</button></nav>
-      <main class="ttm-ground"><section id="${p}-newbie" role="tabpanel" aria-labelledby="${p}-tab-newbie" class="ttm-newbie-panel"></section><section id="${p}-daily" role="tabpanel" aria-labelledby="${p}-tab-daily" class="ttm-daily-panel" hidden></section><div class="ttm-grass-edge" aria-hidden="true"><span>〃</span><span>·</span><span>〃</span><span>·</span><span>〃</span></div></main>
+      <header class="ttm-header"><div><p class="ttm-brand">師在不容易</p><h1 class="ttm-title">成長手帳</h1></div><div class="ttm-header-actions"><span class="ttm-ticket-count" aria-live="polite">🎟 抽獎券 <b data-ticket-count>0</b></span><button class="ttm-close" type="button" data-action="close" aria-label="關閉任務頁，返回小島">${icon('close')}</button></div></header>
+      <nav class="ttm-tabs" role="tablist" aria-label="任務分頁"><button class="ttm-tab" id="${p}-tab-newbie" type="button" role="tab" data-tab="newbie" aria-controls="${p}-newbie" aria-selected="true">新手任務</button><button class="ttm-tab" id="${p}-tab-daily" type="button" role="tab" data-tab="daily" aria-controls="${p}-daily" aria-selected="false">每日任務</button><button class="ttm-tab" id="${p}-tab-raffle" type="button" role="tab" data-tab="raffle" aria-controls="${p}-raffle" aria-selected="false">獎品抽選</button></nav>
+      <main class="ttm-ground"><section id="${p}-newbie" role="tabpanel" aria-labelledby="${p}-tab-newbie" class="ttm-newbie-panel"></section><section id="${p}-daily" role="tabpanel" aria-labelledby="${p}-tab-daily" class="ttm-daily-panel" hidden></section><section id="${p}-raffle" role="tabpanel" aria-labelledby="${p}-tab-raffle" class="ttm-raffle-panel" hidden></section><div class="ttm-grass-edge" aria-hidden="true"><span>〃</span><span>·</span><span>〃</span><span>·</span><span>〃</span></div></main>
       <div class="ttm-floats" aria-hidden="true"></div><p class="ttm-toast" role="status" hidden></p><p class="ttm-sr" role="status" aria-live="polite"></p>
       <dialog class="ttm-dialog" aria-labelledby="${p}-dialog-title"><div class="ttm-paper"><span class="ttm-paper-holes" aria-hidden="true"></span><p class="ttm-eyebrow ttm-dialog-kind"></p><h2 class="ttm-dialog-title" id="${p}-dialog-title"></h2><section class="ttm-detail-section"><h3>任務內容</h3><p class="ttm-description"></p></section><section class="ttm-detail-section"><h3>從哪裡進行</h3><p class="ttm-location"></p></section><div class="ttm-detail-footer"><span class="ttm-dialog-progress"></span><span class="ttm-dialog-reward"></span></div></div></dialog>
     </section>`;
@@ -88,6 +88,7 @@ class TeacherTaskJournal {
   render(newBloomId = null) {
     this.renderNewbie(newBloomId);
     this.renderDaily();
+    this.renderRaffle();
     this.updateTabState();
     this.refreshDialog();
   }
@@ -118,6 +119,20 @@ class TeacherTaskJournal {
     this.query('.ttm-daily-panel').innerHTML=`<div class="ttm-section-head"><div><p class="ttm-eyebrow">一點點，就很好</p><h2 class="ttm-heading">今天，做一件小事</h2></div><p class="ttm-refresh-time">每日 3 項・06:00 更新</p></div><div class="ttm-list" aria-label="今天固定的三個每日任務">${this.engine.state.daily.map(t=>this.dailyMarkup(t)).join('')}</div>${allClaimed?'<p class="ttm-daily-finished" role="status">今天的三個任務都完成了，明天早上 6 點再來看看。</p>':''}`;
   }
 
+  renderRaffle() {
+    const count = source => this.engine.state.tickets.filter(ticket => ticket.source === source).length;
+    const recent = [...this.engine.state.prizeInventory].reverse().slice(0, 8).map(item => {
+      const prize = RAFFLE_PRIZES.find(row => row.id === item.itemId);
+      if (!prize) return '';
+      return `<article class="ttm-prize-item ttm-tier-${item.tier}"><span class="ttm-prize-icon">${prize.icon}</span><span>${escapeHTML(prize.name)}</span><small>${item.tier === 'common' ? '小島日常小物' : item.tier === 'rare' ? '精緻收藏品' : '稀有主題物'}</small></article>`;
+    }).join('');
+    const oddsMarkup = source => {
+      const odds = RAFFLE_ODDS[source];
+      return `<div class="ttm-odds-row"><span>小島日常小物 <small>8 款</small></span><b>${Math.round(odds.common * 100)}%</b></div><div class="ttm-odds-row"><span>精緻收藏品 <small>7 款</small></span><b>${Math.round(odds.rare * 100)}%</b></div><div class="ttm-odds-row"><span>稀有主題物 <small>5 款</small></span><b>${Math.round(odds.epic * 100)}%</b></div>`;
+    };
+    this.query('.ttm-raffle-panel').innerHTML = `<div class="ttm-section-head"><div><p class="ttm-eyebrow">一張券，抽一份小島禮物</p><h2 class="ttm-heading">獎品抽選</h2><p class="ttm-page-description">先抽獎品級別，再從該級物品中等機率抽出一款。</p></div></div><div class="ttm-raffle-grid"><article class="ttm-raffle-card"><div class="ttm-raffle-card-head"><span class="ttm-raffle-stamp">每日</span><h3>每日任務抽獎券</h3></div><p class="ttm-ticket-balance">目前有 <strong>${count('daily')}</strong> 張</p><div class="ttm-odds-list">${oddsMarkup('daily')}</div><button class="ttm-draw-button" type="button" data-draw-source="daily" ${count('daily') ? '' : 'disabled'}>抽一張每日券</button></article><article class="ttm-raffle-card"><div class="ttm-raffle-card-head"><span class="ttm-raffle-stamp ttm-stamp-achievement">徽章</span><h3>成就徽章抽獎券</h3></div><p class="ttm-ticket-balance">目前有 <strong>${count('achievement')}</strong> 張</p><div class="ttm-odds-list">${oddsMarkup('achievement')}</div><button class="ttm-draw-button" type="button" data-draw-source="achievement" ${count('achievement') ? '' : 'disabled'}>抽一張徽章券</button></article></div><section class="ttm-prize-shelf"><div class="ttm-prize-shelf-head"><div><p class="ttm-eyebrow">抽中的禮物會收進這裡</p><h3>我的獎品</h3></div><span>${this.engine.state.prizeInventory.length} 件</span></div>${recent ? `<div class="ttm-prize-inventory">${recent}</div>` : '<p class="ttm-prize-empty">完成任務或成就解鎖抽獎券，來抽一份小島禮物吧。</p>'}</section>`;
+  }
+
   updateTabState() {
     this.root.querySelectorAll('[data-tab]').forEach(button => {
       const selected = button.dataset.tab === this.activeTab;
@@ -126,9 +141,11 @@ class TeacherTaskJournal {
     });
     this.query('.ttm-newbie-panel').hidden = this.activeTab !== 'newbie';
     this.query('.ttm-daily-panel').hidden = this.activeTab !== 'daily';
+    this.query('.ttm-raffle-panel').hidden = this.activeTab !== 'raffle';
+    this.query('[data-ticket-count]').textContent = this.engine.state.tickets.length;
   }
   selectTab(tab, focus = false) {
-    if (!['newbie','daily'].includes(tab)) return;
+    if (!['newbie','daily','raffle'].includes(tab)) return;
     this.closeDetails();
     this.activeTab = tab;
     this.query('.ttm-floats').replaceChildren();
@@ -141,6 +158,7 @@ class TeacherTaskJournal {
       const target = event.target.closest('button');
       if (!target || !this.root.contains(target)) return;
       if (target.dataset.tab) this.selectTab(target.dataset.tab);
+      else if (target.dataset.drawSource) this.drawTicket(target.dataset.drawSource);
       else if (target.dataset.openNovice) this.openDetails('novice', target.dataset.openNovice);
       else if (target.dataset.claimNovice) this.claimNovice(target.dataset.claimNovice, target);
       else if (target.dataset.openDaily) this.openDetails('daily', target.dataset.openDaily);
@@ -156,7 +174,10 @@ class TeacherTaskJournal {
     this.listen(this.query('.ttm-tabs'), 'keydown', event => {
       if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) {
         event.preventDefault();
-        this.selectTab(event.key === 'Home' ? 'newbie' : event.key === 'End' ? 'daily' : this.activeTab === 'newbie' ? 'daily' : 'newbie', true);
+        const tabs = ['newbie','daily','raffle'];
+        const current = tabs.indexOf(this.activeTab);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        this.selectTab(tabs[next], true);
       }
     });
     const dialog = this.query('.ttm-dialog');
@@ -198,7 +219,7 @@ class TeacherTaskJournal {
     this.query('.ttm-description').textContent = instance?.legacyClaim ? '這項今日任務已完成並領獎，完成紀錄已保留。' : task.description;
     this.query('.ttm-location').textContent = task.location;
     this.query('.ttm-dialog-progress').textContent = scope === 'daily' ? `任務進度 ${instance.current}／${instance.target}${Number.isFinite(instance.claimedAt) ? '・已領取' : ''}` : Number.isFinite(state?.claimedAt) ? '已完成並領獎' : state ? '已達成，於花苞旁領獎' : '尚未完成';
-    this.query('.ttm-dialog-reward').textContent = `獎勵 ✦ 成長點數 ${this.engine.rewards[scope === 'novice' ? 'novice' : 'daily']}`;
+    this.query('.ttm-dialog-reward').textContent = scope === 'daily' ? '完成獎勵 🎟 抽獎券 1 張' : `獎勵 ✦ 成長點數 ${this.engine.rewards.novice}`;
     return true;
   }
   closeDetails(immediate = false) {
@@ -215,12 +236,12 @@ class TeacherTaskJournal {
     const r = anchor.getBoundingClientRect(), shell = this.query('.ttm-shell').getBoundingClientRect();
     const float = document.createElement('span');
     float.className = 'ttm-reward-float';
-    float.textContent = `✦ 成長點數 +${reward.amount}`;
+    float.textContent = reward.currency === 'raffle-ticket' ? '🎟 抽獎券 +1' : `✦ 成長點數 +${reward.amount}`;
     float.style.left = Math.max(8, Math.min(r.left - shell.left, shell.width - 180)) + 'px';
     float.style.top = Math.max(10, r.top - shell.top - 4) + 'px';
     this.query('.ttm-floats').append(float);
     this.later(() => float.remove(), 1400);
-    this.query('.ttm-sr').textContent = `已獲得 ${reward.amount} 成長點數。`;
+    this.query('.ttm-sr').textContent = reward.currency === 'raffle-ticket' ? '已獲得一張抽獎券。' : `已獲得 ${reward.amount} 成長點數。`;
   }
   claimNovice(id, anchor) {
     if (this.checkReset()) return;
@@ -238,6 +259,8 @@ class TeacherTaskJournal {
     if (!reward) return;
     this.floatReward(anchor, reward);
     this.renderDaily();
+    this.renderRaffle();
+    this.updateTabState();
     this.query(`[data-daily-icon="${id}"]`).focus({ preventScroll: true });
     this.emitChanged();
   }
@@ -255,7 +278,7 @@ class TeacherTaskJournal {
     this.closeDetails(true);
     this.render();
     this.scheduleReset();
-    if (this.engine.state.rewards.length > previousRewards) this.toast('已收好昨天達成任務的獎勵。今天也照自己的步調來。');
+    if (this.engine.state.rewards.length > previousRewards) this.toast('昨天達成的每日任務已折成抽獎券，今天也照自己的步調來。');
     this.emitChanged();
     return true;
   }
@@ -268,7 +291,7 @@ class TeacherTaskJournal {
     this.later(() => { toast.hidden = true; }, 4500);
   }
   open(request = {}) {
-    const requestedView = ['daily','newbie'].includes(request?.view) ? request.view : null;
+    const requestedView = ['daily','newbie','raffle'].includes(request?.view) ? request.view : null;
     this.closeDetails(true);
     this.root.hidden = false;
     this.checkReset();
@@ -284,6 +307,22 @@ class TeacherTaskJournal {
     this.options.onClose?.();
   }
   getState() { return this.engine.snapshot(); }
+  grantTicket(source, sourceId) {
+    const ticket = this.engine.grantTicket(source, sourceId);
+    if (ticket) { this.renderRaffle(); this.updateTabState(); this.emit('teacher-tasks:ticket-granted', ticket); }
+    return ticket;
+  }
+  drawTicket(source) {
+    const result = this.engine.drawTicket(source);
+    if (!result) return null;
+    const tier = result.tier === 'epic' ? '稀有主題物' : result.tier === 'rare' ? '精緻收藏品' : '小島日常小物';
+    this.renderRaffle();
+    this.updateTabState();
+    this.toast(`抽中了「${result.item.name}」！${tier}已收進獎品欄。`);
+    this.emit('teacher-tasks:prize-drawn', result);
+    this.emitChanged();
+    return result;
+  }
   destroy() {
     this.destroyed = true;
     clearTimeout(this.resetTimer);
@@ -301,6 +340,7 @@ export function mountTeacherTasks(root, options = {}) {
   return Object.freeze({
     open: request => journal.open(request),
     close: () => journal.close(),
+    grantTicket: (source, sourceId) => journal.grantTicket(source, sourceId),
     recordActivity: event => journal.recordActivity(event),
     getState: () => journal.getState(),
     destroy: () => journal.destroy()

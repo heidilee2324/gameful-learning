@@ -1,4 +1,4 @@
-import { NOVICE_TASKS, DAILY_ONCE, DAILY_POOL, LEGACY_SCENARIO_TASKS } from './daily-tasks-data.js';
+import { NOVICE_TASKS, DAILY_ONCE, DAILY_POOL, LEGACY_SCENARIO_TASKS, RAFFLE_ODDS, RAFFLE_PRIZES } from './daily-tasks-data.js';
 import { isSchoolLevel, LEGACY_SCENARIO_IDS } from './daily-scenarios-data.js';
 import { restoreScenario, scenarioComplete } from './daily-scenarios-state.js';
 
@@ -26,7 +26,7 @@ export class TaskEngine {
   }
 
   restore(input) {
-    const fresh = { version: 1, dayKey: '', daily: [], novice: {}, seenEvents: [], recentKinds: [], recentVariants: [], points: 0, sequence: 0, rewards: [], completedDaily: [], schoolLevel: null, scenarioHistoryVersion: 1, assignedScenarioIds: [], archivedScenarios: [] };
+    const fresh = { version: 1, dayKey: '', daily: [], novice: {}, seenEvents: [], recentKinds: [], recentVariants: [], points: 0, tickets: [], ticketGrants: [], prizeInventory: [], ticketDraws: [], sequence: 0, rewards: [], completedDaily: [], schoolLevel: null, scenarioHistoryVersion: 1, assignedScenarioIds: [], archivedScenarios: [] };
     if (!input || input.version !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(input.dayKey || '')) return fresh;
     try {
       const s = clone(input);
@@ -65,6 +65,10 @@ export class TaskEngine {
       s.recentKinds = Array.isArray(s.recentKinds) ? s.recentKinds.slice(-2) : [];
       s.recentVariants = Array.isArray(s.recentVariants) ? s.recentVariants.slice(-12) : [];
       s.rewards = Array.isArray(s.rewards) ? s.rewards.slice(-200) : [];
+      s.tickets = Array.isArray(s.tickets) ? s.tickets.filter(t => t && typeof t.id === 'string' && ['daily','achievement'].includes(t.source) && Number.isFinite(Date.parse(t.issuedAt))).slice(-500) : [];
+      s.ticketGrants = Array.isArray(s.ticketGrants) ? s.ticketGrants.filter(t => t && typeof t.id === 'string' && ['daily','achievement'].includes(t.source) && Number.isFinite(Date.parse(t.issuedAt))).slice(-500) : [];
+      s.prizeInventory = Array.isArray(s.prizeInventory) ? s.prizeInventory.filter(p => p && RAFFLE_PRIZES.some(item => item.id === p.itemId) && typeof p.id === 'string').slice(-500) : [];
+      s.ticketDraws = Array.isArray(s.ticketDraws) ? s.ticketDraws.filter(d => d && typeof d.id === 'string' && ['daily','achievement'].includes(d.source) && RAFFLE_PRIZES.some(item => item.id === d.itemId)).slice(-500) : [];
       s.completedDaily = Array.isArray(s.completedDaily) ? s.completedDaily.filter(r => r?.scope === 'daily' && typeof r.taskId === 'string' && Number.isFinite(Date.parse(r.completedAt))) : [];
       for (const item of [...s.rewards, ...s.completedDaily]) if (item.kind === 'scenario' && typeof item.questionId === 'string' && item.questionId.length <= 200) assigned.add(item.questionId);
       s.archivedScenarios.forEach(t=>assigned.add(t.scenario.questionId));
@@ -220,15 +224,54 @@ export class TaskEngine {
   award(scope, taskId, kind, automatic = false, completedAt = this.now()) {
     const rewardId = `${scope}:${taskId}`;
     if (this.state.rewards.some(r => r.id === rewardId)) return null;
-    const amount = this.rewards[scope];
-    const reward = { id: rewardId, taskId, scope, kind, amount, currency: 'growth', automatic, completedAt: iso(completedAt), claimedAt: iso(this.now()), dayKey: this.state.dayKey };
+    const amount = scope === 'daily' ? 1 : this.rewards[scope];
+    const reward = { id: rewardId, taskId, scope, kind, amount, currency: scope === 'daily' ? 'raffle-ticket' : 'growth', automatic, completedAt: iso(completedAt), claimedAt: iso(this.now()), dayKey: this.state.dayKey };
     const questionId = this.state.daily.find(task => task.id === taskId)?.scenario?.questionId;
     if (scope === 'daily' && kind === 'scenario' && questionId) reward.questionId = questionId;
-    this.state.points += amount;
+    if (scope === 'daily') {
+      const ticket = { id: `ticket:daily:${taskId}`, source: 'daily', issuedAt: reward.claimedAt, sourceId: taskId };
+      if (!this.state.ticketGrants.some(t => t.id === ticket.id)) {
+        this.state.tickets.push(ticket);
+        this.state.ticketGrants.push(ticket);
+      }
+      reward.ticketId = ticket.id;
+    } else this.state.points += amount;
     this.state.rewards.push(reward);
     this.state.rewards = this.state.rewards.slice(-200);
     try { this.onReward(clone(reward)); } catch { /* A host listener cannot undo a committed reward. */ }
     return reward;
+  }
+
+  grantTicket(source, sourceId) {
+    if (!['daily','achievement'].includes(source) || typeof sourceId !== 'string' || !sourceId.trim() || sourceId.length > 200) return null;
+    const id = `ticket:${source}:${sourceId}`;
+    if (this.state.ticketGrants.some(ticket => ticket.id === id)) return null;
+    const ticket = { id, source, sourceId, issuedAt: iso(this.now()) };
+    this.state.tickets.push(ticket);
+    this.state.ticketGrants.push(ticket);
+    this.state.ticketGrants = this.state.ticketGrants.slice(-500);
+    this.persist();
+    return clone(ticket);
+  }
+
+  drawTicket(source = 'daily') {
+    if (!['daily','achievement'].includes(source)) return null;
+    const index = this.state.tickets.findIndex(ticket => ticket.source === source);
+    if (index < 0) return null;
+    const odds = RAFFLE_ODDS[source];
+    const roll = Math.max(0, Math.min(0.999999999999, this.random()));
+    const tier = roll < odds.common ? 'common' : roll < odds.common + odds.rare ? 'rare' : 'epic';
+    const prizes = RAFFLE_PRIZES.filter(item => item.tier === tier);
+    const prize = prizes[Math.max(0, Math.min(prizes.length - 1, Math.floor(this.random() * prizes.length)))];
+    const [ticket] = this.state.tickets.splice(index, 1);
+    const drawnAt = iso(this.now());
+    const record = { id: `draw:${ticket.id}`, source, ticketId: ticket.id, itemId: prize.id, tier, drawnAt };
+    this.state.ticketDraws.push(record);
+    this.state.ticketDraws = this.state.ticketDraws.slice(-500);
+    this.state.prizeInventory.push({ id: `prize:${ticket.id}`, itemId: prize.id, tier, source, drawnAt });
+    this.state.prizeInventory = this.state.prizeInventory.slice(-500);
+    this.persist();
+    return { ...clone(record), item: clone(prize) };
   }
 
   claimNovice(id) {
@@ -253,6 +296,24 @@ export class TaskEngine {
     this.state.recentVariants = [...this.state.recentVariants, template.id].slice(-12);
     this.persist();
     return reward;
+  }
+}
+
+// Issue a badge ticket into the shared task ledger even if the task page is not mounted.
+export function grantTicketToStorage(source, sourceId, options = {}) {
+  if (!['daily','achievement'].includes(source) || typeof sourceId !== 'string' || !sourceId.trim() || sourceId.length > 200) return null;
+  try {
+    const storage = options.storage || globalThis.localStorage;
+    if (!storage) return null;
+    const saved = JSON.parse(storage.getItem(STORAGE_KEY) || 'null');
+    const engine = new TaskEngine({
+      state: saved,
+      now: options.now || (() => Date.now()),
+      save: state => storage.setItem(STORAGE_KEY, JSON.stringify(state))
+    });
+    return engine.grantTicket(source, sourceId);
+  } catch {
+    return null;
   }
 }
 

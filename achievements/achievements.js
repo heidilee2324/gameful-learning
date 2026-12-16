@@ -1,6 +1,6 @@
 import { CATEGORIES, FEATURES, BADGE_BY_ID, FEATURE_BY_ID, DEFAULT_FEATURES, rewardFor, destinationForBadge } from './achievements-data.js';
 import { AchievementEngine, STORAGE_KEY, historyFromTasks, historyFromScenarios } from './achievements-engine.js';
-import { emblem, decoration, icon } from './achievements-art.js';
+import { emblem, icon } from './achievements-art.js';
 
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const formatDate=timestamp=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(timestamp).replaceAll('/','.');
@@ -87,8 +87,8 @@ class TeacherAchievements {
       <div class="ab-detail-art ${badge.earned?'':'ab-unearned'}">${emblem(badge)}</div><p class="ab-message">${feature.message}</p>
       <section class="ab-detail-section"><h3>解鎖條件</h3><button type="button" class="ab-condition-link" data-action="navigate-task" aria-label="${escapeHTML(condition)}，前往${escapeHTML(feature.name)}" aria-busy="${this.navigating}" ${this.navigating?'disabled':''}>${escapeHTML(this.navigating?`正在前往${feature.name}…`:condition)}</button><p class="ab-navigation-message" role="status" ${this.navigationMessage?'':'hidden'}>${escapeHTML(this.navigationMessage)}</p></section>
       <section class="ab-detail-section ab-detail-progress">${badge.earned?`<span class="ab-card-status">${icon('check')}已獲得</span><time class="ab-date" datetime="${new Date(badge.earned.earnedAt).toISOString()}">獲得日期 ${formatDate(badge.earned.earnedAt)}</time>`:`<span>目前進度 ${Math.min(badge.count,badge.target)} / ${badge.target} ${badge.first?'次':feature.unit}</span>`}</section>
-      <section class="ab-detail-section"><h3>裝飾獎勵</h3><div class="ab-reward ${badge.earned?'':'ab-reward-locked'}">${decoration(reward)}<div class="ab-reward-copy"><p>${escapeHTML(reward.name)}</p><p class="ab-provisional">${reward.kind==='avatar'?'角色配件':'小島擺設'}・暫定造型</p></div></div></section>
-      <p class="ab-inventory-status">${badge.earned?'徽章與裝飾已自動加入收藏':'達成時，徽章與裝飾會自動加入收藏。'}</p>`;
+      <section class="ab-detail-section"><h3>成就獎勵</h3><div class="ab-ticket-reward"><span class="ab-ticket-icon">${icon('ticket')}</span><div><strong>${escapeHTML(reward.name)} × 1</strong><p>小島日常小物 60%・精緻收藏品 30%・稀有主題物 10%</p></div></div></section>
+      <p class="ab-inventory-status">每枚徽章限領一張成就抽獎券，可至成長手帳的「獎品抽選」查看券數並抽獎。</p>`;
     if(closeWasFocused) this.query('[data-action="close-dialog"]')?.focus({preventScroll:true});
   }
   openDetails(id) {
@@ -143,22 +143,26 @@ class TeacherAchievements {
   changed({state,earned,source}) {
     if(this.destroyed) return;
     this.render();
+    const ticketResults=[];
     for(const id of earned) {
       const badge=BADGE_BY_ID[id],reward=state.inventory[rewardFor(badge).id];
-      this.emit('teacher-badges:earned',{id:`badge:${id}`,badgeId:id,earnedAt:state.unlocks[id].earnedAt,reward,historical:source==='history'});
+      let ticket=null;
+      try {ticket=this.options.onEarn?.({badgeId:id,reward,source}) || null;} catch {}
+      ticketResults.push({badgeId:id,granted:!!ticket});
+      this.emit('teacher-badges:earned',{id:`badge:${id}`,badgeId:id,earnedAt:state.unlocks[id].earnedAt,reward,ticket,historical:source==='history'});
     }
-    if(earned.length) this.notify(earned,source);
+    if(earned.length) this.notify(earned,source,ticketResults);
     this.emit('teacher-badges:changed',{earned,source});
   }
-  notify(ids,source) {
+  notify(ids,source,ticketResults=[]) {
     this.toastIds=[...new Set([...this.toastIds,...ids])];
     this.toastSource=source;clearTimeout(this.toastDelay);
     this.toastDelay=setTimeout(()=>{
       if(this.destroyed) return;
-      const all=this.toastIds, badge=BADGE_BY_ID[all[all.length-1]];
+      const all=this.toastIds, badge=BADGE_BY_ID[all[all.length-1]], granted=ticketResults.every(item=>item.granted);
       if(!badge) return;
-      const title=source==='history'?`已補收好 ${all.length} 枚徽章與裝飾`:all.length>1?`已獲得 ${all.length} 枚徽章與裝飾`:'已獲得徽章與裝飾';
-      this.query('.ab-toast').innerHTML=`<div class="ab-toast-art">${emblem(badge)}${decoration(rewardFor(badge))}</div><div class="ab-toast-copy"><p class="ab-toast-title">${title}</p><p class="ab-toast-name">${escapeHTML(badge.title)}</p></div><button type="button" class="ab-toast-detail" data-toast-badge="${badge.id}">查看詳情</button><button type="button" class="ab-toast-dismiss" data-action="dismiss-toast" aria-label="關閉獲得提示">${icon('close')}</button>`;
+      const title=source==='history'?`補收到 ${all.length} 枚徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`:all.length>1?`獲得 ${all.length} 枚徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`:`已獲得徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`;
+      this.query('.ab-toast').innerHTML=`<div class="ab-toast-art">${emblem(badge)}${granted?`<span class="ab-toast-ticket">${icon('ticket')}</span>`:''}</div><div class="ab-toast-copy"><p class="ab-toast-title">${title}</p><p class="ab-toast-name">${escapeHTML(badge.title)}</p></div><button type="button" class="ab-toast-detail" data-toast-badge="${badge.id}">查看詳情</button><button type="button" class="ab-toast-dismiss" data-action="dismiss-toast" aria-label="關閉獲得提示">${icon('close')}</button>`;
       this.query('.ab-toast').hidden=false;this.query('.ab-announcement').textContent=`${title}。${badge.title}`;
       clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>this.dismissToast(),9000);
     },200);
