@@ -1,3 +1,4 @@
+// 部署版：僅包含實際顯示的 200 張飾品圖。
 globalThis.DecoratingCatalog={
   "species": [
     {

@@ -30,6 +30,15 @@ for(const pet of species){
   await fs.access(path.resolve(root,`./assets/pets/${pet.base}_奶油白.png`));
 }
 assert.equal(imageCount,200);
+for(const item of app.run('islandItems'))await fs.access(path.resolve(root,item.src));
+const mixed=app.run('drawCatalog()');
+assert.equal(mixed.length,36);
+assert.equal(mixed.filter(item=>item.rarity==='epic').length,21);
+assert.equal(mixed.filter(item=>item.kind==='island'&&item.rarity==='epic').length,16);
+for(const source of ['daily','achievement']){
+  const pools=lottery.pools(mixed,new Set(),rarityTiers,lottery.weights[source]);
+  assert.equal(pools.find(pool=>pool.id==='epic').probability,source==='daily'?.03:.1);
+}
 const cat=items.filter(item=>item.species==='cat');
 const initial=lottery.pools(cat,new Set(),rarityTiers);
 assert.deepEqual(Array.from(initial,pool=>pool.probability),[.6,.3,.1]);
@@ -49,45 +58,59 @@ assert.deepEqual(Array.from(lottery.pools(cat,commonOwned,rarityTiers,lottery.we
 assert.equal(lottery.pick(lottery.pools(cat,new Set(cat.map(item=>item.id)),rarityTiers)),null);
 
 app.change('[data-kind]','avatar');
+assert.equal(app.nodes.get('[data-kind]').value,'avatar');
 assert(app.nodes.get('[data-odds-list]').innerHTML.includes('75%'));
 app.run('draw()');assert.equal(app.run('state.owned.size'),0); // 無券不抽。
-app.store.set('teacher-tasks:journal:v1',JSON.stringify({rewards:Array.from({length:30},(_,index)=>({id:`test-${index}`,scope:'daily'}))}));
+app.store.set('teacher-tasks:journal:v1',JSON.stringify({rewards:Array.from({length:50},(_,index)=>({id:`test-${index}`,scope:'daily'}))}));
 app.store.set('teacher-badges:collection:v1',JSON.stringify({unlocks:{'test-badge':true}}));
-assert.equal(app.run('tickets()'),31);
+assert.equal(app.run('tickets()'),51);
 app.change('[data-ticket-source]','achievement');
 assert.equal(app.run('currentPools().find(pool=>pool.id===\'epic\').probability'),.1);
-app.run('draw()');
+app.run('Math.random=()=>0;draw()');
 const first=app.run('state.acquired[0]');
 assert.equal(app.run('state.draws[0]'),'badge:test-badge');
-assert.equal(app.run('tickets()'),30);
+assert.equal(app.run('tickets()'),50);
 assert(app.nodes.get('[data-grid]').innerHTML.indexOf('owned')<app.nodes.get('[data-grid]').innerHTML.indexOf('locked'));
 app.nodes.get('[data-grid]').listeners.click({target:{closest(){return {dataset:{equip:first}};}}});
 assert.equal(app.run('state.equipped.avatar.cat'),first);
 assert(app.nodes.get('[data-preview-item]').src.endsWith('__different-color.png'));
 assert.equal(app.run('state.owned.size'),1);
-assert.equal(app.run('tickets()'),30);
-for(let index=1;index<20;index++)app.run('draw()');
-assert.equal(app.run('state.owned.size'),20);
-assert.equal(app.run('new Set(state.acquired).size'),20);
-assert.equal(app.run('tickets()'),11);
+assert.equal(app.run('tickets()'),50);
+for(let index=1;index<36;index++)app.run('draw()');
+assert.equal(app.run('state.owned.size'),36);
+assert.equal(app.run('new Set(state.acquired).size'),36);
+assert.equal(app.run('tickets()'),15);
 assert.equal(app.nodes.get('[data-draw]').disabled,true);
-app.run('draw()');assert.equal(app.run('tickets()'),11); // 集滿不扣券。
+app.run('draw()');assert.equal(app.run('tickets()'),15); // 集滿不扣券。
 const restored=boot(app.store);
-assert.equal(restored.run('state.owned.size'),20);
+assert.equal(restored.run('state.owned.size'),36);
 assert.equal(restored.run('state.equipped.avatar.cat'),first);
+app.change('[data-kind]','avatar');
 for(const pet of species){
   app.change('[data-animal]',pet.id);
   assert.equal(app.run('currentCatalog().length'),20);
   assert(!app.run('currentCatalog().some(item=>!item.src)'));
 }
 app.change('[data-animal]','frog');
+assert.equal(app.run('currentSpecies'),'frog');
 assert(!html.includes('data-variant'));
 assert(app.nodes.get('[data-grid]').innerHTML.includes('__different-color.png'));
 app.change('[data-kind]','island');
 assert.equal(app.run('currentCatalog().length'),16);
-assert.equal(app.nodes.get('[data-odds]').hidden,true);
-app.run('draw()');assert.equal(app.run('tickets()'),10);
-console.log('PASS: 10 species / 200 bundled accessory images; daily 75/22/3 and achievement 60/30/10; source-specific ticket use; 88/12 after daily common tier completes; no duplicates; equip; save/reload; full-pool stop; island regression.');
+assert.equal(app.nodes.get('[data-kind]').value,'island');
+assert.equal(app.nodes.get('[data-odds]').hidden,false);
+app.run('draw()');assert.equal(app.run('tickets()'),14);
+assert.equal(app.nodes.get('[data-kind]').value,'avatar');
+const islandApp=boot(new Map([['teacher-badges:collection:v1',JSON.stringify({unlocks:{islandTest:true}})]]));
+islandApp.run('Math.random=()=>.999;draw()');
+assert.equal(islandApp.run('state.owned.size'),1);
+assert.equal(islandApp.run('currentKind'),'island');
+assert.equal(islandApp.run('tickets()'),0);
+const islandPrize=islandApp.run('state.acquired[0]');
+assert(islandApp.run('islandItems').some(item=>item.id===islandPrize));
+islandApp.nodes.get('[data-grid]').listeners.click({target:{closest(){return {dataset:{equip:islandPrize}};}}});
+assert.equal(islandApp.run('state.equipped.island'),islandPrize);
+console.log('PASS: 10 species / 200 accessories / 200 bundled accessory images; mixed pool 36 items / 21 epic including 16 island; daily 75/22/3 and achievement 60/30/10; source-specific tickets; no duplicates; collection selection; automatic result category; avatar and island equip; save/reload; full mixed-pool stop.');
 
 let previewServer;
 if(process.argv.includes('--http')){
@@ -97,8 +120,7 @@ if(process.argv.includes('--http')){
   process.env.PREVIEW_URL='http://127.0.0.1:4178/';
 }
 try{if(process.env.PREVIEW_URL){
-  const islandFiles=(await fs.readdir(path.join(root,'assets','island'))).filter(name=>name.endsWith('.png')).map(name=>`./assets/island/${name}`);
-  const routes=['index.html','styles.css','catalog.js','lottery.js','app.js',...items.flatMap(item=>Object.values(item.images)),...islandFiles,...species.map(pet=>`./assets/pets/${pet.base}_奶油白.png`)];
+  const routes=['index.html','styles.css','catalog.js','lottery.js','app.js',...items.flatMap(item=>Object.values(item.images)),...app.run('islandItems.map(item=>item.src)'),...species.map(pet=>`./assets/pets/${pet.base}_奶油白.png`)];
   for(const route of routes){const response=await fetch(new URL(route,process.env.PREVIEW_URL));assert.equal(response.status,200,route);await response.arrayBuffer();}
   console.log(`PASS: HTTP 200 for ${routes.length} page, code and image routes.`);
 }}finally{if(previewServer)await new Promise((resolve,reject)=>previewServer.close(error=>error?reject(error):resolve()));}

@@ -3,7 +3,7 @@ const BADGE_KEY='teacher-badges:collection:v1';
 const STORAGE_KEY='teacher-decorating:collection:v1';
 const islandItems=[
   ['street-lantern','岸邊觀景燈柱','01_street_lantern.png','岸邊'],['snowman','冬日雪人夥伴','02_snowman.png','草地'],['signpost','島嶼指引木牌','03_signpost.png','山坡'],['campfire','暖黃營火小鍋爐','04_campfire.png','草地'],['fairy-pine','星光雪松','05_fairy_pine_tree.png','山坡'],['snowy-mushrooms','雪地小蘑菇','06_snowy_mushrooms.png','草地'],['cocoa-stall','暖心可可小舖','07_hot_cocoa_stall.png','小徑'],['wooden-sled','冬日木雪橇','08_wooden_sled.png','草地'],['letters','信件與包裹','09_letters_and_parcels.png','小屋旁'],['picnic-table','野餐木桌','10_picnic_table.png','草地'],['snow-igloo','雪屋小窩','11_snow_igloo.png','山坡'],['wishing-well','心願井','12_wishing_well.png','山坡'],['holly-planter','冬青花盆','13_holly_planter.png','草地'],['birdhouse','樹上的鳥屋','14_birdhouse.png','山坡'],['firewood','整齊柴薪','15_firewood_stack.png','小屋旁'],['reading-tent','暖陽閱讀帳篷','16_reading_tent.png','草地']
-].map(([id,name,file,place])=>({id,name,place,kind:'island',src:`./assets/island/${file}`}));
+].map(([id,name,file,place])=>({id,name,place,kind:'island',rarity:'epic',src:`./assets/island/${file}`}));
 const {species,rarityTiers,items:avatarItems}=globalThis.DecoratingCatalog;
 const lottery=globalThis.DecoratingLottery;
 const readJSON=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback;}catch{return fallback;}};
@@ -17,21 +17,37 @@ function currentCatalog(){
   if(currentKind==='island')return islandItems;
   return avatarItems.filter(item=>item.species===currentSpecies).map(item=>({...item,src:item.images['different-color']||Object.values(item.images)[0]}));
 }
+function drawCatalog(){return [...avatarItems.filter(item=>item.species===currentSpecies).map(item=>({...item,src:item.images['different-color']||Object.values(item.images)[0]})),...islandItems];}
 function sourceName(source){return source==='daily'?'每日／新手任務':'成就徽章';}
-function currentPools(source=selectedTicketSource){return lottery.pools(currentCatalog(),state.owned,currentKind==='avatar'?rarityTiers:[{id:undefined,dropWeight:1}],currentKind==='avatar'?lottery.weights[source]:null);}
+function currentPools(source=selectedTicketSource){return lottery.pools(drawCatalog(),state.owned,rarityTiers,lottery.weights[source]);}
+function syncKind(kind){
+  if(!['island','avatar'].includes(kind))return;
+  currentKind=kind;
+  $('[data-kind]').value=kind;
+  $('[data-animal-wrap]').hidden=kind!=='avatar';
+}
+function changeKind(kind){syncKind(kind);persistView();updateTickets();$('[data-result]').textContent=`正在查看${currentKind==='island'?'小島':'角色'}圖鑑；抽獎仍為目前夥伴與小島的混合獎池。`;}
+function changeAnimal(id){
+  if(!species.some(entry=>entry.id===id))return;
+  currentSpecies=id;
+  $('[data-animal]').value=id;
+  persistView();updateTickets();
+  $('[data-result]').textContent=`已切換為${species.find(entry=>entry.id===id).name}角色＋小島混合獎池。`;
+}
 function updateOdds(){
-  const isAvatar=currentKind==='avatar';
-  $('[data-odds]').hidden=!isAvatar;
-  if(!isAvatar)return;
+  $('[data-odds]').hidden=false;
   const pools=currentPools(),animal=species.find(entry=>entry.id===currentSpecies);
-  $('[data-pool-title]').textContent=`${animal.name}飾品獎池`;
+  $('[data-pool-title]').textContent=`${animal.name}角色＋小島混合獎池`;
   $('[data-odds-list]').innerHTML=rarityTiers.map(tier=>{
     const pool=pools.find(entry=>entry.id===tier.id);
-    const total=currentCatalog().filter(item=>item.rarity===tier.id).length;
+    const total=drawCatalog().filter(item=>item.rarity===tier.id).length;
     const probability=pool?`${Number((pool.probability*100).toFixed(2))}%`:'0%';
     return `<li class="odds-tier rarity-${tier.id}"><span>${tier.name}<small>${tier.id}・${total} 款</small></span><strong>${probability}</strong><small>${pool?`尚有 ${pool.items.length} 款未獲得`:'已全部收藏'}</small></li>`;
   }).join('');
-  $('[data-odds-note]').textContent=pools.length?`目前顯示「${sourceName(selectedTicketSource)}」抽獎券機率。該稀有度集滿後，剩餘權重會重新分配。任務券 75／22／3%；成就徽章券 60／30／10%。`:'這隻動物的飾品已全部收藏，可切換其他動物繼續抽取。';
+  const epic=pools.find(pool=>pool.id==='epic');
+  const islandCount=epic?.items.filter(item=>item.kind==='island').length||0;
+  const islandProbability=epic?Number((epic.probability*islandCount/epic.items.length*100).toFixed(2)):0;
+  $('[data-odds-note]').textContent=pools.length?`任務券 common／rare／epic 為 75／22／3%；成就券為 60／30／10%。小島 16 款與角色 epic 5 款共用 epic 機率，階內未收藏品等機率抽取。目前抽到小島的合計機率 ${islandProbability}%。某階集滿後，依剩餘權重調整。`:'目前夥伴與小島飾品已全部收藏，可切換其他動物繼續抽取。';
 }
 function currentEquippedId(){return currentKind==='island'?state.equipped.island:state.equipped.avatar[currentSpecies]||null;}
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({owned:[...state.owned],acquired:state.acquired,equipped:state.equipped,draws:state.draws}));}catch{$('[data-result]').textContent='瀏覽器目前無法保存收藏，請確認儲存空間設定。';}}
@@ -79,13 +95,13 @@ function draw(){
   const ticket=availableTickets().find(entry=>entry.source===selectedTicketSource);if(!ticket)return;
   const item=lottery.pick(currentPools(ticket.source));if(!item)return;
   state.owned.add(item.id);state.draws.push(ticket.id);
-  state.acquired=state.acquired.filter(id=>id!==item.id);state.acquired.unshift(item.id);persist();persistView();updateTickets();
+  state.acquired=state.acquired.filter(id=>id!==item.id);state.acquired.unshift(item.id);syncKind(item.kind);persist();persistView();updateTickets();
   const tier=rarityTiers.find(entry=>entry.id===item.rarity);
   $('[data-result]').textContent=`恭喜抽到${item.kind==='avatar'?species.find(entry=>entry.id===currentSpecies).name+'的':''}「${item.name}」${tier?`（${tier.name}・${tier.id}）`:''}！已使用${sourceName(ticket.source)}券，並加入收藏。`;
 }
 $('[data-ticket-source]').addEventListener('change',event=>{if(!['daily','achievement'].includes(event.target.value))return;selectedTicketSource=event.target.value;updateOdds();updateTickets();});
-$('[data-kind]').addEventListener('change',event=>{currentKind=event.target.value;$('[data-animal-wrap]').hidden=currentKind!=='avatar';persistView();updateTickets();$('[data-result]').textContent=currentKind==='island'?'選擇小島飾品，看看能替島上添上什麼風景。':'選擇小島夥伴，再挑選或抽取牠的配件。';});
-$('[data-animal]').addEventListener('change',event=>{if(!species.some(entry=>entry.id===event.target.value))return;currentSpecies=event.target.value;persistView();updateTickets();$('[data-result]').textContent=`正在查看${species.find(entry=>entry.id===currentSpecies).name}的基本配件。`;});
+$('[data-kind]').addEventListener('change',event=>changeKind(event.target.value));
+$('[data-animal]').addEventListener('change',event=>changeAnimal(event.target.value));
 $('[data-draw]').addEventListener('click',draw);
 $('[data-grid]').addEventListener('click',event=>{const id=event.target.closest('[data-equip]')?.dataset.equip;if(!id||!state.owned.has(id))return;if(currentKind==='island')state.equipped.island=id;else state.equipped.avatar[currentSpecies]=id;persist();persistView();updateTickets();const item=currentCatalog().find(entry=>entry.id===id);$('[data-result]').textContent=`「${item.name}」已${currentKind==='island'?'放到小島':'為角色穿戴'}。`;});
 window.addEventListener('storage',event=>{if(event.key===TASK_KEY||event.key===BADGE_KEY)updateTickets();});
