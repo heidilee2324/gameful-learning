@@ -1,0 +1,1 @@
+{"name":"teacher-scenario-practice","private":true,"type":"module","scripts":{"test":"node --test tests/practice.test.mjs"}}

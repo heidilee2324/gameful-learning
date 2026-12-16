@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9f3"><title>新手任務｜師在不容易</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiByeD0iMjEiIGZpbGw9IiNFREYxRTciLz48ZyBmaWxsPSIjQTdCQTk3IiBzdHJva2U9IiM1ODc2NUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMzEgNDlWMjciIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMzEgMzlDMTUgMzkgMTQgMjQgMTUgMjFjMTEtMSAxNyA3IDE2IDE4WiIvPjxwYXRoIGQ9Ik0zMSAzMWMwLTE0IDEwLTE5IDE5LTE3IDAgMTEtNyAyMC0xOSAxN1oiLz48cGF0aCBkPSJtMzEgMzktOS0xMG05IDIgMTEtMTAiIGZpbGw9Im5vbmUiLz48L2c+PC9zdmc+Cg==" type="image/svg+xml"><style>:root{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;color:#544b3f;background:#f7f0df;font-weight:700;color-scheme:light}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at top,#f7f2e6,#e2dbc7)}
+</style><style>/* Cream panel theme based on the user's 2026-12-17 reference. Scoped to this module. */
+.ntp-root {
+  --ntp-ink:#544b3f; --ntp-muted:#7c725f; --ntp-green:#657b4e;
+  --ntp-line:#e1cda9; --ntp-frame:#d7bf91; --ntp-cream:#f5ebd3;
+  --ntp-paper:#fffcf5; --ntp-selected:#e2eee3; --ntp-selected-line:#b5cbb7;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--ntp-ink);font-size:16px;font-weight:700;line-height:1.8;
+}
+.ntp-root *{box-sizing:border-box}.ntp-root [hidden]{display:none!important}
+.ntp-root button,.ntp-root textarea{font:inherit}
+.ntp-root button{cursor:pointer;touch-action:manipulation}
+.ntp-root button:disabled{opacity:.45;cursor:default}
+.ntp-root svg{display:block;flex:none}
+.ntp-root .ntp-dialog{
+  width:min(1160px,calc(100% - 48px));height:min(800px,calc(100dvh - 48px));
+  max-width:none;max-height:none;padding:0;margin:auto;overflow:hidden;
+  color:var(--ntp-ink);background:var(--ntp-paper);border:3px solid var(--ntp-frame);
+  border-radius:28px;box-shadow:0 8px 0 #cbb58a,0 24px 70px #302b2530;font:inherit;
+}
+.ntp-root .ntp-dialog::backdrop{background:#43463d91;backdrop-filter:blur(6px)}
+.ntp-root .ntp-inner{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:88px minmax(0,1fr);height:100%}
+.ntp-root .ntp-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 26px;background:var(--ntp-cream);border-bottom:1px solid var(--ntp-line)}
+.ntp-root .ntp-heading{display:flex;gap:16px;align-items:center}
+.ntp-root #ntp-panel-title{font-size:28px;line-height:1.4;margin:0;letter-spacing:.03em;color:var(--ntp-ink)}
+.ntp-root .ntp-heading-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:20px;background:var(--ntp-selected);color:#3e6854}
+.ntp-root .ntp-heading-icon svg{width:30px;height:30px}
+.ntp-root .ntp-close{display:grid;place-items:center;width:46px;height:46px;min-width:46px;border:1px solid var(--ntp-line);border-radius:50%;background:#fffbef;color:var(--ntp-muted);padding:9px;box-shadow:0 3px 0 #d2bb8d}
+.ntp-root .ntp-close svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.ntp-root .ntp-sidebar{display:flex;flex-direction:column;min-height:0;padding:22px 16px;background:var(--ntp-cream);border-right:1px solid var(--ntp-line)}
+.ntp-root .ntp-nav-label{font-size:16px;color:#536a5f;margin:0 10px 16px}
+.ntp-root .ntp-nav{display:grid;gap:10px}
+.ntp-root .ntp-nav-item{display:flex;gap:12px;align-items:center;min-height:62px;width:100%;padding:10px 12px;border:1px solid transparent;border-radius:18px;background:transparent;color:#415e50;text-align:left;font-size:18px;line-height:1.5}
+.ntp-root .ntp-nav-item[aria-current=page]{background:var(--ntp-selected);border-color:var(--ntp-selected-line);box-shadow:0 3px 0 #cdbd95}
+.ntp-root .ntp-nav-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:14px;background:#f5faf2;color:#3e6854}
+.ntp-root .ntp-nav-icon-leaf{background:#e5e9d7;color:var(--ntp-green)}
+.ntp-root .ntp-nav-icon svg{width:26px;height:26px}
+.ntp-root .ntp-sidebar-note{margin:auto 10px 0;padding-top:32px;font-size:14px;color:var(--ntp-muted);line-height:1.9}
+.ntp-root .ntp-workspace{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;background:linear-gradient(115deg,#fffdf8,#fbf5e7)}
+.ntp-root .ntp-scene{padding:20px 30px;border-bottom:1px solid var(--ntp-line);background:linear-gradient(100deg,#efecd9,#fffdf7)}
+.ntp-root .ntp-topic-title{font-size:22px;line-height:1.5;color:var(--ntp-green);margin:0 0 3px}
+.ntp-root .ntp-topic-subtitle{font-size:16px;line-height:1.8;color:var(--ntp-muted);margin:0}
+.ntp-root .ntp-page-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:26px 30px;scrollbar-color:#cbbd9b transparent;scrollbar-width:thin}
+.ntp-root .ntp-eyebrow{font-size:14px;color:var(--ntp-muted);margin:0 0 6px;letter-spacing:.06em}
+.ntp-root #ntp-title{font-size:26px;line-height:1.5;color:var(--ntp-ink);margin:0 0 12px;letter-spacing:.02em}
+.ntp-root #ntp-title:focus{outline:none}
+.ntp-root .ntp-subtitle{font-size:16px;line-height:1.85;color:var(--ntp-muted);margin:0 0 22px}
+.ntp-root .ntp-form label{display:block;font-size:16px;margin:0 0 9px}
+.ntp-root .ntp-answer{display:block;width:100%;max-width:100%;min-height:164px;resize:vertical;padding:15px 18px;border:1px solid var(--ntp-line);border-radius:16px;background:#fffef9;color:var(--ntp-ink);font-size:16px;line-height:1.9;box-shadow:inset 0 2px 4px #cabd9d0a}
+.ntp-root .ntp-answer::placeholder{color:#8c8474}
+.ntp-root .ntp-answer[aria-invalid=true]{border-color:#aa8959;background:#fcf6e9}
+.ntp-root .ntp-answer-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 20px;font-size:14px;color:var(--ntp-muted)}
+.ntp-root .ntp-answer-meta p{margin:0}.ntp-root #ntp-count{white-space:nowrap}
+.ntp-root .ntp-prompts{padding:12px 16px;border:1px solid var(--ntp-line);border-radius:14px;background:#f3eedc;font-size:14px;color:var(--ntp-muted)}
+.ntp-root .ntp-prompts summary{cursor:pointer;min-height:24px;color:#687849}
+.ntp-root .ntp-prompts ul{padding-left:22px;margin:10px 0 0}
+.ntp-root .ntp-notes{display:grid;gap:14px}
+.ntp-root .ntp-note{padding:18px 20px;border:1px solid var(--ntp-line);border-radius:16px;background:#fffdf6;box-shadow:0 3px 0 #e6d8b9}
+.ntp-root .ntp-note h2{font-size:18px;color:#60754d;margin:0 0 5px;line-height:1.6}
+.ntp-root .ntp-note p{font-size:16px;color:var(--ntp-muted);margin:0;line-height:1.85}
+.ntp-root .ntp-bottom{background:#fafaf3;border-top:1px solid var(--ntp-line);padding:18px 30px 16px}
+.ntp-root .ntp-footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ntp-root .ntp-primary,.ntp-root .ntp-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;border-radius:14px;border:1px solid var(--ntp-line);font-size:16px;line-height:1.5;box-shadow:0 3px 0 #d6c49e}
+.ntp-root .ntp-primary{background:var(--ntp-green);color:#fffff5;border-color:var(--ntp-green);box-shadow:0 3px 0 #4f6240}
+.ntp-root .ntp-secondary{background:#f4ecd8;color:var(--ntp-ink)}
+.ntp-root .ntp-step{font-size:14px;color:var(--ntp-muted);white-space:nowrap}
+.ntp-root .ntp-storage-note{font-size:14px;color:var(--ntp-muted);margin:14px 0 0;line-height:1.7}
+.ntp-root .ntp-status{color:#506b42;font-size:14px;margin:16px 0 0}
+.ntp-root .ntp-status:empty{display:none}
+.ntp-root .ntp-error{padding:14px 16px;border:1px solid var(--ntp-line);border-radius:14px;background:#f3ead2;color:#795d38;font-size:16px;margin:16px 0}
+.ntp-root .ntp-saved{margin:22px 0 14px;padding:24px;border:1px solid var(--ntp-line);border-left:4px solid #8b9b6b;border-radius:0 16px 16px 0;background:#f4efd9;color:var(--ntp-ink);font-size:18px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.ntp-root .ntp-saved-date{font-size:14px;color:var(--ntp-muted);margin:0}
+.ntp-root .ntp-leave{padding:18px;margin-top:22px;border:1px solid var(--ntp-line);border-radius:16px;background:var(--ntp-cream)}
+.ntp-root .ntp-leave h3{font-size:18px;margin:0 0 8px}.ntp-root .ntp-leave p{font-size:16px;margin:0 0 14px}
+.ntp-root .ntp-leave-actions{display:flex;flex-wrap:wrap;gap:12px}
+.ntp-root :is(button,textarea,summary):focus-visible{outline:2px solid #4d755c;outline-offset:3px}
+@media(hover:hover){.ntp-root .ntp-primary:hover{background:#52683e}.ntp-root .ntp-secondary:hover{background:#ece1c5}.ntp-root .ntp-close:hover{background:#f1e5cb}.ntp-root .ntp-nav-item:not([aria-current]):hover{background:#eee5ce}}
+@media(max-width:700px){
+ .ntp-root .ntp-dialog{width:calc(100% - 20px);height:calc(100dvh - 24px);border-radius:24px;box-shadow:0 5px 0 #cbb58a,0 18px 50px #302b252b}
+ .ntp-root .ntp-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:74px auto minmax(0,1fr)}
+ .ntp-root .ntp-top{padding:12px 18px}.ntp-root #ntp-panel-title{font-size:24px}
+ .ntp-root .ntp-heading{gap:12px}.ntp-root .ntp-heading-icon{width:42px;height:42px;border-radius:16px}.ntp-root .ntp-heading-icon svg{width:25px;height:25px}
+ .ntp-root .ntp-sidebar{padding:12px;border-right:0;border-bottom:1px solid var(--ntp-line)}
+ .ntp-root .ntp-nav-label,.ntp-root .ntp-sidebar-note{display:none}
+ .ntp-root .ntp-nav{grid-template-columns:1fr 1fr;gap:10px}
+ .ntp-root .ntp-nav-item{font-size:16px;min-height:50px;gap:8px;padding:8px;border-radius:14px}
+ .ntp-root .ntp-nav-icon{width:32px;height:32px;border-radius:11px}.ntp-root .ntp-nav-icon svg{width:22px;height:22px}
+ .ntp-root .ntp-scene{padding:14px 18px}.ntp-root .ntp-topic-title{font-size:20px}.ntp-root .ntp-topic-subtitle{font-size:14px}
+ .ntp-root .ntp-page-body{padding:20px 18px}.ntp-root #ntp-title{font-size:23px}.ntp-root .ntp-answer{min-height:144px;padding:12px}
+ .ntp-root .ntp-bottom{padding:14px 18px}.ntp-root .ntp-footer{gap:10px;flex-wrap:wrap}
+ .ntp-root .ntp-primary,.ntp-root .ntp-secondary{padding:10px 13px}.ntp-root .ntp-footer .ntp-primary{flex:1}
+ .ntp-root .ntp-storage-note{font-size:14px;margin-top:12px}.ntp-root .ntp-note{padding:16px}.ntp-root .ntp-saved{padding:18px}
+}
+@media(max-width:350px){.ntp-root .ntp-nav-item{font-size:14px;gap:6px}.ntp-root .ntp-nav-icon{width:28px;height:28px}.ntp-root .ntp-footer{gap:8px}.ntp-root .ntp-primary,.ntp-root .ntp-secondary{padding-inline:10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ntp-root *{scroll-behavior:auto!important}}
+</style></head>
+<body><div id="newbie-task-root"></div><noscript>請啟用 JavaScript 以開啟新手任務。</noscript><script>
+(()=>{
+const STORAGE_KEY = 'teacher-onboarding:pages:v1';
+const EMPTY_STATE = { version: 1, intro: null, intention: null, draft: '' };
+const copy = value => JSON.parse(JSON.stringify(value));
+const validDate = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
+function validateIntention(value) {
+  const text = String(value ?? '').trim();
+  return text.length === 0 ? '請先寫下一句想法，長短都可以。' : text.length > 2000 ? '請將文字調整在 2,000 字以內。' : '';
+}
+function restoreState(value) {
+  if (!value || value.version !== 1 || typeof value.draft !== 'string' || value.draft.length > 2000) throw Error('INVALID_STATE');
+  if (value.intro !== null && (typeof value.intro?.id !== 'string' || !value.intro.id || !validDate(value.intro.completedAt))) throw Error('INVALID_INTRO');
+  if (value.intention !== null && (typeof value.intention?.id !== 'string' || !value.intention.id || typeof value.intention.text !== 'string' || validateIntention(value.intention.text) || !validDate(value.intention.savedAt))) throw Error('INVALID_INTENTION');
+  return copy({ version: 1, intro: value.intro, intention: value.intention, draft: value.draft });
+}
+function loadState(storage) {
+  const raw = storage.getItem(STORAGE_KEY);
+  return raw === null ? copy(EMPTY_STATE) : restoreState(JSON.parse(raw));
+}
+function saveState(storage, state) {
+  const checked = restoreState(state);
+  storage.setItem(STORAGE_KEY, JSON.stringify(checked));
+  return checked;
+}
+function completeIntro(state, timestamp, id) {
+  return restoreState({ ...state, intro: state.intro || { id, completedAt: timestamp } });
+}
+function completeIntention(state, text, timestamp, id) {
+  const error = validateIntention(text);
+  if (error) throw Error(error);
+  return restoreState({ ...state, intention: { id: state.intention?.id || id, text: text.trim(), savedAt: timestamp }, draft: '' });
+}
+function activityFor(state, task, demo = false) {
+  const record = task === 'arrival' ? state.intro : state.intention;
+  if (!record) return null;
+  return { id: (task === 'arrival' ? 'onboarding:' : 'intention:') + record.id,
+    type: task === 'arrival' ? 'onboarding.completed' : 'intention.saved',
+    entityId: record.id, occurredAt: record.completedAt || record.savedAt, demo };
+}
+
+const INTRO = [
+  { tag: '初次見面', title: '歡迎來到這座小島', text: '這裡陪你記錄教學裡的小事，也留一點位置給自己的感受。', icon: 'leaf', cards: [['照自己的步調','不需要一次完成所有事情。'],['從一個片刻開始','今天想看看、寫寫，或先休息都可以。']] },
+  { tag: '認識你的角落', title: '在需要的時候，找到陪伴', text: '每個角落都有不同用途，先認識它們就好。', icon: 'book', cards: [['事件拾光','記錄校園事件、整理感受與反思。'],['教師法律圖書館','查找教育相關法律、案例與求助入口。'],['成長手帳','回看新手任務、每日小事與累積的經驗。']] },
+  { tag: '把開始留下來', title: '為什麼想成為老師？', text: '你可以在「教師初心」寫下一句自己的答案。之後迷惘的時候，也能回來看看。', icon: 'spark', cards: [['想一個真實的小瞬間','可能是一位老師、一段相遇，或一個你在意的改變。'],['沒有標準答案','這份文字留給你自己，準備好再寫也可以。']] },
+  { tag: '準備好了', title: '從一件小事，慢慢開始', text: '你已認識這裡的陪伴方式。接下來，依自己的需要選一個角落就好。', icon: 'leaf', cards: [['完成介紹後','回到原本的新手任務，再依自己的步調探索。'],['獎勵由成長手帳處理','這裡只通知完成介紹，不會代替你領取獎勵。']] }
+];
+const ICONS = {
+  leaf: '<path d="M24 39V21M24 30C11 30 10 18 11 15c9-1 14 5 13 15ZM24 23c0-11 8-15 15-14 0 9-6 16-15 14Z"/>',
+  book: '<path d="M24 38c-6-4-13-4-18-2V11c6-2 12-2 18 2 6-4 12-4 18-2v25c-5-2-12-2-18 2ZM24 13v25"/>',
+  spark: '<path d="m24 7 4 12 13 5-13 4-4 13-4-13-13-4 13-5ZM38 5v8m-4-4h8"/>'
+};
+function icon(name) { return '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>'; }
+const uid = () => globalThis.crypto?.randomUUID?.() || 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+function mountTeacherOnboarding(root, options = {}) {
+  if (!(root instanceof HTMLElement)) throw Error('請提供頁面容器。');
+  if (root.querySelector('.ntp-dialog')) throw Error('此容器已掛載新手任務。');
+  const abort = new AbortController(), signal = abort.signal;
+  const clone = value => JSON.parse(JSON.stringify(value));
+  let storage, state = clone(EMPTY_STATE), storageError = '', task = 'intention', step = 0, phase = 'edit', baseline = '', returnFocus, pendingTask = null, destroyed = false;
+  try { storage = options.demo ? null : (options.storage || window.localStorage); if (storage) state = loadState(storage); }
+  catch { storageError = '目前無法讀取瀏覽器紀錄，已停止儲存。請保留原網站資料，換個瀏覽器再試。'; }
+  root.classList.add('ntp-root');
+  root.innerHTML = '<dialog class="ntp-dialog" aria-labelledby="ntp-panel-title" aria-describedby="ntp-subtitle"><div class="ntp-inner"><header class="ntp-top"><div class="ntp-heading"><span class="ntp-heading-icon">' + icon('book') + '</span><h1 id="ntp-panel-title">新手任務</h1></div><button type="button" class="ntp-close" data-action="close" aria-label="關閉新手任務"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><aside class="ntp-sidebar"><p class="ntp-nav-label">任務頁面</p><nav class="ntp-nav" aria-label="新手任務頁面"><button type="button" class="ntp-nav-item" data-action="arrival"><span class="ntp-nav-icon">' + icon('book') + '</span><span>認識小島</span></button><button type="button" class="ntp-nav-item" data-action="intention"><span class="ntp-nav-icon ntp-nav-icon-leaf">' + icon('leaf') + '</span><span>教師初心</span></button></nav><p class="ntp-sidebar-note">每一步，<br>都可以照自己的步調。</p></aside><section class="ntp-workspace"><div class="ntp-scene"></div><div class="ntp-page-body"><main class="ntp-main"></main><div class="ntp-leave" hidden><h3>要先離開這一頁嗎？</h3><p>這次還沒儲存的文字會放下，先前儲存的紀錄仍會保留。</p><div class="ntp-leave-actions"><button type="button" class="ntp-secondary" data-action="continue">繼續填寫</button><button type="button" class="ntp-secondary" data-action="discard">放下修改並離開</button></div></div><p class="ntp-status" role="status" aria-live="polite"></p><p class="ntp-error" role="alert" hidden></p></div><div class="ntp-bottom"><footer class="ntp-footer"></footer><p class="ntp-storage-note"></p></div></section></div></dialog>';
+  const $ = selector => root.querySelector(selector), dialog = $('.ntp-dialog');
+  // Direct pages stay visible; the integrated modal still provides its close control.
+  $('.ntp-close').hidden = Boolean(options.standalone);
+  function setError(text = '') { $('.ntp-error').textContent = text; $('.ntp-error').hidden = !text; }
+  function notice(text = '') { $('.ntp-status').textContent = text; }
+  function persist(next) {
+    if (storageError) throw Error(storageError);
+    const result = options.demo ? clone(next) : saveState(storage, next);
+    state = result;
+  }
+  function dirty() { const input = $('.ntp-answer'); return phase === 'edit' && input && input.value !== baseline; }
+  function emitActivity() {
+    const detail = activityFor(state, task, Boolean(options.demo));
+    // The host owns progress and rewards. Send metadata only, never the private answer.
+    root.dispatchEvent(new CustomEvent('teacher-tasks:activity', { detail, bubbles: true, composed: true }));
+    try { options.onActivity?.(clone(detail)); } catch { notice('內容已儲存；任務通知暫時未能交付，可重新開啟後再試。'); }
+  }
+  function close(force = false) {
+    if (!dialog.open) return;
+    if (options.standalone && !force) return;
+    pendingTask = null;
+    if (!force && dirty()) { $('.ntp-leave').hidden = false; $('[data-action="continue"]').focus(); return; }
+    dialog.close(); $('.ntp-leave').hidden = true;
+    try { options.onClose?.({ task, completed: Boolean(task === 'arrival' ? state.intro : state.intention) }); } finally { returnFocus?.focus?.(); }
+  }
+  function focusTitle() { $('#ntp-title').focus({ preventScroll: true }); }
+  function switchTask(value) {
+    task = value; step = 0; pendingTask = null;
+    phase = task === 'intention' && state.intention && !state.draft ? 'saved' : 'edit';
+    render(); $('.ntp-page-body').scrollTop = 0; focusTitle();
+  }
+  function render() {
+    notice(); setError(storageError); $('.ntp-leave').hidden = true;
+    const isIntro = task === 'arrival', item = INTRO[step];
+    $('.ntp-scene').innerHTML = '<div><p class="ntp-topic-title">' + (isIntro ? '認識這座小島' : '教師的第一步') + '</p><p class="ntp-topic-subtitle">' + (isIntro ? '先認識這裡的陪伴方式，再依自己的步調開始。' : '留下一句初心，讓未來的自己可以回頭看看。') + '</p></div>';
+    root.querySelectorAll('.ntp-nav-item').forEach(button => { if (button.dataset.action === task) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current'); });
+    $('.ntp-storage-note').textContent = options.demo ? '示範模式：只在本次頁面暫存，不會改寫一般紀錄。' : '文字只保存在這個瀏覽器，不會上傳；不會同步到其他裝置。';
+    if (isIntro) {
+      $('.ntp-main').innerHTML = '<p class="ntp-eyebrow">' + item.tag + '</p><h1 id="ntp-title" tabindex="-1">' + item.title + '</h1><p id="ntp-subtitle" class="ntp-subtitle">' + item.text + '</p><div class="ntp-notes">' + item.cards.map(([title, text]) => '<article class="ntp-note"><h2>' + title + '</h2><p>' + text + '</p></article>').join('') + '</div>';
+      $('.ntp-footer').innerHTML = '<button type="button" class="ntp-secondary" data-action="back"' + (step === 0 ? ' disabled' : '') + '>上一步</button><span class="ntp-step" aria-label="第 ' + (step + 1) + ' 頁，共 4 頁">' + (step + 1) + ' / 4</span><button type="button" class="ntp-primary" data-action="next">' + (step === 3 ? '完成新手介紹' : '繼續') + '</button>';
+    } else if (phase === 'saved') {
+      $('.ntp-main').innerHTML = '<p class="ntp-eyebrow">教師的第一步</p><h1 id="ntp-title" tabindex="-1">把這份初心，好好收著</h1><p id="ntp-subtitle" class="ntp-subtitle">它不必一直相同。以後的你，也可以寫下新的想法。</p><blockquote class="ntp-saved"></blockquote><p class="ntp-saved-date"></p>';
+      $('.ntp-saved').textContent = state.intention.text;
+      $('.ntp-saved-date').textContent = '已儲存於 ' + new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', dateStyle: 'medium' }).format(new Date(state.intention.savedAt));
+      $('.ntp-footer').innerHTML = '<button type="button" class="ntp-secondary" data-action="edit">再寫一點</button>' + (options.standalone ? '' : '<button type="button" class="ntp-primary" data-action="close">收好這份初心</button>');
+    } else {
+      $('.ntp-main').innerHTML = '<p class="ntp-eyebrow">教師的第一步</p><h1 id="ntp-title" tabindex="-1">你為什麼想當老師？</h1><p id="ntp-subtitle" class="ntp-subtitle">留一句送給未來的自己，寫下最初想成為老師的一件事。</p><form class="ntp-form" novalidate><label for="ntp-answer">我的教師初心</label><textarea class="ntp-answer" id="ntp-answer" maxlength="2000" rows="3" placeholder="我想成為老師，因為……" aria-describedby="ntp-hint ntp-count"></textarea><div class="ntp-answer-meta"><p id="ntp-hint">一句話就可以，沒有標準答案。</p><p id="ntp-count">0 / 2,000</p></div><details class="ntp-prompts"><summary>還沒有頭緒時，可以想想</summary><ul><li>曾經有哪位老師，讓你覺得被理解？</li><li>你希望孩子在你的課堂，得到什麼？</li></ul></details></form>';
+      const value = state.draft || state.intention?.text || ''; $('.ntp-answer').value = value; baseline = value; updateCount();
+      $('.ntp-footer').innerHTML = '<button type="button" class="ntp-secondary" data-action="draft">儲存草稿</button><button type="button" class="ntp-primary" data-action="save">儲存初心</button>';
+    }
+    if (storageError) root.querySelectorAll('[data-action="save"],[data-action="draft"],[data-action="next"]').forEach(button => { if (button.dataset.action !== 'next' || step === 3) button.disabled = true; });
+  }
+  function updateCount() { if ($('.ntp-answer')) $('#ntp-count').textContent = $('.ntp-answer').value.length.toLocaleString('en-US') + ' / 2,000'; }
+  function saveIntention() {
+    const input = $('.ntp-answer'), text = input.value, error = validateIntention(text);
+    if (error) { setError(error); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+    try {
+      persist(completeIntention(state, text, new Date().toISOString(), uid()));
+      baseline = text; phase = 'saved'; render(); emitActivity(); notice('初心已儲存。任務獎勵請回到成長手帳領取。'); focusTitle();
+    } catch { setError('這次未能儲存，文字仍留在畫面上。請確認瀏覽器儲存空間後再試。'); }
+  }
+  function handleAction(event) {
+    const button = event.target.closest('button[data-action]'); if (!button || button.disabled) return;
+    const action = button.dataset.action; setError(storageError);
+    if (action === 'close') return close();
+    if (action === 'arrival' || action === 'intention') {
+      if (action === task) return;
+      if (dirty()) { pendingTask = action; $('.ntp-leave').hidden = false; $('[data-action="continue"]').focus(); return; }
+      switchTask(action); return;
+    }
+    if (action === 'continue') { pendingTask = null; $('.ntp-leave').hidden = true; $('.ntp-answer')?.focus(); return; }
+    if (action === 'discard') { if (pendingTask) switchTask(pendingTask); else close(true); return; }
+    if (action === 'edit') { phase = 'edit'; render(); focusTitle(); return; }
+    if (action === 'back') { step = Math.max(0, step - 1); render(); focusTitle(); return; }
+    if (action === 'next') {
+      if (step < 3) { step++; render(); focusTitle(); return; }
+      try {
+        persist(completeIntro(state, new Date().toISOString(), uid())); emitActivity();
+        if (options.standalone) { switchTask('intention'); notice('新手介紹已完成。準備好時，可以留下一句教師初心。'); }
+        else close(true);
+      } catch { setError('這次未能保存完成紀錄，請稍後再試。'); }
+    }
+    if (action === 'save') saveIntention();
+    if (action === 'draft') {
+      try { persist({ ...state, draft: $('.ntp-answer').value }); baseline = $('.ntp-answer').value; notice('草稿已儲存。完成初心前，不會通知任務完成。'); } catch { setError('草稿未能儲存，請先保留畫面上的文字。'); }
+    }
+  }
+  root.addEventListener('click', handleAction, { signal });
+  root.addEventListener('input', event => { if (event.target.matches('.ntp-answer')) { updateCount(); event.target.removeAttribute('aria-invalid'); setError(storageError); notice(); } }, { signal });
+  root.addEventListener('submit', event => { event.preventDefault(); saveIntention(); }, { signal });
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); }, { signal });
+  const unload = event => { if (dialog.open && dirty()) { event.preventDefault(); event.returnValue = ''; } };
+  window.addEventListener('beforeunload', unload, { signal });
+  return {
+    open(value = 'intention') {
+      if (destroyed) throw Error('模組已卸載。');
+      if (dialog.open) { dialog.focus(); return; }
+      task = value === 'arrival' ? 'arrival' : 'intention'; step = 0; pendingTask = null; phase = task === 'intention' && state.intention && !state.draft ? 'saved' : 'edit';
+      returnFocus = document.activeElement; render(); dialog.showModal(); focusTitle();
+    },
+    close: () => close(), getState: () => clone(state),
+    // Reuse stable IDs when the host mounts after this page; the task engine deduplicates them.
+    getActivities: () => ['arrival', 'intention'].map(t => activityFor(state, t, Boolean(options.demo))).filter(Boolean),
+    destroy() { close(true); abort.abort(); root.replaceChildren(); root.classList.remove('ntp-root'); destroyed = true; }
+  };
+}
+
+const query = new URLSearchParams(location.search);
+const taskRoot = document.getElementById('newbie-task-root');
+const newcomer = mountTeacherOnboarding(taskRoot, {
+  demo: query.get('demo') === '1',
+  standalone: true
+});
+newcomer.open(query.get('task') === 'arrival' ? 'arrival' : 'intention');
+window.teacherNewbiePages = newcomer;
+
+})();
+</script></body></html>

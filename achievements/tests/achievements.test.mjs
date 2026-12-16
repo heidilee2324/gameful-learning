@@ -52,7 +52,7 @@ test('new record identity, event identity and edit flags prevent double credit',
   assert.ok(engine.state.unlocks['mood:first']);
 });
 
-test('all seven milestone groups award separate permanent badges and one decoration per badge',()=>{
+test('all seven milestone groups award separate permanent badges and one raffle ticket per badge',()=>{
   const enabledFeatures=['mood','events','ideas','cocreate','daily','login','scenario'];
   const engine=make({enabledFeatures});
   assert.deepEqual(Object.fromEntries(FEATURES.filter(f=>f.levels).map(f=>[f.id,f.levels])),{mood:[5,15,30,60],events:[3,10,20,30],login:[7,30,60,100],daily:[5,15,30,60],scenario:[3,10,20,30],ideas:[3,10,20,30],cocreate:[3,10,20,30]});
@@ -128,7 +128,7 @@ test('closed features are hidden and do not award until explicitly opened',()=>{
   assert.ok(engine.state.unlocks['ideas:first']);
   assert.equal(engine.getVisibleBadges().length,5);
   engine.setEnabledFeatures([]);assert.equal(engine.getVisibleBadges().length,0);
-  assert.ok(engine.state.inventory['decoration:ideas:first']);
+  assert.ok(engine.state.inventory['ticket:achievement:ideas:first']);
 });
 
 test('library views and replies are not achievements; co-creation counts only new published ideas',()=>{

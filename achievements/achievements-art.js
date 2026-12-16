@@ -14,6 +14,7 @@ const paths={
   leaf:'<path d="M20 3C9 2 3 7 5 14s14 8 15-11Z" fill="#adc296"/><path d="M4 21c2-5 5-8 11-12"/>',
   heart:'<path d="M12 21 3 12C-4 3 7-2 12 6c5-8 16-3 9 6Z" fill="#e7c4b2"/>',
   close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  ticket:'<path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V6Z" fill="#f4ead4"/><path d="M12 7v2m0 2v2m0 2v2"/>',
   check:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7 12 3 3 7-7" stroke="var(--ab-white, #fffffb)" stroke-width="2"/>',
   chevron:'<path d="m6 9 6 6 6-6"/>'
 };

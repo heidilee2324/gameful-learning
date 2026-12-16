@@ -46,9 +46,7 @@ export function destinationForBadge(badgeId) {
   return {badgeId:badge.id,feature:feature.id,module:taskViews[feature.id]?'teacher-tasks':feature.id,view,title:feature.name};
 }
 
-// 獎勵對應暫定；保留穩定 id，圖像與名稱可以替換，不會重發既有獎勵。
+// 每個徽章解鎖後給一張成就抽獎券；實際獎品與機率由成長手帳抽選。
 export function rewardFor(badge) {
-  const feature = FEATURE_BY_ID[badge.feature];
-  const suffix = ['紀念小物','葉芽小物','枝葉小物','花苞小物','花開小物'][badge.tier];
-  return { id:`decoration:${badge.id}`, badgeId:badge.id, kind:feature.kind, name:`${feature.reward}${suffix}`, icon:feature.icon, tier:badge.tier, provisional:true };
+  return { id:`ticket:achievement:${badge.id}`, badgeId:badge.id, source:'achievement', kind:'raffle-ticket', name:'成就徽章抽獎券', amount:1 };
 }

@@ -4,8 +4,10 @@
 
 ## 已部署模組
 
+- [新手任務頁面](https://heidilee2324.github.io/gameful-learning/newbie-tasks/)｜認識小島四頁介紹、教師初心填寫與草稿保存；開啟即顯示任務，沒有額外入口頁。
 - [成就收藏冊](https://heidilee2324.github.io/gameful-learning/achievements/)｜首次紀念、累積徽章、情境任務與解鎖條件跳轉；[範例模式](https://heidilee2324.github.io/gameful-learning/achievements/?demo=1)。
-- [成長手帳](https://heidilee2324.github.io/gameful-learning/daily-tasks/)｜新手任務、每日三項、二十五題情境與中央作答視窗；[每日示範](https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily)。
+- [成長手帳](https://heidilee2324.github.io/gameful-learning/daily-tasks/)｜新手任務與每日三項；[每日示範](https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily)。
+- [情境練習](https://heidilee2324.github.io/gameful-learning/scenario-practice/)｜共用二十五題清單、自由選題、三種互動與中央作答視窗；[操作說明](./scenario-practice/README.md)。
 - [裝飾屋](https://heidilee2324.github.io/gameful-learning/decorating/)｜每日／新手任務券 75／22／3%、成就徽章券 60／30／10% 抽取角色配件與小島裝飾。
 - [教師法律圖書館](https://heidilee2324.github.io/gameful-learning/)｜法規查詢、校事會議自保、真實案例、常見問答、求助資源與自保工具箱。
 - [事件拾光](https://heidilee2324.github.io/gameful-learning/event-journal/)｜校園事件紀錄、感受整理、經驗回顧與共用心情罐。
@@ -32,9 +34,22 @@
 ### 成長手帳
 
 - 每日固定三項，台灣時間 06:00 更新，領獎後不補第四項。
-- 情境題在中央手帳視窗呈現，支援單選、一句話回答與三段分支。
-- 五個學段／類別各五則原創試行情境，已派題不再抽；題庫耗盡後改派其他每日任務。
-- 本機保存作答與派題紀錄，示範模式不寫入一般進度。詳見 [成長手帳說明](./daily-tasks/README.md)。
+- 固定心情覺察、微小成就各一項，再從其他七類抽選一項；不再派發情境卡。
+- 保留既有新手、每日進度與獎勵。詳見 [成長手帳說明](./daily-tasks/README.md)。
+
+### 情境練習
+
+- 列出全部二十五個情境供操作者自由選題，不分學段；支援搜尋、狀態篩選與中央作答視窗。
+- 首次開題隨機呈現單選、一句話回答或三段分支；切換題目保留各題草稿與題型，完成後可回看，不重複計數。
+- 沿用舊派題歷史並搬移作答草稿，不占每日三項名額，也不新增每日獎勵。
+- 本機保存作答與派題紀錄，示範模式不寫入一般進度。詳見 [情境練習說明](./scenario-practice/README.md)。
+
+### 新手任務頁面
+
+- 奶油色面板、米金細框、墨綠文字與淺綠選取狀態，桌機為左側選單，手機為上方選單。
+- 四頁新手介紹、教師初心填寫、草稿保存、回看與編輯，以及切換任務時的未儲存提醒。
+- 完成介紹後接到教師初心；獨立子頁不顯示外層介紹入口。
+- 使用獨立瀏覽器存檔，提供不含私密文字的完成事件。主平台接線、跨頁轉送與獎勵仍待整合，詳見 [整合說明](./newbie-tasks/docs/INTEGRATION.md)。
 
 ### 裝飾屋
 
@@ -45,7 +60,7 @@
 
 - 依共用風格指南統一配色、字體、圓角與卡片樣式。
 - 提供桌面與手機版面。
-- 教師法律圖書館、事件拾光、成長手帳與成就收藏冊透過 GitHub Pages 提供獨立入口，快速連結列於上方。
+- 各模組由 GitHub Pages 提供獨立入口；成長手帳與情境練習不提供彼此的頁首入口，情境頁亦不提供成就收藏冊入口。
 - 成就收藏冊匯入同瀏覽器的任務完成紀錄，提供條件文字跳轉；[操作與整合限制](./achievements/README.md)。
 
 ## 未完成項目

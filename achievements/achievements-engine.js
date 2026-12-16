@@ -147,3 +147,9 @@ export function historyFromTasks(state) {
   if(novice.every(at=>Number.isFinite(at))) firstCompletions.push({feature:'novice',completedAt:Math.max(...novice)});
   return {dailyCompletions,firstCompletions};
 }
+
+// Standalone practice contributes scenario facts, never daily completion facts.
+export function historyFromScenarios(state) {
+  if(state?.version!==1) return {};
+  return {activities:(Array.isArray(state.completed)?state.completed:[]).filter(row=>validId(row?.questionId)).map(row=>({id:`scenario-practice:${row.questionId}`,entityId:row.questionId,type:'scenario.completed',occurredAt:row.completedAt}))};
+}

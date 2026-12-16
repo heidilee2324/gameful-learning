@@ -1,4 +1,4 @@
-@import url('./daily-scenarios.css');
+
 
 .ttm-root {
   --ttm-ink: var(--ink, #354b43);
@@ -40,7 +40,6 @@
 .ttm-root .ttm-brand { font-size: .8125rem; letter-spacing: .16em; color: var(--ttm-muted); margin-bottom: 6px; }
 .ttm-root .ttm-title { font-size: 2rem; letter-spacing: .12em; line-height: 1.4; }
 .ttm-root .ttm-header-actions { display: flex; align-items: center; gap: 16px; padding-top: 3px; }
-.ttm-root .ttm-demo-label { color: var(--ttm-muted); font-size: .75rem; border: 1px solid var(--ttm-line); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
 .ttm-root .ttm-close { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--ttm-line); background: var(--ttm-white); transition: background .2s; }
 .ttm-root .ttm-close:hover { background: var(--ttm-soft); }
 .ttm-root .ttm-close svg { width: 20px; height: 20px; }
@@ -142,7 +141,6 @@
   .ttm-root .ttm-title { font-size: 1.625rem; }
   .ttm-root .ttm-brand { font-size: .75rem; }
   .ttm-root .ttm-header-actions { gap: 8px; }
-  .ttm-root .ttm-demo-label { display: none; }
   .ttm-root .ttm-close { width: 44px; height: 44px; }
   .ttm-root .ttm-tabs { padding: 0 22px; gap: 9px; }
   .ttm-root .ttm-tab { min-height: 52px; padding: 12px 23px 14px; font-size: .9375rem; }
@@ -186,4 +184,41 @@
   .ttm-root *, .ttm-root *::before, .ttm-root *::after { animation: none !important; transition: none !important; }
   .ttm-root .ttm-icon-frame.is-ready { box-shadow: 0 0 10px 3px #cfb56950; }
   .ttm-root .ttm-bud-head { filter: drop-shadow(0 0 6px #cfb56990); }
+}
+
+/* Raffle tickets and prize inventory. */
+.ttm-root .ttm-header-actions { display: flex; align-items: center; gap: 12px; }
+.ttm-root .ttm-ticket-count { padding: 7px 12px; border: 1px solid #e2d1ad; border-radius: 999px; color: #687b50; background: #fffaf0; white-space: nowrap; font-size: .875rem; }
+.ttm-root .ttm-ticket-count b { display: inline-grid; place-items: center; min-width: 23px; height: 23px; margin-left: 4px; border-radius: 50%; color: #fff; background: #71845b; }
+.ttm-root .ttm-raffle-panel { max-width: 980px; margin: 0 auto; }
+.ttm-root .ttm-raffle-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 20px 0 26px; }
+.ttm-root .ttm-raffle-card, .ttm-root .ttm-prize-shelf { padding: 20px; border: 1px solid #e5d5b7; border-radius: 18px; background: var(--ttm-white); box-shadow: 0 3px 0 #8a79500a; }
+.ttm-root .ttm-raffle-card-head { display: flex; align-items: center; gap: 10px; }
+.ttm-root .ttm-raffle-card h3, .ttm-root .ttm-prize-shelf h3 { font-size: 1.1rem; }
+.ttm-root .ttm-raffle-stamp { padding: 4px 10px; border-radius: 11px; color: #496d56; background: #e5efe1; white-space: nowrap; }
+.ttm-root .ttm-stamp-achievement { color: #6a5e8a; background: #eee8f6; }
+.ttm-root .ttm-ticket-balance { margin: 12px 0; color: var(--ttm-muted); }
+.ttm-root .ttm-ticket-balance strong { color: var(--ttm-green); font-size: 1.4rem; }
+.ttm-root .ttm-odds-list { display: grid; border-top: 1px solid #eee6d6; }
+.ttm-root .ttm-odds-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee6d6; color: #635c4f; font-weight: 500; }
+.ttm-root .ttm-odds-row small { margin-left: 5px; color: #8c816d; }
+.ttm-root .ttm-odds-row b { color: #6f8558; }
+.ttm-root .ttm-draw-button { width: 100%; min-height: 46px; margin-top: 14px; border: 1px solid #b7c6ae; border-radius: 12px; color: #446752; background: #e5efe1; }
+.ttm-root .ttm-draw-button:hover:not(:disabled) { background: #d9e8d4; }
+.ttm-root .ttm-draw-button:disabled { color: #928b7d; border-color: #e7decd; background: #f1ede4; cursor: not-allowed; }
+.ttm-root .ttm-prize-shelf { margin-top: 18px; }
+.ttm-root .ttm-prize-shelf-head { display: flex; align-items: center; justify-content: space-between; color: #6a7357; }
+.ttm-root .ttm-prize-inventory { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+.ttm-root .ttm-prize-item { display: grid; justify-items: center; gap: 6px; padding: 12px 8px; border: 1px solid #e8dfcd; border-radius: 14px; background: #faf8ee; text-align: center; }
+.ttm-root .ttm-prize-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: #f0ecd9; font-size: 1.7rem; }
+.ttm-root .ttm-prize-item small { color: #867c67; }
+.ttm-root .ttm-tier-rare { border-color: #d8c9e7; background: #faf7ff; }
+.ttm-root .ttm-tier-epic { border-color: #d7c18e; background: #fff9e9; }
+.ttm-root .ttm-tier-epic .ttm-prize-icon { background: #f3e3b9; }
+.ttm-root .ttm-prize-empty { margin-top: 12px; padding: 20px; border-radius: 14px; color: #827965; background: #f8f5eb; text-align: center; }
+@media (max-width: 680px) {
+  .ttm-root .ttm-header-actions { gap: 7px; }
+  .ttm-root .ttm-ticket-count { padding: 6px 8px; font-size: .75rem; }
+  .ttm-root .ttm-raffle-grid { grid-template-columns: 1fr; }
+  .ttm-root .ttm-prize-inventory { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

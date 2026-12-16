@@ -1,6 +1,6 @@
 import { CATEGORIES, FEATURES, BADGE_BY_ID, FEATURE_BY_ID, DEFAULT_FEATURES, rewardFor, destinationForBadge } from './achievements-data.js';
-import { AchievementEngine, STORAGE_KEY, historyFromTasks } from './achievements-engine.js';
-import { emblem, decoration, icon } from './achievements-art.js';
+import { AchievementEngine, STORAGE_KEY, historyFromTasks, historyFromScenarios } from './achievements-engine.js';
+import { emblem, icon } from './achievements-art.js';
 
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const formatDate=timestamp=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(timestamp).replaceAll('/','.');
@@ -9,7 +9,7 @@ let instance=0;
 class TeacherAchievements {
   constructor(root,options) {
     this.root=root; this.options=options; this.prefix=`teacher-badges-${++instance}`;
-    this.storageKey=options.storageKey || STORAGE_KEY; this.taskStorageKey=options.taskStorageKey || 'teacher-tasks:journal:v1';
+    this.storageKey=options.storageKey || STORAGE_KEY; this.taskStorageKey=options.taskStorageKey || 'teacher-tasks:journal:v1';this.scenarioStorageKey=options.scenarioStorageKey || 'teacher-tasks:scenarios:v1';
     this.category=options.category || 'care'; this.listeners=[]; this.toastIds=[]; this.dialogId=null; this.destroyed=false;
     this.navigating=false; this.navigationMessage='';
     this.root.classList.add('ab-root'); this.storage=null; let saved=null;
@@ -35,9 +35,9 @@ class TeacherAchievements {
   renderShell() {
     const p=this.prefix;
     this.root.innerHTML=`<section class="ab-shell" aria-label="成就收藏冊">
-      <header class="ab-header"><div><p class="ab-brand">師在不容易</p><h1 class="ab-title">成就收藏冊</h1></div><div class="ab-header-actions">${this.options.demo?'<span class="ab-demo">範例紀錄</span>':''}<button class="ab-close" type="button" data-action="close" aria-label="收好成就收藏冊">${icon('close')}</button></div></header>
-      <div class="ab-toolbar"><label class="ab-category-wrap"><span class="ab-sr">徽章分類</span><select class="ab-category" aria-label="徽章分類"></select>${icon('chevron','ab-select-chevron')}</label><p class="ab-total" aria-live="polite"></p></div>
-      <main class="ab-ground"><p class="ab-storage-note" hidden>目前無法在此瀏覽器保存進度，離開前請確認平台同步。</p><p class="ab-context"></p><div class="ab-sections"></div><p class="ab-footer">${icon('leaf')}<span>照自己的步調，慢慢收藏。</span></p></main>
+      <header class="ab-header"><div class="ab-heading"><span class="ab-header-mark">${icon('star')}</span><div><p class="ab-brand">師在不容易</p><h1 class="ab-title">成就收藏冊</h1></div></div><div class="ab-header-actions"><button class="ab-close" type="button" data-action="close" aria-label="收好成就收藏冊">${icon('close')}</button></div></header>
+      <div class="ab-toolbar"><div class="ab-tabs" role="tablist" aria-label="徽章分類"></div></div>
+      <main class="ab-ground" id="${p}-panel" role="tabpanel"><p class="ab-storage-note" hidden>目前無法在此瀏覽器保存進度，離開前請確認平台同步。</p><p class="ab-total" aria-live="polite"></p><p class="ab-context"></p><div class="ab-sections"></div><p class="ab-footer">${icon('leaf')}<span>照自己的步調，慢慢收藏。</span></p></main>
     </section>
     <dialog class="ab-dialog" aria-labelledby="${p}-detail-title"><div class="ab-paper"></div></dialog>
     <aside class="ab-toast" aria-label="新獲得的徽章" hidden></aside><p class="ab-sr ab-announcement" role="status" aria-live="polite"></p>`;
@@ -53,9 +53,13 @@ class TeacherAchievements {
     const visible=this.engine.getVisibleBadges();
     const categories=CATEGORIES.filter(c=>visible.some(b=>b.category===c.id));
     if(!categories.some(c=>c.id===this.category)) this.category=categories[0]?.id || '';
-    const select=this.query('.ab-category');
-    select.innerHTML=categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
-    select.value=this.category; select.disabled=categories.length<2;
+    const tabs=this.query('.ab-tabs');
+    const focusedTab=document.activeElement?.dataset?.category;
+    tabs.innerHTML=categories.map(c=>`<button type="button" class="ab-tab" role="tab" id="${this.prefix}-tab-${c.id}" data-category="${c.id}" aria-selected="${c.id===this.category}" aria-controls="${this.prefix}-panel" tabindex="${c.id===this.category?0:-1}">${c.name}</button>`).join('');
+    const panel=this.query('.ab-ground');
+    if(this.category) panel.setAttribute('aria-labelledby',`${this.prefix}-tab-${this.category}`);
+    else panel.removeAttribute('aria-labelledby');
+    if(focusedTab) this.query(`[data-category="${focusedTab}"]`)?.focus({preventScroll:true});
     const badges=visible.filter(b=>b.category===this.category);
     const first=badges.filter(b=>b.first), cumulative=badges.filter(b=>!b.first);
     const firstComplete=first.length>0 && first.every(b=>b.earned);
@@ -83,8 +87,8 @@ class TeacherAchievements {
       <div class="ab-detail-art ${badge.earned?'':'ab-unearned'}">${emblem(badge)}</div><p class="ab-message">${feature.message}</p>
       <section class="ab-detail-section"><h3>解鎖條件</h3><button type="button" class="ab-condition-link" data-action="navigate-task" aria-label="${escapeHTML(condition)}，前往${escapeHTML(feature.name)}" aria-busy="${this.navigating}" ${this.navigating?'disabled':''}>${escapeHTML(this.navigating?`正在前往${feature.name}…`:condition)}</button><p class="ab-navigation-message" role="status" ${this.navigationMessage?'':'hidden'}>${escapeHTML(this.navigationMessage)}</p></section>
       <section class="ab-detail-section ab-detail-progress">${badge.earned?`<span class="ab-card-status">${icon('check')}已獲得</span><time class="ab-date" datetime="${new Date(badge.earned.earnedAt).toISOString()}">獲得日期 ${formatDate(badge.earned.earnedAt)}</time>`:`<span>目前進度 ${Math.min(badge.count,badge.target)} / ${badge.target} ${badge.first?'次':feature.unit}</span>`}</section>
-      <section class="ab-detail-section"><h3>裝飾獎勵</h3><div class="ab-reward ${badge.earned?'':'ab-reward-locked'}">${decoration(reward)}<div class="ab-reward-copy"><p>${escapeHTML(reward.name)}</p><p class="ab-provisional">${reward.kind==='avatar'?'角色配件':'小島擺設'}・暫定造型</p></div></div></section>
-      <p class="ab-inventory-status">${badge.earned?'徽章與裝飾已自動加入收藏':'達成時，徽章與裝飾會自動加入收藏。'}</p>`;
+      <section class="ab-detail-section"><h3>成就獎勵</h3><div class="ab-ticket-reward"><span class="ab-ticket-icon">${icon('ticket')}</span><div><strong>${escapeHTML(reward.name)} × 1</strong><p>小島日常小物 60%・精緻收藏品 30%・稀有主題物 10%</p></div></div></section>
+      <p class="ab-inventory-status">每枚徽章限領一張成就抽獎券，可至成長手帳的「獎品抽選」查看券數並抽獎。</p>`;
     if(closeWasFocused) this.query('[data-action="close-dialog"]')?.focus({preventScroll:true});
   }
   openDetails(id) {
@@ -98,7 +102,7 @@ class TeacherAchievements {
   finishDetails() {
     const previous=this.dialogId;this.dialogId=null;
     this.root.querySelectorAll('[data-badge]').forEach(el=>el.setAttribute('aria-expanded','false'));
-    if(!this.root.hidden) (this.query(`[data-badge="${previous}"]`) || this.query('.ab-category'))?.focus({preventScroll:true});
+    if(!this.root.hidden) (this.query(`[data-badge="${previous}"]`) || this.query('.ab-tab[aria-selected="true"]'))?.focus({preventScroll:true});
   }
   async navigateToTask() {
     if(this.navigating || !this.dialogId) return false;
@@ -139,22 +143,26 @@ class TeacherAchievements {
   changed({state,earned,source}) {
     if(this.destroyed) return;
     this.render();
+    const ticketResults=[];
     for(const id of earned) {
       const badge=BADGE_BY_ID[id],reward=state.inventory[rewardFor(badge).id];
-      this.emit('teacher-badges:earned',{id:`badge:${id}`,badgeId:id,earnedAt:state.unlocks[id].earnedAt,reward,historical:source==='history'});
+      let ticket=null;
+      try {ticket=this.options.onEarn?.({badgeId:id,reward,source}) || null;} catch {}
+      ticketResults.push({badgeId:id,granted:!!ticket});
+      this.emit('teacher-badges:earned',{id:`badge:${id}`,badgeId:id,earnedAt:state.unlocks[id].earnedAt,reward,ticket,historical:source==='history'});
     }
-    if(earned.length) this.notify(earned,source);
+    if(earned.length) this.notify(earned,source,ticketResults);
     this.emit('teacher-badges:changed',{earned,source});
   }
-  notify(ids,source) {
+  notify(ids,source,ticketResults=[]) {
     this.toastIds=[...new Set([...this.toastIds,...ids])];
     this.toastSource=source;clearTimeout(this.toastDelay);
     this.toastDelay=setTimeout(()=>{
       if(this.destroyed) return;
-      const all=this.toastIds, badge=BADGE_BY_ID[all[all.length-1]];
+      const all=this.toastIds, badge=BADGE_BY_ID[all[all.length-1]], granted=ticketResults.every(item=>item.granted);
       if(!badge) return;
-      const title=source==='history'?`已補收好 ${all.length} 枚徽章與裝飾`:all.length>1?`已獲得 ${all.length} 枚徽章與裝飾`:'已獲得徽章與裝飾';
-      this.query('.ab-toast').innerHTML=`<div class="ab-toast-art">${emblem(badge)}${decoration(rewardFor(badge))}</div><div class="ab-toast-copy"><p class="ab-toast-title">${title}</p><p class="ab-toast-name">${escapeHTML(badge.title)}</p></div><button type="button" class="ab-toast-detail" data-toast-badge="${badge.id}">查看詳情</button><button type="button" class="ab-toast-dismiss" data-action="dismiss-toast" aria-label="關閉獲得提示">${icon('close')}</button>`;
+      const title=source==='history'?`補收到 ${all.length} 枚徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`:all.length>1?`獲得 ${all.length} 枚徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`:`已獲得徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`;
+      this.query('.ab-toast').innerHTML=`<div class="ab-toast-art">${emblem(badge)}${granted?`<span class="ab-toast-ticket">${icon('ticket')}</span>`:''}</div><div class="ab-toast-copy"><p class="ab-toast-title">${title}</p><p class="ab-toast-name">${escapeHTML(badge.title)}</p></div><button type="button" class="ab-toast-detail" data-toast-badge="${badge.id}">查看詳情</button><button type="button" class="ab-toast-dismiss" data-action="dismiss-toast" aria-label="關閉獲得提示">${icon('close')}</button>`;
       this.query('.ab-toast').hidden=false;this.query('.ab-announcement').textContent=`${title}。${badge.title}`;
       clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>this.dismissToast(),9000);
     },200);
@@ -162,7 +170,7 @@ class TeacherAchievements {
   dismissToast() {
     const wasFocused=this.query('.ab-toast')?.contains(document.activeElement);
     this.query('.ab-toast').hidden=true;this.toastIds=[];clearTimeout(this.toastTimer);
-    if(wasFocused && !this.root.hidden) this.query('.ab-category')?.focus({preventScroll:true});
+    if(wasFocused && !this.root.hidden) this.query('.ab-tab[aria-selected="true"]')?.focus({preventScroll:true});
   }
   pull() {
     if(!this.storage) return;
@@ -179,6 +187,7 @@ class TeacherAchievements {
   syncTaskHistory({source='history'}={}) {
     if(!this.storage) return;
     try {const state=JSON.parse(this.storage.getItem(this.taskStorageKey) || 'null');if(state)this.importHistory(historyFromTasks(state),{source});}catch{}
+    try {const state=JSON.parse(this.storage.getItem(this.scenarioStorageKey) || 'null');if(state)this.importHistory(historyFromScenarios(state),{source});}catch{}
   }
   setAuthenticated(authenticated) {
     this.authenticated=authenticated===true;clearTimeout(this.loginTimer);
@@ -188,10 +197,19 @@ class TeacherAchievements {
     this.loginTimer=setTimeout(()=>this.setAuthenticated(this.authenticated),Math.max(100,next-now+100));
   }
   bind() {
-    this.listen(this.query('.ab-category'),'change',event=>{this.category=event.target.value;this.render();});
+    this.listen(this.query('.ab-tabs'),'keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      const tabs=[...this.root.querySelectorAll('.ab-tab')];if(!tabs.length)return;
+      event.preventDefault();
+      const index=tabs.findIndex(tab=>tab.dataset.category===this.category);
+      const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      this.category=tabs[next].dataset.category;this.render();
+      this.query(`[data-category="${this.category}"]`)?.focus();
+    });
     this.listen(this.root,'click',event=>{
       const button=event.target.closest('button');if(!button || !this.root.contains(button))return;
-      if(button.dataset.badge) this.openDetails(button.dataset.badge);
+      if(button.dataset.category) {this.category=button.dataset.category;this.render();this.query(`[data-category="${this.category}"]`)?.focus({preventScroll:true});}
+      else if(button.dataset.badge) this.openDetails(button.dataset.badge);
       else if(button.dataset.toastBadge) {const id=button.dataset.toastBadge;this.dismissToast();this.openDetails(id);}
       else if(button.dataset.action==='close') this.close();
       else if(button.dataset.action==='close-dialog') this.closeDetails();
@@ -208,13 +226,13 @@ class TeacherAchievements {
     this.listen(window,'teacher-tasks:changed',event=>{if(event.detail?.demo && !this.options.demo)return;this.syncTaskHistory({source:'activity'});});
     this.listen(window,'teacher-badges:login',event=>this.recordLogin(event.detail));
     this.listen(window,'focus',()=>{if(this.authenticated)this.setAuthenticated(true);this.syncTaskHistory();});
-    this.listen(window,'storage',event=>{if(event.key===this.storageKey){try{this.engine.mergeState(JSON.parse(event.newValue || 'null'),{commit:false});this.render();}catch{}}else if(event.key===this.taskStorageKey)this.syncTaskHistory();});
+    this.listen(window,'storage',event=>{if(event.key===this.storageKey){try{this.engine.mergeState(JSON.parse(event.newValue || 'null'),{commit:false});this.render();}catch{}}else if(event.key===this.taskStorageKey || event.key===this.scenarioStorageKey)this.syncTaskHistory();});
     this.listen(document,'visibilitychange',()=>{if(document.visibilityState==='visible' && this.authenticated)this.setAuthenticated(true);});
     this.listen(this.query('.ab-toast'),'pointerenter',()=>clearTimeout(this.toastTimer));
     this.listen(this.query('.ab-toast'),'focusin',()=>clearTimeout(this.toastTimer));
   }
   setEnabledFeatures(ids) {return this.engine.setEnabledFeatures(ids);}
-  open() {this.root.hidden=false;this.syncTaskHistory();this.render();this.query('.ab-category')?.focus({preventScroll:true});}
+  open() {this.root.hidden=false;this.syncTaskHistory();this.render();this.query('.ab-tab[aria-selected="true"]')?.focus({preventScroll:true});}
   close() {this.closeDetails();this.root.hidden=true;this.emit('teacher-badges:closed',{});this.options.onClose?.();}
   getState() {return this.engine.getState();}
   getInventory() {return structuredClone(Object.values(this.engine.state.inventory));}
