@@ -6,6 +6,7 @@
 
 - [成就收藏冊](https://heidilee2324.github.io/gameful-learning/achievements/)｜首次紀念、累積徽章、情境任務與解鎖條件跳轉；[範例模式](https://heidilee2324.github.io/gameful-learning/achievements/?demo=1)。
 - [成長手帳](https://heidilee2324.github.io/gameful-learning/daily-tasks/)｜新手任務、每日三項、二十五題情境與中央作答視窗；[每日示範](https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily)。
+- [裝飾屋](https://heidilee2324.github.io/gameful-learning/decorating/)｜每日／新手任務券 75／22／3%、成就徽章券 60／30／10% 抽取角色配件與小島裝飾。
 - [教師法律圖書館](https://heidilee2324.github.io/gameful-learning/)｜法規查詢、校事會議自保、真實案例、常見問答、求助資源與自保工具箱。
 - [事件拾光](https://heidilee2324.github.io/gameful-learning/event-journal/)｜校園事件紀錄、感受整理、經驗回顧與共用心情罐。
 
@@ -34,6 +35,11 @@
 - 情境題在中央手帳視窗呈現，支援單選、一句話回答與三段分支。
 - 五個學段／類別各五則原創試行情境，已派題不再抽；題庫耗盡後改派其他每日任務。
 - 本機保存作答與派題紀錄，示範模式不寫入一般進度。詳見 [成長手帳說明](./daily-tasks/README.md)。
+
+### 裝飾屋
+
+- 每日／新手任務券與成就徽章券有不同的飾品稀有度機率，抽獎時可選券種。
+- 收藏角色配件及小島裝飾，支援穿戴與預覽；抽獎券可讀取成長手帳與成就收藏冊的同來源進度。詳見 [裝飾屋說明](./decorating/README.md)。
 
 ### 共用介面與發布
 

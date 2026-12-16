@@ -42,3 +42,10 @@ GitHub Pages 的同一網域下，其他子頁可以存取同來源的 localStor
 - 本機啟動：`node daily-tasks/tools/serve.mjs`。機制檢查：`node --test daily-tasks/tests/task-engine.test.mjs daily-tasks/tests/scenarios.test.mjs`。
 - 使用 `teacher-tasks:journal:v1` 保存目前瀏覽器進度，不讀寫事件拾光的儲存鍵。與先前網站或本機預覽不會自動同步紀錄。
 - 題庫目前每學段五題、共二十五題，待教育專業審閱；未建立自動補題排程。
+
+## 裝飾屋
+
+- 正式入口：<https://heidilee2324.github.io/gameful-learning/decorating/>
+- 頁面與所需角色飾品、小島及夥伴圖片一併放在儲存庫 `decorating/`，圖片位於 `decorating/assets/`；不依賴儲存庫外的路徑。
+- 本機檢查：`node decorating/test.mjs`；整站本機預覽使用 `node tools/serve-site.mjs`，開啟 `/gameful-learning/decorating/`。
+- 使用與任務、成就頁相同來源的瀏覽器本機儲存空間，換網址或瀏覽器不會自動共享進度。

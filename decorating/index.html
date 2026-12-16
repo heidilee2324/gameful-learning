@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ead2">
+  <title>裝飾屋｜師在不容易</title>
+  <meta name="description" content="使用每日任務與成就徽章獲得的抽獎券，收藏並使用小島與角色飾品。">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./lottery.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="house" aria-label="裝飾屋">
+    <header class="header">
+      <div class="header-title"><span class="header-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 15 12-10 12 10M7 13v14h18V13M13 27v-9h6v9"/></svg></span><div><p class="brand">師在不容易・小島生活</p><h1>裝飾屋</h1></div></div>
+      <a class="back-link" href="../" aria-label="關閉裝飾屋，回到平台" title="回到平台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></a>
+    </header>
+    <div class="house-layout">
+      <aside class="sidebar" aria-label="裝飾屋導覽"><div class="sidebar-inner"><p class="sidebar-label">小島裝飾時光</p><nav><a class="nav-link" aria-current="location" href="#draw-panel"><span class="nav-icon" aria-hidden="true">✧</span>飾品抽抽樂</a><a class="nav-link" href="#collection-panel"><span class="nav-icon" aria-hidden="true">▤</span>飾品圖鑑</a><a class="nav-link" href="#preview-panel"><span class="nav-icon" aria-hidden="true">♧</span>穿戴預覽</a></nav><p class="sidebar-note">把每天的小小努力，<br>收藏成喜歡的模樣。</p></div></aside>
+      <div class="house-content">
+    <section class="draw-panel" id="draw-panel" aria-labelledby="draw-title">
+      <div class="draw-copy"><p class="eyebrow">小小驚喜，慢慢收藏</p><h2 id="draw-title">飾品抽抽樂</h2><p>完成每日任務或獲得成就徽章，就能拿到抽獎券。</p>
+        <div class="ticket-count" aria-live="polite"><span aria-hidden="true">🎟</span><strong data-tickets>0</strong><span>張抽獎券</span></div>
+        <label class="ticket-source">選擇抽獎券來源<select data-ticket-source aria-label="選擇抽獎券來源"><option value="daily">每日任務</option><option value="achievement">成就徽章</option></select></label>
+        <button class="draw-button" type="button" data-draw>使用 1 張抽獎券</button>
+        <p class="draw-note" data-ticket-note>完成任務並領取獎勵，或解鎖成就徽章後，抽獎券會自動加入。</p>
+        <div class="draw-odds" data-odds hidden><h3 data-pool-title>角色飾品獎池</h3><ul class="odds-list" data-odds-list></ul><p data-odds-note></p></div>
+      </div>
+      <div class="capsule" aria-hidden="true"><span class="capsule-shine"></span><span class="capsule-star">✦</span><span class="capsule-seam"></span></div>
+      <p class="draw-result" data-result role="status" aria-live="polite">抽到的飾品會加入收藏，並排在清單最前面。</p>
+    </section>
+
+    <section class="collection-panel" id="collection-panel" aria-labelledby="collection-title">
+      <div class="collection-heading"><div><p class="eyebrow">你的收藏</p><h2 id="collection-title">飾品圖鑑</h2></div>
+        <div class="collection-switchers"><label class="collection-select"><span>收藏類別</span><select data-kind aria-label="切換小島與角色飾品"><option value="island">小島飾品</option><option value="avatar">角色飾品</option></select><span class="chevron" aria-hidden="true">⌄</span></label><label class="collection-select" data-animal-wrap hidden><span>小島夥伴</span><select data-animal aria-label="選擇角色種類"></select><span class="chevron" aria-hidden="true">⌄</span></label></div>
+      </div>
+      <p class="collection-hint" data-count aria-live="polite"></p>
+      <div class="item-grid" data-grid></div>
+    </section>
+
+    <section class="preview-panel" id="preview-panel" aria-labelledby="preview-title">
+      <div class="preview-heading"><div><p class="eyebrow">畫面預覽</p><h2 id="preview-title">目前使用中的飾品</h2></div><span class="preview-type" data-preview-type>小島</span></div>
+      <div class="preview-scene" data-preview-scene>
+        <div class="sun-orb" aria-hidden="true"></div><div class="scene-cloud cloud-a" aria-hidden="true"></div><div class="scene-cloud cloud-b" aria-hidden="true"></div>
+        <div class="island-base" aria-hidden="true"><span></span><i></i></div>
+        <img class="preview-character" data-character src="./assets/pets/貓咪_奶油白.png" alt="奶油白貓咪夥伴">
+        <img class="preview-item" data-preview-item alt="">
+        <p class="preview-caption" data-preview-caption>尚未使用飾品，抽到後可從收藏中裝備。</p>
+      </div>
+    </section>
+    <footer class="footer">抽獎券來自已領取的任務獎勵與已獲得的成就徽章。收藏進度保存在這台裝置的瀏覽器中。</footer>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
