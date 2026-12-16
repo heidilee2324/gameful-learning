@@ -1,5 +1,13 @@
 # 師在不容易｜GitHub Pages 部署
 
+## 新手任務頁面（2026-12-17）
+
+- 正式網址：<https://heidilee2324.github.io/gameful-learning/newbie-tasks/>；示範模式可加上 `?demo=1`。
+- 完整靜態原始碼放在 `newbie-tasks/`，保留其中檔案的相對位置，不需要安裝套件或額外編譯。
+- 開啟直接顯示任務，沒有額外介紹入口；完成介紹後接到教師初心。桌機左側選單，手機上方選單。
+- 使用獨立存檔 `teacher-onboarding:pages:v1`，同頁完成事件為 `teacher-tasks:activity`。尚未自動串接成長手帳的入口、跨頁進度或獎勵；細節見 [整合說明](./newbie-tasks/docs/INTEGRATION.md)。
+- 測試：`node --test newbie-tasks/tests/onboarding-state.test.mjs`。直接離線預覽使用 `newbie-tasks/直接預覽.html`，原始模組使用 HTTP。
+
 ## 成就收藏冊
 
 - 正式入口：<https://heidilee2324.github.io/gameful-learning/achievements/>

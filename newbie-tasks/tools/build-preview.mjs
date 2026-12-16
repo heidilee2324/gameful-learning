@@ -1,0 +1,13 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const read = name => readFile(new URL('../'+name, import.meta.url),'utf8');
+let html = await read('index.html');
+for (const file of ['styles.css','onboarding.css']) html=html.replace('<link rel="stylesheet" href="./'+file+'">','<style>'+await read(file)+'</style>');
+for (const asset of ['leaf.svg','island.svg']) html=html.replaceAll('./assets/'+asset,'data:image/svg+xml;base64,'+Buffer.from(await read('assets/'+asset)).toString('base64'));
+const state = (await read('onboarding-state.js')).replace(/^export /gm,'');
+const module = (await read('onboarding.js')).replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'');
+const app = (await read('app.js')).replace(/^import .*;\r?\n/gm,'');
+html=html.replace('<script type="module" src="./app.js"></script>','<script defer src="./app.js"></script>');
+html=html.replace('<script defer src="./app.js"></script>','');
+html=html.replace('</body>','<script>\n(()=>{\n'+state+'\n'+module+'\n'+app+'\n})();\n</script></body>');
+await writeFile(new URL('../直接預覽.html',import.meta.url),html,'utf8');
+console.log('Created offline preview.');

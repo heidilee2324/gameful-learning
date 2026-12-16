@@ -4,6 +4,7 @@
 
 ## 已部署模組
 
+- [新手任務頁面](https://heidilee2324.github.io/gameful-learning/newbie-tasks/)｜認識小島四頁介紹、教師初心填寫與草稿保存；開啟即顯示任務，沒有額外入口頁。
 - [成就收藏冊](https://heidilee2324.github.io/gameful-learning/achievements/)｜首次紀念、累積徽章、情境任務與解鎖條件跳轉；[範例模式](https://heidilee2324.github.io/gameful-learning/achievements/?demo=1)。
 - [成長手帳](https://heidilee2324.github.io/gameful-learning/daily-tasks/)｜新手任務與每日三項；[每日示範](https://heidilee2324.github.io/gameful-learning/daily-tasks/?demo=1&view=daily)。
 - [情境練習](https://heidilee2324.github.io/gameful-learning/scenario-practice/)｜共用二十五題清單、自由選題、三種互動與中央作答視窗；[操作說明](./scenario-practice/README.md)。
@@ -41,6 +42,13 @@
 - 首次開題隨機呈現單選、一句話回答或三段分支；切換題目保留各題草稿與題型，完成後可回看，不重複計數。
 - 沿用舊派題歷史並搬移作答草稿，不占每日三項名額，也不新增每日獎勵。
 - 本機保存作答與派題紀錄，示範模式不寫入一般進度。詳見 [情境練習說明](./scenario-practice/README.md)。
+
+### 新手任務頁面
+
+- 奶油色面板、米金細框、墨綠文字與淺綠選取狀態，桌機為左側選單，手機為上方選單。
+- 四頁新手介紹、教師初心填寫、草稿保存、回看與編輯，以及切換任務時的未儲存提醒。
+- 完成介紹後接到教師初心；獨立子頁不顯示外層介紹入口。
+- 使用獨立瀏覽器存檔，提供不含私密文字的完成事件。主平台接線、跨頁轉送與獎勵仍待整合，詳見 [整合說明](./newbie-tasks/docs/INTEGRATION.md)。
 
 ### 共用介面與發布
 
