@@ -35,7 +35,7 @@ class TeacherAchievements {
   renderShell() {
     const p=this.prefix;
     this.root.innerHTML=`<section class="ab-shell" aria-label="成就收藏冊">
-      <header class="ab-header"><div><p class="ab-brand">師在不容易</p><h1 class="ab-title">成就收藏冊</h1></div><div class="ab-header-actions"><button class="ab-close" type="button" data-action="close" aria-label="收好成就收藏冊">${icon('close')}</button></div></header>
+      <header class="ab-header"><div class="ab-heading"><span class="ab-header-mark">${icon('star')}</span><div><p class="ab-brand">師在不容易</p><h1 class="ab-title">成就收藏冊</h1></div></div><div class="ab-header-actions"><button class="ab-close" type="button" data-action="close" aria-label="收好成就收藏冊">${icon('close')}</button></div></header>
       <div class="ab-toolbar"><div class="ab-tabs" role="tablist" aria-label="徽章分類"></div></div>
       <main class="ab-ground" id="${p}-panel" role="tabpanel"><p class="ab-storage-note" hidden>目前無法在此瀏覽器保存進度，離開前請確認平台同步。</p><p class="ab-total" aria-live="polite"></p><p class="ab-context"></p><div class="ab-sections"></div><p class="ab-footer">${icon('leaf')}<span>照自己的步調，慢慢收藏。</span></p></main>
     </section>
