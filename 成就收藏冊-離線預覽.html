@@ -1,0 +1,2080 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#58765b">
+  <title>成就收藏冊｜師在不容易</title><meta name="description" content="收藏每一個重要的第一次，以及照顧自己、探索教學的成長足跡。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23edf1e7'/%3E%3Cpath d='M32 51V25M32 36C13 38 12 17 12 17s21-2 20 19M32 28C50 30 52 9 52 9S31 8 32 28' fill='%23adc296' stroke='%2358765b' stroke-width='3'/%3E%3C/svg%3E">
+  <style>:root{--ink:#354b43;--muted:#66786d;--green:#58765b;--line:#e3e8dc;--paper:#f8f9f3;--white:#fffffb;--soft:#edf1e7;font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}body{margin:0;min-width:280px}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:4px}[hidden]{display:none!important}.host-rest{min-height:85dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;box-sizing:border-box}.host-rest>span{font-size:5rem;color:var(--green)}.host-rest h1{font-size:1.5rem}.host-rest p{color:var(--muted)}.host-rest button{padding:12px 24px;border-radius:12px;background:var(--green);color:var(--white);border:0;cursor:pointer}
+
+/* 收好收藏冊後的返回畫面，沿用共用指南樣式。 */
+
+
+.host-rest h1 { font-weight: 700; }
+.host-rest button { border: 1px solid var(--green); font-weight: 600; }
+.host-rest button:hover { box-shadow: 0 3px 12px #354b4314; }
+.host-task-note { max-width: 1044px; margin: 16px auto 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--muted); }
+
+.ab-root{--ab-ink:var(--ink,#354b43);--ab-muted:var(--muted,#66786d);--ab-green:var(--green,#58765b);--ab-line:var(--line,#e3e8dc);--ab-paper:var(--paper,#f8f9f3);--ab-white:var(--white,#fffffb);--ab-soft:var(--soft,#edf1e7);font:700 1rem/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ab-ink);background:var(--ab-paper);padding:28px;min-width:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+.ab-root *,.ab-root *::before,.ab-root *::after{box-sizing:border-box}.ab-root[hidden],.ab-root [hidden]{display:none!important}.ab-root :where(h1,h2,h3,p){margin:0}.ab-root :where(button,select){font:inherit;color:inherit}.ab-root button{cursor:pointer;touch-action:manipulation}.ab-root :where(button,select,a):focus-visible{outline:3px solid var(--ab-green);outline-offset:4px}.ab-root svg{display:block}.ab-root .ab-shell{max-width:1100px;min-height:calc(100dvh - 56px);margin:auto;background:var(--ab-white);border:1px solid var(--ab-line);border-radius:28px;box-shadow:0 12px 44px #354b4308;overflow:clip}.ab-root .ab-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:30px 42px 24px}.ab-root .ab-brand{font-size:.875rem;letter-spacing:.12em;color:var(--ab-muted);margin-bottom:6px}.ab-root .ab-title{font-size:2rem;letter-spacing:.08em;line-height:1.4}.ab-root .ab-header-actions{display:flex;align-items:center;gap:12px}.ab-root .ab-close{display:grid;place-items:center;flex:none;width:46px;height:46px;padding:12px;background:var(--ab-white);border:1px solid var(--ab-line);border-radius:50%}.ab-root .ab-close svg{width:20px;height:20px}.ab-root .ab-close:hover{background:var(--ab-soft)}.ab-root .ab-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 42px}.ab-root .ab-category-wrap{position:relative;max-width:100%;display:inline-flex}.ab-root .ab-category{appearance:none;min-height:58px;padding:12px 50px 16px 24px;background:var(--ab-white);border:1px solid var(--ab-line);border-bottom:0;border-radius:14px 14px 0 0;max-width:100%;font-size:1rem}.ab-root .ab-category-wrap::after{content:"";position:absolute;bottom:7px;left:calc(50% - 12px);width:24px;height:3px;border-radius:50%;background:var(--ab-green);pointer-events:none}.ab-root .ab-select-chevron{position:absolute;width:20px;height:20px;right:16px;top:18px;pointer-events:none}.ab-root .ab-total{font-size:.875rem;color:var(--ab-muted);text-align:right}.ab-root .ab-ground{padding:32px 42px 38px;border-top:1px solid var(--ab-line);background-color:var(--ab-soft);background-image:radial-gradient(ellipse at 3% 24%,#d6e1cc 0 2px,transparent 3px),radial-gradient(ellipse at 95% 86%,#d6e1cc 0 3px,transparent 4px);min-height:560px}.ab-root .ab-context{font-size:1rem;color:var(--ab-muted);margin-bottom:20px}.ab-root .ab-section+.ab-section{margin-top:30px}.ab-root .ab-section-title{font-size:1.6rem;line-height:1.5;margin-bottom:14px;letter-spacing:.04em}.ab-root .ab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.ab-root .ab-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 12px;background:var(--ab-white);border:1px solid var(--ab-line);border-radius:20px;box-shadow:0 3px 0 #354b4305;min-width:0;text-align:center;transition:transform .18s,border-color .18s,box-shadow .18s}.ab-root .ab-card:hover{transform:translateY(-3px);border-color:#a0b28f;box-shadow:0 6px 16px #354b4309}.ab-root .ab-card[aria-expanded="true"]{border-color:var(--ab-green);box-shadow:inset 0 0 0 1px var(--ab-green)}.ab-root .ab-emblem{width:120px;max-width:100%;height:auto;flex:none}.ab-root .ab-card:not(.ab-earned) .ab-emblem{opacity:.48;filter:saturate(.6)}.ab-root .ab-card-name{font-size:1.0625rem;line-height:1.5;overflow-wrap:anywhere}.ab-root .ab-card-status{display:flex;align-items:center;justify-content:center;gap:6px;font-size:1rem;color:var(--ab-muted);font-variant-numeric:tabular-nums}.ab-root .ab-card-status svg{width:20px;height:20px;flex:none}.ab-root .ab-earned .ab-card-status{color:var(--ab-green)}.ab-root .ab-first-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-root .ab-first-card{flex-direction:row;justify-content:flex-start;padding:16px 22px;gap:18px;text-align:left}.ab-root .ab-first-card .ab-emblem{width:80px}.ab-root .ab-first-card .ab-card-copy{display:grid;gap:7px}.ab-root .ab-first-card .ab-card-status{justify-content:flex-start}.ab-root .ab-footer{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:32px;color:var(--ab-muted);text-align:center;font-size:1rem}.ab-root .ab-footer svg{width:24px;height:24px}.ab-root .ab-empty{padding:50px 16px;text-align:center;color:var(--ab-muted)}.ab-root .ab-storage-note{background:#f7eed9;border-radius:10px;padding:12px;margin-bottom:16px;font-size:.875rem}.ab-root .ab-dialog{position:fixed;max-width:560px;width:calc(100% - 40px);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;padding:0;border:1px solid var(--ab-line);border-radius:20px;background:var(--ab-white);color:var(--ab-ink);box-shadow:0 28px 90px #263e3433}.ab-root .ab-dialog::backdrop{background:#354b4375;backdrop-filter:blur(6px)}.ab-root .ab-paper{position:relative;padding:30px 32px 30px 42px;background:repeating-linear-gradient(0deg,transparent 0 39px,#e3e8dc28 39px 40px)}.ab-root .ab-paper::before{content:"";position:absolute;left:12px;top:70px;bottom:20px;width:8px;background:radial-gradient(circle,#e1e6d7 0 3px,transparent 4px) 0 0/8px 54px}.ab-root .ab-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.ab-root .ab-eyebrow{color:var(--ab-muted);font-size:.875rem;margin-bottom:6px}.ab-root .ab-detail-title{font-size:1.5rem;line-height:1.5;overflow-wrap:anywhere}.ab-root .ab-detail-art{display:flex;justify-content:center;padding:12px 0}.ab-root .ab-detail-art .ab-emblem{width:170px}.ab-root .ab-detail-art.ab-unearned .ab-emblem{opacity:.48;filter:saturate(.6)}.ab-root .ab-message{font-size:1.0625rem;margin-bottom:18px}.ab-root .ab-detail-section{border-top:1px dashed var(--ab-line);padding:16px 0}.ab-root .ab-detail-section h3{font-size:.875rem;color:var(--ab-muted);margin-bottom:7px}.ab-root .ab-detail-progress{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ab-muted);font-size:.875rem;flex-wrap:wrap}.ab-root .ab-date{font-size:.875rem}.ab-root .ab-reward{display:flex;align-items:center;gap:20px}.ab-root .ab-decoration{width:110px;max-width:100%;height:auto;flex:none}.ab-root .ab-reward-copy{display:grid;gap:4px}.ab-root .ab-provisional{font-size:.875rem;color:var(--ab-muted)}.ab-root .ab-reward-locked .ab-decoration{opacity:.5}.ab-root .ab-inventory-status{padding-top:12px;border-top:1px dashed var(--ab-line);color:var(--ab-green);font-size:.9375rem}.ab-root .ab-toast{position:fixed;z-index:20;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;width:min(420px,calc(100% - 32px));padding:14px;background:var(--ab-white);border:1px solid #a1b18e;border-radius:16px;box-shadow:0 8px 30px #354b4320;animation:ab-appear .22s ease-out}.ab-root .ab-toast-art{display:flex;flex:none}.ab-root .ab-toast-art .ab-emblem,.ab-root .ab-toast-art .ab-decoration{width:42px}.ab-root .ab-toast-copy{flex:1;min-width:0}.ab-root .ab-toast-title{font-size:.875rem;line-height:1.4}.ab-root .ab-toast-name{font-size:.875rem;color:var(--ab-muted);line-height:1.4;margin-top:3px}.ab-root .ab-toast-detail{padding:8px 0;border:0;border-bottom:1px solid var(--ab-green);background:transparent;color:var(--ab-green);font-size:.875rem;white-space:nowrap;min-height:44px}.ab-root .ab-toast-dismiss{position:absolute;right:0;top:-28px;width:44px;height:44px;display:grid;place-items:center;background:var(--ab-white);border:1px solid var(--ab-line);border-radius:50%;padding:13px}.ab-root .ab-toast-dismiss svg{width:16px;height:16px}.ab-root .ab-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes ab-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.ab-root .ab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-root .ab-first-grid{grid-template-columns:1fr}.ab-root .ab-header{padding:26px 26px 22px}.ab-root .ab-toolbar{padding:0 26px}.ab-root .ab-ground{padding:26px}.ab-root .ab-first-card .ab-emblem{width:74px}}
+@media(max-width:540px){.ab-root{padding:12px}.ab-root .ab-shell{min-height:calc(100dvh - 24px);border-radius:24px}.ab-root .ab-header{padding:24px 20px 20px;gap:8px}.ab-root .ab-title{font-size:1.75rem;letter-spacing:.035em}.ab-root .ab-brand{font-size:.875rem}.ab-root .ab-header-actions{gap:6px}.ab-root .ab-close{width:44px;height:44px;padding:12px}.ab-root .ab-toolbar{padding:0 20px;align-items:flex-start;flex-direction:column;gap:0}.ab-root .ab-category{min-height:56px;font-size:1rem;padding-left:16px}.ab-root .ab-total{display:none}.ab-root .ab-ground{padding:24px 16px 30px}.ab-root .ab-context{font-size:.9375rem;margin-bottom:20px}.ab-root .ab-section-title{font-size:1.5rem;margin-bottom:12px}.ab-root .ab-grid{gap:12px}.ab-root .ab-card{padding:14px 8px;gap:9px;border-radius:18px}.ab-root .ab-emblem{width:112px}.ab-root .ab-card-name{font-size:1rem;line-height:1.5}.ab-root .ab-card-status{font-size:.9375rem;gap:4px}.ab-root .ab-card-status svg{width:18px;height:18px}.ab-root .ab-first-card{padding:14px;gap:12px}.ab-root .ab-first-card .ab-emblem{width:64px}.ab-root .ab-first-card .ab-card-name{font-size:1.0625rem}.ab-root .ab-footer{font-size:.9375rem;gap:8px}.ab-root .ab-section+.ab-section{margin-top:26px}.ab-root .ab-dialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:18px}.ab-root .ab-paper{padding:22px 20px 24px 30px}.ab-root .ab-paper::before{left:9px;width:6px}.ab-root .ab-detail-title{font-size:1.3rem}.ab-root .ab-detail-art .ab-emblem{width:150px}.ab-root .ab-message{font-size:1rem}.ab-root .ab-reward{gap:12px}.ab-root .ab-decoration{width:88px}.ab-root .ab-toast{right:16px;bottom:max(18px,env(safe-area-inset-bottom));gap:8px;padding:12px}.ab-root .ab-toast-art .ab-emblem{width:36px}.ab-root .ab-toast-art .ab-decoration{display:none}}
+@media(max-width:360px){.ab-root{padding:8px}.ab-root .ab-header{padding-inline:16px}.ab-root .ab-title{font-size:1.5rem}.ab-root .ab-ground{padding-inline:12px}.ab-root .ab-grid{gap:10px}.ab-root .ab-emblem{width:96px}.ab-root .ab-card{padding-inline:6px}.ab-root .ab-card-name{font-size:1rem}.ab-root .ab-detail-progress{display:grid}.ab-root .ab-toast-art{display:none}}
+@media(max-width:300px){.ab-root .ab-grid{grid-template-columns:1fr}.ab-root .ab-title{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.ab-root *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 共用風格指南（2026-12-10）：暖白資訊面板、細框、輕陰影與清楚的文字層級。
+   所有樣式限定於 .ab-root；七個色彩變數沿用主平台，植物插畫保留原有色彩。 */
+.ab-root {
+  font-weight: 400;
+}
+.ab-root button { font-weight: 600; }
+.ab-root .ab-shell {
+  border-radius: 24px;
+  box-shadow: 0 8px 28px #354b4308;
+}
+.ab-root .ab-brand { font-weight: 500; letter-spacing: .06em; }
+.ab-root .ab-title { font-weight: 700; letter-spacing: .035em; }
+.ab-root .ab-toolbar { padding-bottom: 20px; }
+.ab-root .ab-category {
+  min-height: 48px;
+  border: 1px solid var(--ab-line);
+  border-radius: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: var(--ab-white);
+  font-weight: 600;
+}
+.ab-root .ab-category-wrap::after { display: none; }
+.ab-root .ab-select-chevron { top: 14px; }
+.ab-root .ab-total { font-weight: 400; }
+.ab-root .ab-ground {
+  background: var(--ab-paper);
+}
+.ab-root .ab-context {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ab-soft);
+  font-weight: 400;
+}
+.ab-root .ab-section-title { font-weight: 700; letter-spacing: .015em; }
+.ab-root .ab-card {
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #354b4305;
+}
+.ab-root .ab-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--ab-green);
+  box-shadow: 0 4px 12px #354b4308;
+}
+.ab-root .ab-card[aria-expanded="true"] {
+  border-color: var(--ab-green);
+  box-shadow: 0 2px 8px #354b4308;
+}
+.ab-root .ab-card-copy { display: grid; gap: 6px; justify-items: center; min-width: 0; }
+.ab-root .ab-card-name { font-weight: 600; }
+.ab-root .ab-card-status { font-weight: 400; }
+.ab-root .ab-first-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.ab-root .ab-first-card .ab-card-copy { justify-items: start; }
+.ab-root .ab-close { color: var(--ab-muted); }
+.ab-root .ab-close:hover { color: var(--ab-green); }
+.ab-root .ab-dialog { box-shadow: 0 18px 56px #354b4326; }
+.ab-root .ab-dialog::backdrop { background: #354b4366; backdrop-filter: blur(5px); }
+.ab-root .ab-paper { padding: 28px; background: var(--ab-white); }
+.ab-root .ab-paper::before { display: none; }
+.ab-root .ab-eyebrow { font-weight: 500; }
+.ab-root .ab-detail-title { font-weight: 700; }
+.ab-root .ab-message { font-size: 1rem; line-height: 1.8; font-weight: 400; }
+.ab-root .ab-condition-link {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ab-green);
+  text-align: left;
+  line-height: 1.7;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.ab-root .ab-condition-link:hover { background: var(--ab-soft); }
+.ab-root .ab-condition-link:disabled { cursor: wait; opacity: .7; }
+.ab-root .ab-navigation-message { margin-top: 8px; color: var(--ab-muted); font-size: .875rem; font-weight: 400; }
+.ab-root .ab-detail-section { border-top: 1px solid var(--ab-line); }
+.ab-root .ab-detail-section h3 { font-weight: 600; }
+.ab-root .ab-detail-progress, .ab-root .ab-date { font-weight: 400; }
+.ab-root .ab-reward-copy > p:first-child { font-weight: 600; }
+.ab-root .ab-provisional { font-weight: 400; }
+.ab-root .ab-inventory-status { border-top: 1px solid var(--ab-line); font-weight: 500; }
+.ab-root .ab-toast { border-color: var(--ab-line); box-shadow: 0 6px 24px #354b4314; }
+.ab-root .ab-toast-title { font-weight: 600; }
+.ab-root .ab-toast-name, .ab-root .ab-footer { font-weight: 400; }
+@media (max-width: 540px) {
+  .ab-root .ab-paper { padding: 22px 20px; }
+  .ab-root .ab-context { padding: 10px 12px; }
+  .ab-root .ab-first-grid { grid-template-columns: 1fr; }
+}
+
+.ab-root .ab-ticket-reward { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--ab-line); border-radius: 14px; background: #fffaf0; }
+.ab-root .ab-ticket-icon { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 16px; background: #f3e8cf; color: #786548; }
+.ab-root .ab-ticket-icon svg { width: 30px; height: 30px; }
+.ab-root .ab-ticket-reward strong { display: block; }
+.ab-root .ab-reward-ticket { width: 144px; height: auto; flex: none; }
+.ab-root .ab-ticket-reward > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .ab-root .ab-reward-ticket { width: 104px; } }
+@media (max-width: 360px) { .ab-root .ab-ticket-reward { flex-direction: column; } }
+.ab-root .ab-ticket-reward p { margin-top: 3px; color: var(--ab-muted); font-size: .875rem; font-weight: 400; }
+.ab-root .ab-toast-art { position: relative; }
+.ab-root .ab-toast-ticket { position: absolute; right: -7px; bottom: -3px; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ab-white); border-radius: 50%; background: #f3e8cf; color: #786548; }
+.ab-root .ab-toast-ticket svg { width: 17px; height: 17px; }
+@media (max-width: 540px) {
+  .ab-root .ab-ticket-reward { align-items: flex-start; gap: 10px; padding: 12px; }
+  .ab-root .ab-ticket-icon { width: 44px; height: 44px; }
+  .ab-root .ab-ticket-reward p { font-size: .8125rem; }
+}
+
+/* 分類書籤沿用成長手帳的選取底色與底部標記。 */
+.ab-root .ab-toolbar { display: block; padding: 0 42px; }
+.ab-root .ab-tabs { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.ab-root .ab-tab {
+  position: relative;
+  min-height: 56px;
+  padding: 12px 22px 15px;
+  border: 1px solid var(--ab-line);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--ab-white);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+.ab-root .ab-tab:hover { background: var(--ab-soft); }
+.ab-root .ab-tab[aria-selected="true"] { background: #e4ebdc; padding-bottom: 21px; }
+.ab-root .ab-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ab-green);
+}
+.ab-root .ab-total { display: block; text-align: left; margin-bottom: 8px; }
+@media (max-width: 800px) {
+  .ab-root .ab-toolbar { padding-inline: 26px; }
+}
+@media (max-width: 540px) {
+  .ab-root .ab-toolbar { padding-inline: 16px; }
+  .ab-root .ab-tabs { gap: 6px; }
+  .ab-root .ab-tab { flex: 1 1 125px; min-height: 52px; padding: 10px 8px 14px; font-size: .9375rem; }
+  .ab-root .ab-tab[aria-selected="true"] { padding-bottom: 19px; }
+}
+
+/* 交流平台風格：暖奶油色收藏冊浮層、金色細框與柔和綠色選取狀態。 */
+.ab-root {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: clamp(10px, 2.5vw, 36px);
+  background: rgb(48 48 42 / 54%);
+  backdrop-filter: blur(5px);
+  --ab-ink: #51483b;
+  --ab-muted: #877a67;
+  --ab-green: #55745f;
+  --ab-line: #e1cfaa;
+  --ab-paper: #fcfaf4;
+  --ab-white: #fffefa;
+  --ab-soft: #e4ede3;
+}
+.ab-root .ab-shell {
+  width: min(100%, 1500px);
+  height: calc(100dvh - 2 * clamp(10px, 2.5vw, 36px));
+  min-height: 0;
+  max-width: 1500px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  margin: auto;
+  border: 2px solid #d6bd8c;
+  border-radius: 30px;
+  background: var(--ab-paper);
+  box-shadow: 0 24px 80px rgb(37 34 25 / 24%);
+}
+.ab-root .ab-header {
+  min-height: 108px;
+  align-items: center;
+  padding: 22px 34px;
+  border-bottom: 1px solid var(--ab-line);
+  background: #f4ead4;
+}
+.ab-root .ab-heading { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.ab-root .ab-header-mark {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  flex: none;
+  border-radius: 22px;
+  background: #e2ecdf;
+  color: var(--ab-green);
+}
+.ab-root .ab-header-mark svg { width: 30px; height: 30px; }
+.ab-root .ab-brand { margin-bottom: 0; color: #74684f; }
+.ab-root .ab-title { color: #51483b; }
+.ab-root .ab-close {
+  width: 52px;
+  height: 52px;
+  border-color: #dec99f;
+  background: #fffaf0;
+  box-shadow: 0 2px 0 #d7c399;
+  color: #77684c;
+}
+.ab-root .ab-toolbar { padding: 0 30px; background: #f4ead4; }
+.ab-root .ab-tabs { gap: 10px; }
+.ab-root .ab-tab {
+  min-height: 58px;
+  padding: 12px 24px 15px;
+  border-color: var(--ab-line);
+  border-radius: 15px 15px 0 0;
+  color: #4e6255;
+}
+.ab-root .ab-tab:hover { background: #edf1e7; }
+.ab-root .ab-tab[aria-selected="true"] {
+  background: #e3ece1;
+  box-shadow: 0 3px 0 #cfbf98;
+}
+.ab-root .ab-tab[aria-selected="true"]::after { background: var(--ab-green); }
+.ab-root .ab-ground {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px 32px 34px;
+  border-top: 1px solid var(--ab-line);
+  border-radius: 0 0 28px 28px;
+  background: #fcfaf4;
+}
+.ab-root .ab-context { background: #f1eadb; color: #796d5b; }
+.ab-root .ab-section-title { color: #526557; }
+.ab-root .ab-card {
+  border-color: #e9dfca;
+  background: #fffefa;
+  box-shadow: 0 3px 10px rgb(92 76 48 / 5%);
+}
+.ab-root .ab-card:hover { border-color: #a8b7a0; box-shadow: 0 5px 16px rgb(74 87 69 / 10%); }
+.ab-root .ab-card[aria-expanded="true"] { border-color: var(--ab-green); }
+.ab-root .ab-card-status { color: #817764; }
+.ab-root .ab-earned .ab-card-status { color: var(--ab-green); }
+.ab-root .ab-dialog { border-color: var(--ab-line); background: var(--ab-paper); }
+.ab-root .ab-dialog::backdrop { background: rgb(48 48 42 / 58%); backdrop-filter: blur(5px); }
+.ab-root .ab-paper { background: var(--ab-paper); }
+.ab-root .ab-condition-link { color: #537260; }
+.ab-root .ab-condition-link:hover { background: #edf1e7; }
+.ab-root .ab-toast { border-color: var(--ab-line); background: #fffefa; }
+.ab-root .ab-toast-detail { border-color: var(--ab-green); color: var(--ab-green); }
+@media (max-width: 800px) {
+  .ab-root .ab-header { padding: 20px 24px; }
+  .ab-root .ab-toolbar { padding-inline: 24px; }
+  .ab-root .ab-ground { padding: 24px; }
+}
+@media (max-width: 540px) {
+  .ab-root { place-items: stretch; padding: 8px; }
+  .ab-root .ab-shell {
+    width: 100%;
+    height: calc(100dvh - 16px);
+    min-height: 0;
+    border-radius: 22px;
+  }
+  .ab-root .ab-header { min-height: 82px; padding: 14px 16px; }
+  .ab-root .ab-heading { gap: 12px; }
+  .ab-root .ab-header-mark { width: 48px; height: 48px; border-radius: 17px; }
+  .ab-root .ab-header-mark svg { width: 24px; height: 24px; }
+  .ab-root .ab-title { font-size: 1.4rem; }
+  .ab-root .ab-brand { font-size: .75rem; }
+  .ab-root .ab-close { width: 44px; height: 44px; }
+  .ab-root .ab-toolbar { padding-inline: 14px; }
+  .ab-root .ab-tab { min-height: 52px; }
+  .ab-root .ab-ground { padding: 20px 14px 26px; border-radius: 0 0 20px 20px; }
+}
+
+
+
+.ttm-root {
+  --ttm-ink: var(--ink, #354b43);
+  --ttm-muted: var(--muted, #66786d);
+  --ttm-green: var(--green, #58765b);
+  --ttm-line: var(--line, #e3e8dc);
+  --ttm-paper: var(--paper, #f8f9f3);
+  --ttm-white: var(--white, #fffffb);
+  --ttm-soft: var(--soft, #edf1e7);
+  --ttm-font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ttm-soil: #e4ddc9;
+  --ttm-soil-light: #f2eddf;
+  --ttm-leaf: #9cb78e;
+  --ttm-leaf-deep: #6c8b65;
+  --ttm-petal: #e4bba5;
+  --ttm-gold: #ceb16e;
+  --ttm-glow: #cfb569;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 28px;
+  font-family: var(--ttm-font);
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 700;
+  color: var(--ttm-ink);
+  background: var(--ttm-paper);
+  -webkit-font-smoothing: antialiased;
+}
+.ttm-root *, .ttm-root *::before, .ttm-root *::after { box-sizing: border-box; }
+.ttm-root[hidden], .ttm-root [hidden] { display: none !important; }
+.ttm-root :where(h1,h2,h3,p) { margin: 0; }
+.ttm-root :where(button,dialog,h1,h2,h3,p,span,time) { font-family: var(--ttm-font); font-weight: 700; }
+.ttm-root button { font-size: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.ttm-root button:focus-visible { outline: 3px solid #58765b; outline-offset: 5px; }
+.ttm-root button:disabled { cursor: default; }
+.ttm-root .ttm-shell { position: relative; display: flex; flex-direction: column; max-width: 1100px; min-height: calc(100dvh - 56px); margin: 0 auto; border: 1px solid var(--ttm-line); border-radius: 28px; background: var(--ttm-white); box-shadow: 0 12px 44px #354b4309; overflow: clip; }
+.ttm-root .ttm-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 30px 42px 26px; }
+.ttm-root .ttm-brand { font-size: .8125rem; letter-spacing: .16em; color: var(--ttm-muted); margin-bottom: 6px; }
+.ttm-root .ttm-title { font-size: 2rem; letter-spacing: .12em; line-height: 1.4; }
+.ttm-root .ttm-header-actions { display: flex; align-items: center; gap: 16px; padding-top: 3px; }
+.ttm-root .ttm-close { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--ttm-line); background: var(--ttm-white); transition: background .2s; }
+.ttm-root .ttm-close:hover { background: var(--ttm-soft); }
+.ttm-root .ttm-close svg { width: 20px; height: 20px; }
+.ttm-root .ttm-tabs { display: flex; align-items: flex-end; gap: 10px; padding: 0 42px; }
+.ttm-root .ttm-tab { position: relative; min-height: 56px; border: 1px solid var(--ttm-line); border-bottom: 0; border-radius: 14px 14px 0 0; padding: 13px 30px 15px; background: var(--ttm-white); letter-spacing: .08em; transform: rotate(-.8deg); transform-origin: bottom; transition: background .22s, padding .22s; }
+.ttm-root .ttm-tab + .ttm-tab { transform: rotate(.8deg); }
+.ttm-root .ttm-tab[aria-selected="true"] { padding-bottom: 21px; background: #e4ebdc; z-index: 1; }
+.ttm-root .ttm-tab[aria-selected="true"]::after { content: ""; position: absolute; left: calc(50% - 12px); bottom: 7px; width: 24px; height: 3px; background: var(--ttm-green); border-radius: 50%; }
+.ttm-root .ttm-ground { position: relative; flex: 1; min-height: 630px; border-top: 1px solid var(--ttm-line); padding: 36px 44px 28px; background-color: var(--ttm-soft); background-image: radial-gradient(ellipse at 9% 17%, #d6e1cc 0 2px, transparent 3px), radial-gradient(ellipse at 91% 68%, #d6e1cc 0 3px, transparent 4px), radial-gradient(ellipse at 14% 87%, #d6e1cc 0 3px, transparent 4px); }
+.ttm-root .ttm-section-head { max-width: 840px; margin: 0 auto 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.ttm-root .ttm-eyebrow { font-size: .8125rem; letter-spacing: .06em; color: var(--ttm-muted); margin-bottom: 8px; }
+.ttm-root .ttm-heading { font-size: 1.625rem; letter-spacing: .035em; line-height: 1.55; }
+.ttm-root .ttm-refresh-time { flex: none; font-size: .8125rem; color: var(--ttm-muted); white-space: nowrap; padding-bottom: 4px; }
+.ttm-root .ttm-garden { position: relative; max-width: 840px; margin: 0 auto; min-height: 670px; }
+.ttm-root .ttm-trail { position: absolute; top: 18px; left: 0; width: 100%; height: 620px; overflow: visible; pointer-events: none; }
+.ttm-root .ttm-trail-main { fill: none; stroke: var(--ttm-soil); stroke-width: 48; stroke-linecap: round; stroke-linejoin: round; }
+.ttm-root .ttm-trail-dots { fill: none; stroke: var(--ttm-soil-light); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 19; }
+.ttm-root .ttm-nodes { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 210px); column-gap: 6%; padding: 0 5%; }
+.ttm-root .ttm-node { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding-top: 6px; }
+.ttm-root .ttm-node:nth-child(3) { grid-column: 2; grid-row: 2; }
+.ttm-root .ttm-node:nth-child(4) { grid-column: 1; grid-row: 2; }
+.ttm-root .ttm-node:nth-child(5) { grid-column: 1; grid-row: 3; }
+.ttm-root .ttm-node:nth-child(6) { grid-column: 2; grid-row: 3; }
+.ttm-root .ttm-node-open { display: flex; flex-direction: column; align-items: center; max-width: 100%; border: 0; background: transparent; padding: 0 6px; transition: transform .22s; }
+.ttm-root .ttm-node-open:hover { transform: translateY(-3px); }
+.ttm-root .ttm-node-name { display: block; font-size: .9375rem; padding: 5px 13px; border: 1px solid var(--ttm-line); border-radius: 8px 10px 7px 9px; background: var(--ttm-white); box-shadow: 0 2px 0 #354b4309; text-align: center; }
+.ttm-root .ttm-plant { display: block; position: relative; width: 126px; height: 124px; flex: none; }
+.ttm-root .ttm-plant svg { width: 100%; height: 100%; overflow: visible; }
+.ttm-root .ttm-plant .ttm-stem { stroke: var(--ttm-leaf-deep); stroke-width: 3.4; fill: none; stroke-linecap: round; }
+.ttm-root .ttm-plant .ttm-leaf { fill: var(--ttm-leaf); stroke: var(--ttm-leaf-deep); stroke-width: 1.3; stroke-linejoin: round; }
+.ttm-root .ttm-plant .ttm-earth { fill: #d7e2cb; }
+.ttm-root .ttm-plant .ttm-petal { fill: var(--ttm-petal); stroke: #b99981; stroke-width: 1.1; }
+.ttm-root .ttm-plant.is-golden { --ttm-petal: #e4d09c; }
+.ttm-root .ttm-flower-center { fill: #b79a65; stroke: #a48a59; stroke-width: 1; }
+.ttm-root .ttm-bud-head { fill: #e4c6ae; stroke: #ae9279; stroke-width: 1.4; animation: ttm-bud-breathe 2.8s ease-in-out infinite; }
+@keyframes ttm-bud-breathe { 0%,100% { filter: drop-shadow(0 0 3px #cfb56945); } 50% { filter: drop-shadow(0 0 9px #cfb569b0); } }
+.ttm-root .ttm-node-claim { position: absolute; top: 78px; right: 0; z-index: 2; border: 1px solid #58765b35; border-radius: 10px 8px 11px 8px; min-height: 42px; padding: 8px 12px; background: var(--ttm-white); color: var(--ttm-green); font-size: .875rem; box-shadow: 0 3px 8px #354b4308; transform: rotate(2deg); }
+.ttm-root .ttm-node-claim:hover { background: #f4f7ef; }
+.ttm-root .ttm-node-stamp { position: absolute; top: 69px; right: 15px; width: 44px; height: 44px; border: 1px solid #8d9f82; outline: 1px solid #8d9f82; outline-offset: 3px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; color: #6c8264; background: var(--ttm-white); transform: rotate(12deg); pointer-events: none; }
+.ttm-root .ttm-node-date { font-size: .875rem; color: var(--ttm-muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.ttm-root .ttm-new-bloom .ttm-flower-head { animation: ttm-bloom .55s cubic-bezier(.16,.7,.28,1.3) both; transform-origin: 64px 40px; }
+@keyframes ttm-bloom { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+.ttm-root .ttm-stone { position: absolute; width: 17px; height: 10px; border-radius: 60% 45% 55% 42%; background: #cdd4c4; border-bottom: 2px solid #bcc7b5; transform: rotate(-12deg); pointer-events: none; }
+.ttm-root .ttm-stone-one { top: 33%; left: 8%; }
+.ttm-root .ttm-stone-two { top: 68%; right: 9%; width: 12px; height: 8px; }
+.ttm-root .ttm-grass-edge { display: flex; align-items: center; justify-content: space-around; max-width: 840px; margin: 8px auto 0; color: #b9c7ad; font-size: 1rem; pointer-events: none; }
+.ttm-root .ttm-list { display: flex; flex-direction: column; gap: 20px; max-width: 840px; min-height: 410px; margin: 32px auto 48px; }
+.ttm-root .ttm-task { position: relative; display: grid; grid-template-columns: 76px minmax(0,1fr); align-items: center; gap: 22px; padding: 24px 26px; border: 1px solid var(--ttm-line); border-radius: 22px; background: var(--ttm-white); box-shadow: 0 4px 0 #354b4307; transition: opacity .24s, transform .24s; }
+.ttm-root .ttm-task.is-leaving { opacity: 0; transform: translateY(-8px); }
+.ttm-root .ttm-task.is-entering { animation: ttm-task-enter .32s ease-out both; }
+@keyframes ttm-task-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.ttm-root .ttm-icon-frame { position: relative; display: grid; place-items: center; width: 72px; height: 72px; padding: 0; border: 1px solid var(--ttm-line); border-radius: 19px; background: #f5f7ef; color: var(--ttm-green); }
+.ttm-root .ttm-icon-frame svg { width: 30px; height: 30px; stroke-width: 1.5; }
+.ttm-root .ttm-icon-frame.is-ready { border-color: #bdad7e; animation: ttm-icon-breathe 2.7s ease-in-out infinite; }
+@keyframes ttm-icon-breathe { 0%,100% { box-shadow: 0 0 3px 1px #cfb56925; } 50% { box-shadow: 0 0 17px 5px #cfb56965; } }
+.ttm-root .ttm-task-open { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: 72px; padding: 0; border: 0; text-align: left; background: transparent; }
+.ttm-root .ttm-task-title { font-size: 1.125rem; letter-spacing: .015em; }
+.ttm-root .ttm-task-progress { flex: none; font-size: .9375rem; color: var(--ttm-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ttm-root .ttm-task-state { display: flex; align-items: flex-end; flex-direction: column; gap: 3px; flex: none; }
+.ttm-root .ttm-claimed-label { color: var(--ttm-green); font-size: .875rem; white-space: nowrap; }
+.ttm-root .ttm-task.is-claimed { background: #f9fbf5; }
+.ttm-root .ttm-icon-frame.is-claimed { background: var(--ttm-soft); }
+.ttm-root .ttm-claimed-check { position: absolute; right: -5px; bottom: -5px; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--ttm-line); border-radius: 50%; color: var(--ttm-white); background: var(--ttm-green); font-size: .8125rem; }
+.ttm-root .ttm-daily-finished { max-width: 840px; margin: -20px auto 32px; color: var(--ttm-muted); font-size: .9375rem; }
+.ttm-root .ttm-floats { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: clip; }
+.ttm-root .ttm-reward-float { position: absolute; border: 1px solid var(--ttm-line); border-radius: 10px; background: var(--ttm-white); padding: 5px 12px; color: var(--ttm-green); font-size: .875rem; white-space: nowrap; animation: ttm-float 1.35s ease-out both; }
+@keyframes ttm-float { 0% { opacity: 0; transform: translateY(3px); } 18%,65% { opacity: 1; } 100% { opacity: 0; transform: translateY(-58px); } }
+.ttm-root .ttm-dialog { width: min(540px,calc(100% - 42px)); max-height: calc(100dvh - 54px); overflow: auto; margin: auto; padding: 0; border: 1px solid var(--ttm-line); border-radius: 10px 13px 15px 10px; color: var(--ttm-ink); background: var(--ttm-white); box-shadow: 0 18px 56px #354b4320; opacity: 0; transform: translateY(5px) rotate(-.4deg); transition: opacity .24s ease, transform .24s ease; }
+.ttm-root .ttm-dialog::backdrop { background: transparent; opacity: 0; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: opacity .24s ease; }
+.ttm-root .ttm-dialog.is-visible::backdrop { opacity: 1; }
+.ttm-root .ttm-dialog.is-visible { opacity: 1; transform: translateY(0) rotate(-.4deg); }
+.ttm-root .ttm-paper { position: relative; padding: 39px 38px 30px; background-color: #fffef6; background-image: repeating-linear-gradient(0deg,transparent 0 33px,#e3e8dc30 34px 35px); }
+.ttm-root .ttm-paper::before { content: ""; position: absolute; width: 70px; height: 18px; top: 0; left: calc(50% - 35px); background: #d7e1cb9e; transform: rotate(2deg); }
+.ttm-root .ttm-paper-holes { position: absolute; top: 38px; left: 12px; width: 8px; height: 8px; border-radius: 50%; background: #e1e5d6; box-shadow: 0 80px 0 #e1e5d6,0 160px 0 #e1e5d6,0 240px 0 #e1e5d6; }
+.ttm-root .ttm-dialog-title { font-size: 1.5rem; letter-spacing: .025em; line-height: 1.6; margin: 6px 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--ttm-line); }
+.ttm-root .ttm-detail-section { margin-top: 22px; }
+.ttm-root .ttm-detail-section h3 { font-size: .875rem; letter-spacing: .04em; color: var(--ttm-muted); margin-bottom: 8px; }
+.ttm-root .ttm-detail-section p { font-size: 1rem; line-height: 1.9; overflow-wrap: anywhere; }
+.ttm-root .ttm-detail-footer { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 20px; margin-top: 26px; border-top: 1px dashed var(--ttm-line); color: var(--ttm-muted); font-size: .875rem; }
+.ttm-root .ttm-dialog-progress { font-variant-numeric: tabular-nums; }
+.ttm-root .ttm-album-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; max-width: 840px; margin: 0 auto 32px; }
+.ttm-root .ttm-route-link { flex: none; border: 0; background: transparent; color: var(--ttm-green); font-size: .875rem; padding: 8px 0; text-decoration: underline; text-underline-offset: 5px; }
+.ttm-root .ttm-timeline { position: relative; display: flex; flex-direction: column; gap: 26px; max-width: 840px; margin: auto; padding: 0 0 20px; }
+.ttm-root .ttm-timeline::before { content: ""; position: absolute; top: 14px; bottom: 30px; left: calc(50% - 1px); width: 2px; background: #c2d1b8; }
+.ttm-root .ttm-memory { position: relative; width: calc(50% - 32px); display: grid; grid-template-columns: 88px minmax(0,1fr); align-items: center; gap: 9px; min-height: 156px; padding: 14px 18px; border: 1px solid var(--ttm-line); border-radius: 8px 11px 8px 10px; background: var(--ttm-white); box-shadow: 0 4px 0 #354b4307; transform: rotate(-.6deg); }
+.ttm-root .ttm-memory:nth-child(even) { align-self: flex-end; transform: rotate(.6deg); }
+.ttm-root .ttm-memory::before { content: ""; position: absolute; right: -38px; top: 31px; width: 10px; height: 10px; border-radius: 50%; background: #7e9a71; outline: 6px solid var(--ttm-soft); }
+.ttm-root .ttm-memory:nth-child(even)::before { left: -38px; right: auto; }
+.ttm-root .ttm-memory .ttm-plant { width: 88px; height: 106px; }
+.ttm-root .ttm-memory-title { font-size: .9375rem; line-height: 1.7; margin-bottom: 12px; }
+.ttm-root .ttm-memory-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: .875rem; color: var(--ttm-muted); }
+.ttm-root .ttm-memory-seal { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #8d9f82; border-radius: 50%; color: #6c8264; transform: rotate(-12deg); font-size: .75rem; }
+.ttm-root .ttm-toast { position: absolute; left: 50%; top: 18px; z-index: 8; transform: translateX(-50%); max-width: calc(100% - 36px); padding: 10px 16px; border: 1px solid var(--ttm-line); border-radius: 14px; color: var(--ttm-ink); background: var(--ttm-white); box-shadow: 0 5px 16px #354b4310; font-size: .875rem; text-align: center; }
+.ttm-root .ttm-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 680px) {
+  .ttm-root { padding: 0; }
+  .ttm-root .ttm-shell { min-height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+  .ttm-root .ttm-header { padding: 25px 22px 22px; }
+  .ttm-root .ttm-title { font-size: 1.625rem; }
+  .ttm-root .ttm-brand { font-size: .75rem; }
+  .ttm-root .ttm-header-actions { gap: 8px; }
+  .ttm-root .ttm-close { width: 44px; height: 44px; }
+  .ttm-root .ttm-tabs { padding: 0 22px; gap: 9px; }
+  .ttm-root .ttm-tab { min-height: 52px; padding: 12px 23px 14px; font-size: .9375rem; }
+  .ttm-root .ttm-tab[aria-selected="true"] { padding-bottom: 19px; }
+  .ttm-root .ttm-ground { padding: 28px 19px 24px; min-height: calc(100dvh - 165px); }
+  .ttm-root .ttm-section-head { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+  .ttm-root .ttm-heading { font-size: 1.25rem; }
+  .ttm-root .ttm-eyebrow { font-size: .75rem; margin-bottom: 7px; }
+  .ttm-root .ttm-refresh-time { font-size: .8125rem; }
+  .ttm-root .ttm-garden { min-height: 680px; }
+  .ttm-root .ttm-nodes { padding: 0; column-gap: 4%; grid-template-rows: repeat(3,214px); }
+  .ttm-root .ttm-trail { height: 636px; }
+  .ttm-root .ttm-node-name { font-size: .875rem; padding: 5px 8px; }
+  .ttm-root .ttm-node-claim { top: 81px; right: -2px; min-height: 44px; padding: 8px 7px; font-size: .8125rem; }
+  .ttm-root .ttm-node-stamp { width: 35px; height: 35px; font-size: .6875rem; top: 75px; right: 2px; }
+  .ttm-root .ttm-node-date { font-size: .8125rem; }
+  .ttm-root .ttm-plant { width: 112px; height: 124px; }
+  .ttm-root .ttm-list { margin: 24px auto 32px; gap: 17px; min-height: 365px; }
+  .ttm-root .ttm-task { padding: 20px 16px; grid-template-columns: 60px minmax(0,1fr); gap: 14px; border-radius: 19px; }
+  .ttm-root .ttm-icon-frame { width: 58px; height: 58px; border-radius: 16px; }
+  .ttm-root .ttm-icon-frame svg { width: 27px; height: 27px; }
+  .ttm-root .ttm-task-open { min-height: 60px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; }
+  .ttm-root .ttm-task-title { font-size: 1rem; }
+  .ttm-root .ttm-task-progress { font-size: .875rem; }
+  .ttm-root .ttm-task-state { align-items: flex-start; flex-direction: row; gap: 12px; }
+  .ttm-root .ttm-dialog { width: calc(100% - 32px); max-height: calc(100dvh - 42px); }
+  .ttm-root .ttm-paper { padding: 32px 25px 25px; }
+  .ttm-root .ttm-dialog-title { font-size: 1.25rem; }
+  .ttm-root .ttm-detail-footer { font-size: .8125rem; }
+  .ttm-root .ttm-album-head { align-items: flex-start; gap: 10px; margin-bottom: 26px; }
+  .ttm-root .ttm-route-link { font-size: .8125rem; max-width: 88px; }
+  .ttm-root .ttm-timeline { padding-left: 28px; gap: 24px; }
+  .ttm-root .ttm-timeline::before { left: 5px; }
+  .ttm-root .ttm-memory,.ttm-root .ttm-memory:nth-child(even) { width: 100%; align-self: auto; grid-template-columns: 76px minmax(0,1fr); gap: 6px; padding: 13px 13px; min-height: 146px; }
+  .ttm-root .ttm-memory::before,.ttm-root .ttm-memory:nth-child(even)::before { left: -29px; right: auto; }
+  .ttm-root .ttm-memory .ttm-plant { width: 76px; height: 102px; }
+  .ttm-root .ttm-memory-title { font-size: .875rem; }
+  .ttm-root .ttm-memory-meta { gap: 7px; font-size: .8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ttm-root *, .ttm-root *::before, .ttm-root *::after { animation: none !important; transition: none !important; }
+  .ttm-root .ttm-icon-frame.is-ready { box-shadow: 0 0 10px 3px #cfb56950; }
+  .ttm-root .ttm-bud-head { filter: drop-shadow(0 0 6px #cfb56990); }
+}
+
+/* Raffle tickets and prize inventory. */
+.ttm-root .ttm-header-actions { display: flex; align-items: center; gap: 12px; }
+.ttm-root .ttm-ticket-count { padding: 7px 12px; border: 1px solid #e2d1ad; border-radius: 999px; color: #687b50; background: #fffaf0; white-space: nowrap; font-size: .875rem; }
+.ttm-root .ttm-ticket-count b { display: inline-grid; place-items: center; min-width: 23px; height: 23px; margin-left: 4px; border-radius: 50%; color: #fff; background: #71845b; }
+.ttm-root .ttm-raffle-panel { max-width: 980px; margin: 0 auto; }
+.ttm-root .ttm-raffle-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 20px 0 26px; }
+.ttm-root .ttm-raffle-card, .ttm-root .ttm-prize-shelf { padding: 20px; border: 1px solid #e5d5b7; border-radius: 18px; background: var(--ttm-white); box-shadow: 0 3px 0 #8a79500a; }
+.ttm-root .ttm-raffle-card-head { display: flex; align-items: center; gap: 10px; }
+.ttm-root .ttm-raffle-card h3, .ttm-root .ttm-prize-shelf h3 { font-size: 1.1rem; }
+.ttm-root .ttm-raffle-stamp { padding: 4px 10px; border-radius: 11px; color: #496d56; background: #e5efe1; white-space: nowrap; }
+.ttm-root .ttm-stamp-achievement { color: #6a5e8a; background: #eee8f6; }
+.ttm-root .ttm-ticket-balance { margin: 12px 0; color: var(--ttm-muted); }
+.ttm-root .ttm-ticket-balance strong { color: var(--ttm-green); font-size: 1.4rem; }
+.ttm-root .ttm-odds-list { display: grid; border-top: 1px solid #eee6d6; }
+.ttm-root .ttm-odds-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee6d6; color: #635c4f; font-weight: 500; }
+.ttm-root .ttm-odds-row small { margin-left: 5px; color: #8c816d; }
+.ttm-root .ttm-odds-row b { color: #6f8558; }
+.ttm-root .ttm-draw-button { width: 100%; min-height: 46px; margin-top: 14px; border: 1px solid #b7c6ae; border-radius: 12px; color: #446752; background: #e5efe1; }
+.ttm-root .ttm-draw-button:hover:not(:disabled) { background: #d9e8d4; }
+.ttm-root .ttm-draw-button:disabled { color: #928b7d; border-color: #e7decd; background: #f1ede4; cursor: not-allowed; }
+.ttm-root .ttm-prize-shelf { margin-top: 18px; }
+.ttm-root .ttm-prize-shelf-head { display: flex; align-items: center; justify-content: space-between; color: #6a7357; }
+.ttm-root .ttm-prize-inventory { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+.ttm-root .ttm-prize-item { display: grid; justify-items: center; gap: 6px; padding: 12px 8px; border: 1px solid #e8dfcd; border-radius: 14px; background: #faf8ee; text-align: center; }
+.ttm-root .ttm-prize-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: #f0ecd9; font-size: 1.7rem; }
+.ttm-root .ttm-prize-item small { color: #867c67; }
+.ttm-root .ttm-tier-rare { border-color: #d8c9e7; background: #faf7ff; }
+.ttm-root .ttm-tier-epic { border-color: #d7c18e; background: #fff9e9; }
+.ttm-root .ttm-tier-epic .ttm-prize-icon { background: #f3e3b9; }
+.ttm-root .ttm-prize-empty { margin-top: 12px; padding: 20px; border-radius: 14px; color: #827965; background: #f8f5eb; text-align: center; }
+@media (max-width: 680px) {
+  .ttm-root .ttm-header-actions { gap: 7px; }
+  .ttm-root .ttm-ticket-count { padding: 6px 8px; font-size: .75rem; }
+  .ttm-root .ttm-raffle-grid { grid-template-columns: 1fr; }
+  .ttm-root .ttm-prize-inventory { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+</style>
+</head>
+<body>
+  <div id="achievement-app"></div>
+  <p class="host-task-note" id="task-navigation-note" hidden></p><div id="task-preview" hidden></div>
+  <section id="host-rest" class="host-rest" hidden><span aria-hidden="true">❧</span><h1>把今天的努力，好好收著。</h1><p>想再看看走過的路時，收藏冊一直都在。</p><button type="button" id="reopen">翻開成就收藏冊</button></section>
+  <noscript>請開啟 JavaScript，查看成就徽章與你的成長紀錄。</noscript>
+<script>(()=>{window.__teacherTaskPreview=(()=>{// New original practice topics. IDs identify the situation, not its wording or
+// interaction format. Keep an ID stable when editing a question in the future.
+function question(config) {
+  return {
+    invitation: '你願意說說，現在最在意的是哪個部分？',
+    reasons: ['先了解當事人在意的事情，讓後續支持有具體起點。', '把眼前的困難拆成可嘗試的一步，再觀察是否適合。', '一起討論可行安排，確認每個人的需要與界線。'],
+    ...config,
+    role: config.role || (config.level === 'kindergarten' ? '幼兒' : '學生')
+  };
+}
+const EXTRA_SCENARIO_CONFIGS = [
+  question({ id:'kindergarten-arrival-v1',level:'kindergarten',title:'入園時，還想牽著家人的手',
+    background:'早上入園時，一位幼兒停在門邊，牽著家人不願放手。你在門旁迎接，教室已有其他幼兒開始活動。',opening:'我想再跟家人在一起。',concern:'我不知道他什麼時候會回來。',
+    choices:['先接住想念家人的感受，了解幼兒擔心什麼。','用幼兒理解的日常活動順序說明接送時間。','和幼兒、家人商量一個簡短且一致的告別方式。'],
+    references:['「你很想跟家人在一起，我可以先陪你站一會兒。」','「我們一起看看，今天做完哪些活動，就到接你的時間了。」','「你們想用揮手、擁抱，還是另一種熟悉的方式說再見？」'],
+    caution:'依幼兒與家庭的適應情況調整；不趁幼兒未察覺時請家人離開，也不承諾無法確定的接送時間。',continuations:['你可以陪我走到教室嗎？','我想知道吃完點心以後還要做什麼。','我想先抱一下，再跟老師進去。'],
+    nextQuestion:'你會如何陪幼兒開始今天的第一個活動？',nextChoices:['讓幼兒選一個熟悉的活動，約好老師在哪裡陪伴。','陪幼兒看一次活動順序，再一起走到活動區。'],nextReferences:['「你想先看書還是拼圖？我會在旁邊陪你開始。」','「我們先看看第一個活動，再一起走過去。」'],
+    outcomes:[['我想先拿那本熟悉的書。','看過順序後，我想先去拼圖。'],['我想先選點心前要做的活動。','一起看過順序後，我知道下一步了。'],['抱過以後，我想先去看書。','你陪我走到活動區，我想先坐一下。']] }),
+  question({ id:'kindergarten-sharing-v1',level:'kindergarten',title:'兩雙手，都抓住同一輛車',
+    background:'自由活動時，兩位幼兒同時抓住一輛玩具車，聲音愈來愈大。你先靠近，確認雙方沒有拉扯受傷。',opening:'這是我先拿到的！',concern:'我還沒有玩完，他就要拿。',
+    choices:['先讓雙方輪流說明剛才發生的事。','陪幼兒暫停拉扯，想一個可以輪流的方法。','一起看看能否找另一個角色或材料共同遊戲。'],references:['「我們先讓手放鬆，我會聽你們一個一個說。」','「怎麼知道這一輪結束？我們一起想個看得懂的提示。」','「你們想一個人開車、一個人蓋路，還是先各自玩？」'],
+    caution:'先確保安全，不以強弱、哭聲大小或性別決定誰應讓步；幼兒也可以選擇暫時各自活動。',continuations:['我想讓老師也聽他說剛才的事。','我想把這一段路開完再換。','我想先蓋路，但想等一下也開車。'],nextQuestion:'你會如何幫忙確認剛才的約定？',nextChoices:['請幼兒用自己的方式說說或指出輪替順序。','陪幼兒試一輪，再一起看看需要調整什麼。'],nextReferences:['「你們可以指給我看，這一輪怎麼輪嗎？」','「我們先試一次，卡住時再一起商量。」'],outcomes:[['我們想先一個一個說，再決定。','試過一輪後，我想換一個輪替提示。'],['我想指著這段路，開到這裡就換。','老師陪著試過，我知道什麼時候換了。'],['我想把開車和蓋路的順序畫出來。','試過一起玩後，我想先蓋這一段。']] }),
+  question({ id:'kindergarten-art-v1',level:'kindergarten',title:'我想畫跟大家不一樣的顏色',
+    background:'美術活動中，一位幼兒拿著紫色蠟筆停了下來。旁邊幼兒說樹應該是綠色的。',opening:'我的樹不可以是紫色嗎？',concern:'可是我想畫晚上的魔法樹。',choices:['先聽幼兒說說作品的想法。','陪幼兒想一個想加進畫面的細節。','邀請同伴練習詢問作品意思，再表達自己的想法。'],references:['「你想讓這棵樹出現在哪一個故事裡？」','「魔法樹旁邊還有什麼？你想先畫哪一個？」','「我們可以先問問，這棵樹有什麼故事。」'],caution:'保留創作選擇，避免只有照著範例才算完成；邀請分享前先確認幼兒願意。',continuations:['我想讓它在月亮旁邊發光。','我還想畫一隻住在樹裡的鳥。','我願意跟他說，但想先畫完一小段。'],nextQuestion:'接下來，你會怎麼支持幼兒繼續創作？',nextChoices:['讓幼兒自己選一個細節繼續畫，稍後再聽他介紹。','陪幼兒想一句介紹作品的話，依意願分享。'],nextReferences:['「你先選想畫的部分，我等一下再來聽。」','「你想用哪一句話介紹它？也可以先只說給我聽。」'],outcomes:[['我想先畫月亮旁邊的光。','我想說，這是晚上會發光的樹。'],['我想先畫鳥住的洞。','我想介紹鳥和魔法樹的故事。'],['我想先把這個部分畫好。','我想先跟老師說，再決定要不要分享。']] }),
+  question({ id:'kindergarten-spill-v1',level:'kindergarten',title:'水灑了，先停一下',
+    background:'點心時間，一位幼兒不小心把水杯碰倒，水流到桌邊。你先讓旁邊幼兒避開濕的區域。',opening:'不是故意的，我沒有看到！',concern:'大家都在看我，我不知道要怎麼辦。',choices:['先安定幼兒，確認人和桌面附近是否安全。','陪幼兒把清理分成一個能參與的小步驟。','和同桌幼兒分配不踩到濕地面的協助方式。'],references:['「我知道不是故意的，我們先看看哪裡濕了。」','「我先處理地上，你願意拿桌上的小毛巾嗎？」','「先把腳留在乾的地方，我們一起看看誰能幫哪一小步。」'],caution:'由成人處理滑倒風險及幼兒不適合的清潔用品；不要用清理當成羞辱或懲罰。',continuations:['我想先把杯子扶好。','我可以拿毛巾，但想知道放哪裡。','我想請旁邊的人先把點心移開。'],nextQuestion:'清理時，你會如何讓幼兒知道自己可以做什麼？',nextChoices:['示意一個安全、簡單的任務，完成後一起確認。','先陪做一次，再讓幼兒選擇是否接著參與。'],nextReferences:['「毛巾放在這裡，我們一起確認桌面有沒有乾。」','「我陪你先試這一下，接下來你想怎麼幫忙？」'],outcomes:[['杯子放好了，我想再看看旁邊。','你陪我試過，我想拿乾毛巾。'],['我知道毛巾要放哪裡了。','我想試著擦這一小塊桌面。'],['點心移開了，我想一起看桌面。','我知道怎麼幫忙，又不會踩到濕地面。']] }),
+  question({ id:'primary-playground-v1',level:'primary',title:'下課遊戲的規則不一樣',
+    background:'下課後，兩位學生因追逐遊戲的規則不同而爭執。你邀請他們先停下，在旁邊說清楚。',opening:'他明明被碰到了，還說不算！',concern:'我們一開始說的規則不一樣。',choices:['先分別聽雙方理解的規則。','請雙方找出最有爭議的一條，試著重新說清楚。','討論下次開始前確認規則的方法。'],references:['「先一人說一次，你以為剛才是怎麼算的？」','「我們先只談這一條，怎麼說才不會有兩種意思？」','「下次開始前，你們想怎麼確認大家聽到一樣的規則？」'],caution:'不急著依誰先告狀判定責任；若有推擠或受傷，先處理安全，再釐清互動。',continuations:['我以為碰到衣服也算。','我想把能碰哪裡講清楚。','我想先請大家都說知道了，再開始。'],nextQuestion:'你會怎麼確認這次協商真的說清楚？',nextChoices:['請雙方各用自己的話重述約定。','陪雙方用簡單例子試說一次，再交回自行確認。'],nextReferences:['「你們一人說一次，現在約好怎麼玩？」','「如果遇到這個例子，依約定會怎麼處理？」'],outcomes:[['我們想把碰到衣服也算說清楚。','試說一次後，我發現還有一個地方要問。'],['我會說清楚可以怎麼碰，才比較安全。','用例子說過後，我比較知道意思了。'],['我們想先一起確認，再決定開始。','練過確認方式後，我想下次先說一次。']] }),
+  question({ id:'primary-mistake-v1',level:'primary',title:'答錯之後，教室裡出現笑聲',
+    background:'課堂回答時，一位學生答錯，旁邊傳來笑聲。學生低下頭，不再看黑板。',opening:'我以後不要回答了。',concern:'我覺得大家都在笑我。',choices:['先接住學生的感受，了解他希望怎樣被協助。','暫停全班互動，重申尊重不同回答的約定。','提供先寫下或私下說明想法的選擇。'],references:['「剛才那一刻讓你很不舒服，你想先怎麼做？」','「我們先停一下，這裡的回答需要被好好聽完。」','「你可以先寫給我看，或等一下再決定要不要分享。」'],caution:'不要求學生當眾證明自己不在意，也不以「開玩笑而已」帶過；持續觀察同儕互動。',continuations:['我想先聽，不想現在再回答。','我想知道如果又有人笑，可以怎麼辦。','先寫下來，我比較願意試。'],nextQuestion:'接下來，你會怎麼維持安全的參與方式？',nextChoices:['與學生約一個自在的參與方式，稍後再確認。','陪全班練習聽完一個不同想法，並觀察互動。'],nextReferences:['「你先選現在做得到的方式，我下課再來關心。」','「我們先聽完，再說自己聽到的想法。」'],outcomes:[['我想先聽，等一下再寫給老師看。','看到有人好好聽，我想之後再試。'],['我想約好不舒服時怎麼讓老師知道。','練過一次後，我知道可以要求被聽完。'],['我想先把想法寫在紙上。','大家練習過後，我想先分享一句。']] }),
+  question({ id:'primary-materials-v1',level:'primary',title:'今天又忘了帶材料',
+    background:'手作課開始，一位學生翻找書包後停了下來。今天活動需要的紙和膠水不在書包裡。',opening:'老師，我沒有帶。',concern:'我想做，可是怕你覺得我都不準備。',choices:['先了解缺少的材料與原因，確認今天如何參與。','提供班級備用材料，先讓學生開始一個步驟。','和學生討論下次準備材料的提醒方式。'],references:['「我們先看看缺哪一樣，再想今天怎麼一起做。」','「這裡有備用材料，你想先從哪一步開始？」','「什麼提醒比較有用？我們一起選一個做得到的方法。」'],caution:'不在同學面前追問家庭經濟或直接貼上粗心標籤；借用安排要清楚，也保留求助空間。',continuations:['我有剪刀，其他沒有放進去。','我想先用備用的紙畫外框。','我想把要帶的東西畫在聯絡本上。'],nextQuestion:'你會如何兼顧今天參與和下次準備？',nextChoices:['先確認今天能做的一步，另約時間討論提醒。','陪學生建立一個簡單材料清單，下次一起檢查。'],nextReferences:['「今天先從這一步開始，等一下再談下次怎麼準備。」','「清單只寫必要的幾樣，下次我們一起看看有沒有用。」'],outcomes:[['我想先做不用膠水的部分。','我想把缺的兩樣寫在小清單上。'],['我先畫好外框，再確認下一步。','有清單之後，我想試著自己打勾。'],['我想今天先參與，稍後再畫提醒。','我畫好提醒了，想下次帶來一起看。']] }),
+  question({ id:'primary-reading-v1',level:'primary',title:'大家翻頁了，我還沒讀完',
+    background:'共讀活動中，多數學生已準備翻頁，一位學生仍停在前一段，手指沿著文字慢慢移動。',opening:'老師，可以等一下嗎？',concern:'我讀得比較慢，還沒找到剛才那一句。',choices:['先了解學生卡在找位置、認字還是理解內容。','提供一個可辨識的段落位置，陪學生先讀一小段。','安排可行的閱讀時間或同伴支持，確認學生意願。'],references:['「你想先找哪一句？可以指給我看。」','「我們先找到這個段落，再一起讀前面一句。」','「多一點時間或有人一起看，哪個對你比較有幫助？」'],caution:'不公開比較閱讀速度；協助需依實際需要調整，不以一次表現推定學生能力。',continuations:['我找不到老師剛剛說的地方。','從這一句開始，我比較找得到。','我想先自己讀，再請同伴幫我找位置。'],nextQuestion:'接著你會怎麼確認閱讀支持合適？',nextChoices:['讓學生試讀一小段，再說說哪裡比較好找。','陪學生選一個位置提示或求助方式，稍後回看。'],nextReferences:['「你先試這一小段，我等一下聽你說哪裡還需要幫忙。」','「我們選一個你看得懂的提示，卡住時可以再問。」'],outcomes:[['我找到那一句了，想再讀下一句。','我想用這張小紙條記住位置。'],['我讀完這一小段，想再試一段。','有位置提示，我比較知道從哪裡繼續。'],['我想先自己讀，等一下再確認。','我想約好找不到時怎麼請人幫忙。']] }),
+  question({ id:'junior-distraction-v1',level:'junior',title:'討論時，目光一直回到螢幕',
+    background:'小組討論時，一位學生反覆查看螢幕，沒有接到組員的問題。你靠近並提醒目前的活動安排。',opening:'老師，我有在聽啦。',concern:'我怕漏掉重要訊息，但也知道要討論。',choices:['先簡短了解學生在意的訊息與當前需要。','依已說明的課堂規範，約定一段專心討論的時間。','與學生討論能參與工作又能處理必要聯繫的方式。'],references:['「我們先簡短確認，你現在擔心漏掉什麼？」','「依剛才的約定，我們先完成這一段討論，再確認需要。」','「你想先負責哪一小項？必要聯繫也可以跟我說明。」'],caution:'依校內與課堂已說明的規範處理，不在全班面前翻閱私人訊息或臨時加碼懲罰。',continuations:['我在等家人說今天怎麼回家。','先專心討論這一段，我可以試。','我可以先把小組的重點記下來。'],nextQuestion:'你會怎麼把剛才的討論轉成可執行的約定？',nextChoices:['明確說出接下來的工作與再次確認的時間。','請學生重述可行安排，必要時一起調整。'],nextReferences:['「先做這個小步驟，這一段結束時我們再確認。」','「你說說看，剛才哪個安排是現在做得到的？」'],outcomes:[['我想先把聯繫需要說清楚，再回到工作。','我知道約好什麼時候再確認了。'],['我先參與這一段，結束再看安排。','我想把約定說清楚，免得我又漏聽。'],['我先記這一題的重點。','我想確認需要離開工作時怎麼告知。']] }),
+  question({ id:'junior-joke-v1',level:'junior',title:'一句綽號，讓人不想靠近',
+    background:'課間，有學生用綽號叫另一位同學。對方轉身離開，你聽見旁人說只是開玩笑。',opening:'老師，我不喜歡他們這樣叫。',concern:'我說不要，他們還是一直叫。',choices:['先在合適的地方聽學生說明感受與經過。','先停止不受歡迎的稱呼，說清楚尊重界線。','和學生討論現在需要的陪伴與後續求助方式。'],references:['「你已經說不喜歡，我會先聽你說發生了什麼。」','「對方已經表示不喜歡，這個稱呼先停止。」','「現在你想先在哪裡、由誰陪你？我們也約好後續怎麼聯繫。」'],caution:'不要求當事人立刻和解或證明自己受傷；持續紀錄與追蹤，必要時依校內流程尋求支持。',continuations:['我想先私下說，不想在大家面前講。','我擔心老師離開後又會出現。','我想知道下次可以先跟誰說。'],nextQuestion:'你會如何讓支持延續到課間之後？',nextChoices:['與學生約好回訪的時間與可用的求助管道。','確認當下安排後，依校內分工找合適同仁共同追蹤。'],nextReferences:['「我們約一個時間再談，這之前你可以先找我或約好的老師。」','「我會依校內分工確認支持，也會再來聽你的情況。」'],outcomes:[['我想約好放學前再說一次。','我想先知道會找哪些老師一起幫忙。'],['知道有人會再來確認，我比較敢說。','我想把之後又發生的情況告訴老師。'],['我知道下次可以先去哪裡找人。','我想確認哪位老師知道這個安排。']] }),
+  question({ id:'junior-seating-v1',level:'junior',title:'換座位後，有件事不好說',
+    background:'座位調整後，一位學生下課走近你，說新位置不太適合，但不想讓全班聽到原因。',opening:'老師，可以換位置嗎？',concern:'我不想大家覺得我很麻煩。',choices:['先安排私下說明需要的空間。','了解新位置具體影響到哪些課堂活動。','一起討論兼顧班級安排與個人需要的調整。'],references:['「我們可以私下說，你不需要在全班面前解釋。」','「是看、聽、移動，還是跟同學互動的部分不方便？」','「我們先找一個可試的安排，再回看有沒有改善。」'],caution:'不逼問私密原因，也不把個別調整變成全班公開比較；調整後仍需確認實際情況。',continuations:['我想在旁邊跟老師說。','坐在那裡，我常常看不清楚重點。','如果能先試一個位置，我比較知道合不合適。'],nextQuestion:'接下來，你會怎麼確認調整有效？',nextChoices:['約定短期試用與回看時間，確認參與情況。','陪學生描述一個可觀察的改善，再確認安排。'],nextReferences:['「先試這段時間，之後我們再一起看看。」','「如果比較合適，你覺得哪一件事會變容易？」'],outcomes:[['我想先試到這週，再跟老師說。','我希望比較能聽清楚講解。'],['我先看看能不能找到黑板上的重點。','我想記住看得比較清楚的是哪一段。'],['我願意先試，再一起討論。','我想比較一下寫筆記有沒有方便一點。']] }),
+  question({ id:'junior-exam-v1',level:'junior',title:'考卷發下來之後',
+    background:'考卷發回後，一位學生把考卷折起來，低聲說自己怎麼讀都沒用。你趁課後與他簡短談談。',opening:'我就是不會，讀也沒用。',concern:'我有準備，但看到結果還是很失望。',choices:['先聽學生說準備過程與失望的感受。','從一個已理解的部分出發，找具體卡點。','討論下次可試的學習安排與求助方式。'],references:['「你有準備，卻沒有看到期待的結果，想說說怎麼準備的嗎？」','「先不用看全部，我們找一個你知道怎麼開始的地方。」','「我們只選一個可調整的做法，下次再一起回看。」'],caution:'不以成績定義能力，也不承諾一次調整就能提高分數；若情緒持續影響日常，依校內支持分工關心。',continuations:['我花很多時間重看，但題目一變就不會。','我知道第一步，可是後面常接不上。','我想知道怎麼問問題比較清楚。'],nextQuestion:'你會怎麼把下一步設定得具體一點？',nextChoices:['選一題描述思考過程，確認卡住的那一步。','約定一個小練習與回饋時間，再調整方法。'],nextReferences:['「先說說這一題你怎麼想，我們找出中間卡住的一步。」','「先練這一小段，到約好的時間一起看看有沒有幫助。」'],outcomes:[['我發現我不太會說明題目要找什麼。','我想先試著把一題的想法說出來。'],['我想把接不上的那一步圈起來。','我想練完一小段後再問老師。'],['我想先問清楚這一步怎麼接。','約好回饋時間，我比較知道可以怎麼求助。']] }),
+  question({ id:'senior-workload-v1',level:'senior',title:'分組成果背後，工作沒有分開',
+    background:'小組交報告前，一位學生表示多數工作都由自己完成，但擔心提出來會傷害關係。',opening:'老師，我不想告狀，可是有點做不完。',concern:'如果我說出來，他們可能覺得我在計較。',choices:['先私下了解工作分配與學生的顧慮。','協助小組把剩餘工作與時程列出來。','一起討論可說明貢獻與調整分工的方式。'],references:['「我們先看實際做了哪些事，也聽聽你擔心什麼。」','「先把剩下的工作寫清楚，再確認誰能做哪一項。」','「我們可以用工作內容來談分工，先不替人貼標籤。」'],caution:'不只憑單方說法直接公開指責組員；涉及評量時依原有準則說明，避免臨時承諾變更。',continuations:['資料和簡報大多是我做，但我不知道怎麼開口。','列出來後，發現還有兩件事沒有人接。','我想用工作清單說明，不想吵架。'],nextQuestion:'接下來，你會怎麼支持小組重新確認責任？',nextChoices:['請小組依工作清單確認負責人與完成時間。','陪學生練習描述事實與需要，再安排討論。'],nextReferences:['「每一項都先確認誰做、什麼時候回報。」','「可以先說我已完成什麼，接下來需要哪些協助。」'],outcomes:[['我想先把剩下的兩項分清楚。','我想用具體工作來說明需要。'],['我們確認了誰先接第一項。','我想先把未分配的工作說清楚。'],['我們想用清單確認，不靠猜測。','我練過要說的內容，比較敢開口。']] }),
+  question({ id:'senior-sources-v1',level:'senior',title:'這段資料，可以直接放進報告嗎',
+    background:'學生準備專題報告時，找到了與主題很接近的網路文字。他不確定如何整理成自己的報告內容。',opening:'老師，這段寫得很好，我可以直接用嗎？',concern:'我不知道怎麼改寫，也怕漏掉重要意思。',choices:['先了解學生想使用的重點與資料出處。','陪學生用自己的話說明一個重點，再核對原意。','依課堂要求確認引用、註明來源與整理方式。'],references:['「你最想用哪個重點？先把它的出處找出來。」','「先不看原句，你用自己的話說說你理解的意思。」','「我們一起看這次作業要求，確認哪些內容需要引用和註明。」'],caution:'依作業已說明的引用要求提供示例；不把換幾個字就視為完成整理，也不在未釐清前直接指控。',continuations:['我想用它說明這個現象，但還沒有記來源。','我可以先說重點，可是想確認有沒有說錯。','我不太確定圖片和文字是不是都要註明。'],nextQuestion:'你會怎麼帶學生完成一個可檢查的小例子？',nextChoices:['挑一小段練習整理，並核對是否保留原意。','陪學生整理一筆來源資訊，再依要求檢查。'],nextReferences:['「我們先只做這一小段，再對照原文看看意思是否一致。」','「先整理這一筆資料，之後用相同方法檢查其他內容。」'],outcomes:[['我想先把這個重點說清楚，再記出處。','我找到來源頁面，想先整理這一筆。'],['核對之後，我想補上一個漏掉的條件。','我想把整理好的重點和來源放在一起。'],['我想先練一段，再檢查其他段落。','有一筆示例後，我比較知道要檢查什麼。']] }),
+  question({ id:'senior-deadlines-v1',level:'senior',title:'同一週，好幾件事都要完成',
+    background:'一位學生列出同週到期的報告、練習與活動工作，表示不知道該從哪裡開始。',opening:'老師，我一直在忙，還是覺得全部都來不及。',concern:'每一件都很重要，我不知道怎麼排。',choices:['先了解工作量、到期時間與已完成的部分。','把一項工作拆成今天可以開始的步驟。','討論可協調的安排與需要尋求的支持。'],references:['「我們先列出已經完成的、還剩下的和到期時間。」','「先選一件，今天能完成的第一小步是什麼？」','「哪些安排需要再確認？我們看看可以找誰討論。」'],caution:'不預設學生有同樣的課後時間或家庭資源；協調需確認各課程與活動要求，不任意代替其他教師承諾。',continuations:['我整理後才發現，有一份其實已經完成一半。','我可以先把資料分成三類。','我想先確認活動的分工是不是能調整。'],nextQuestion:'你會如何讓這份安排可以持續調整？',nextChoices:['與學生確認一個短期步驟及下一次回看時間。','先讓學生試排一小段，再核對是否符合實際時間。'],nextReferences:['「今天先試這一步，約好的時間再看看剩下什麼。」','「把休息和必要安排也放進去，看看這一小段能否做到。」'],outcomes:[['我想先完成已經做一半的那一段。','試排之後，我想把其中一步再縮小。'],['我先把資料分好，再確認下一步。','排進實際時間後，我知道一次不能放太多。'],['我想先去確認活動分工。','我想把確認後的安排加回清單。']] }),
+  question({ id:'senior-viewpoints-v1',level:'senior',title:'討論很熱烈，卻沒有人聽完',
+    background:'課堂討論時，兩位學生持續打斷彼此，開始用「你根本不懂」回應。其他學生漸漸不再發言。',opening:'老師，他一直否定我的想法。',concern:'我想說明理由，可是每次都被打斷。',choices:['先停止人身評論，讓雙方各有完整表達時間。','請學生先重述對方的理由，再提出自己的疑問。','與全班確認接下來能遵守的討論規則。'],references:['「我們先把評論放回觀點，每個人都需要被聽完。」','「先說說你聽到他的哪一個理由，再問想確認的地方。」','「這一輪我們想用什麼方式，讓不同想法都能說完？」'],caution:'不把所有分歧都要求成同一答案；若涉及對人的貶抑，需清楚設界線，而非把責任平均分配。',continuations:['我想先把我的例子說完。','我發現我沒有聽清楚他的依據。','如果每人有一段時間，我比較願意講。'],nextQuestion:'你會如何幫大家把討論帶回理由與證據？',nextChoices:['請雙方分別提出一個具體理由，其他人先記疑問。','示範一次重述與確認，再讓學生繼續討論。'],nextReferences:['「先各提出一個理由，我們聽完再問。」','「我先試著重述，你們幫我確認有沒有理解正確。」'],outcomes:[['我想先說明這個例子為什麼支持我的想法。','被重述後，我發現可以補說一個條件。'],['我想先問清楚他的資料是什麼。','我比較知道怎麼確認對方的意思。'],['我想把疑問先寫下來，等他說完再問。','試過一次後，我願意繼續討論。']] }),
+  question({ id:'special-help-v1',level:'special',title:'想求助，卻一直指著桌角',
+    background:'活動中，一位學生反覆指向桌角。你注意到他平常有熟悉的溝通工具，但目前不在手邊。以下對話呈現學生可能表達的意思。',opening:'我想要那個，可是說不清楚。',concern:'你還不知道我指的是什麼。',choices:['先確認學生慣用的表達方式與工具位置。','提供幾個具體可指認的選項，等待回應。','調整工具放置位置，讓學生較容易主動求助。'],references:['「我們先用你平常熟悉的方式，我等你告訴我。」','「你可以指給我看，或用熟悉的工具選一個。」','「我們一起看看，工具放哪裡比較方便你拿到。」'],caution:'不代替學生猜定需求，也不把能否口語表達當成是否理解；依既有溝通支持與團隊安排調整。',continuations:['我想先拿平常用的溝通板。','我想從這幾個裡面指一個。','放在桌子這邊，我比較拿得到。'],nextQuestion:'你會如何確認自己理解了學生的需求？',nextChoices:['用學生熟悉的方式回問，讓他確認或修正。','先提供一小步協助，觀察並等待學生回應。'],nextReferences:['「我理解的是這個意思，你可以告訴我對不對。」','「先試這一點幫忙，你再讓我知道是否合適。」'],outcomes:[['用溝通板後，我想再補說一個意思。','先試過後，我想請你換另一個。'],['我想指給你看，不是剛才那一個。','有一小步協助後，我可以再選下一個。'],['我想先確認你看到的是我選的那個。','工具放近之後，我想再說一次需要。']] }),
+  question({ id:'special-participation-v1',level:'special',title:'一起活動，可以有不同的位置',
+    background:'班級進行團體活動，一位學生留在較遠的位置。你還不確定是活動說明、位置或參與方式需要調整。',opening:'我想看，可是不想站在這裡。',concern:'我想知道能不能在旁邊先開始。',choices:['先確認學生想參與的部分與偏好的位置。','提供從較小角色開始參與的選擇。','和學生、相關支持人員確認可行的環境安排。'],references:['「你想先看哪一部分？位置可以一起討論。」','「你想先選材料、觀察，還是試一個小角色？」','「我們一起確認怎麼安排，讓你能參與也比較自在。」'],caution:'不以是否站在相同位置判定參與意願；依個別需要調整，並確認移動與活動安排的安全。',continuations:['我想在旁邊看清楚流程。','我想先幫忙選材料。','如果能知道自己的位置，我比較願意試。'],nextQuestion:'你會怎麼確認這個參與方式合適？',nextChoices:['約好先試的一小段，之後再詢問需要。','陪學生走一次流程，讓他確認想參與的位置。'],nextReferences:['「先試這一段，再用你熟悉的方式告訴我感覺。」','「我們先看一次流程，你可以指出想開始的地方。」'],outcomes:[['我想先看完這一段，再選下一步。','看過流程後，我知道想在哪裡開始。'],['我先選好材料，想看看下一步。','走過一次流程後，我想試這個小角色。'],['試過一小段後，我想再調整位置。','知道位置後，我想先參與這一段。']] }),
+  question({ id:'special-response-v1',level:'special',title:'想法知道，作答方式卻卡住',
+    background:'課堂練習時，一位學生能以熟悉方式表達內容，但在目前的書寫作答安排下遲遲無法開始。',opening:'我知道，可是這樣寫不出來。',concern:'我想先用別的方式讓你知道。',choices:['先確認學習目標與學生已能表達的內容。','依原有支持安排，提供適合的回應方式。','和學生確認哪一步需要工具、時間或操作協助。'],references:['「你先用熟悉的方式告訴我，你知道的是什麼。」','「我們一起看看，這次練習可以怎麼呈現你的想法。」','「是工具、時間，還是操作的哪一步需要調整？」'],caution:'依學習目標、個別支持及評量安排確認可用方式；不把操作困難直接當成概念不會，也不臨時保證未確認的評量變更。',continuations:['我想先用指認的方式選答案。','我平常用這個工具比較好表達。','如果先固定紙張，我比較能開始。'],nextQuestion:'接下來，你會怎麼確認支持有幫上忙？',nextChoices:['請學生用可用方式完成一小部分，再確認理解。','陪學生試一次工具或操作安排，再依回應調整。'],nextReferences:['「先用這個方式呈現一小部分，我們再確認意思。」','「先試這個安排，你再告訴我哪裡需要改。」'],outcomes:[['我想先指這個答案，再說明原因。','試過工具後，我比較能表達這一段。'],['用熟悉方式後，我想再補一個想法。','我想調整工具的位置再試一次。'],['固定紙張後，我可以先寫一小部分。','試過安排後，我知道還需要哪一點協助。']] }),
+  question({ id:'special-material-access-v1',level:'special',title:'材料放好了，卻不容易拿到',
+    background:'操作活動開始後，一位學生一直看向材料盒。材料雖然在桌上，位置與開盒方式可能不方便使用。',opening:'我想自己拿，可是碰不到。',concern:'我不想每一次都等別人幫我。',choices:['先詢問學生想自己完成的部分與遇到的困難。','把一項材料調整到較容易使用的位置。','和學生確認可持續使用的擺放與求助方式。'],references:['「你想先自己做哪一個部分？我們一起看卡在哪裡。」','「這個位置可以先調整，你想放在哪裡試試？」','「我們約一個你方便使用、也方便求助的安排。」'],caution:'調整需確認可及性與安全，尊重學生的操作意願；不未經確認就代做全部，也不要求每次都必須獨立完成。',continuations:['我想自己選顏色，但盒蓋打不開。','移近一點後，我想先試拿一個。','我想讓常用的東西放在固定位置。'],nextQuestion:'你會怎麼讓材料安排真正方便使用？',nextChoices:['讓學生試操作一小步，依回應調整位置。','陪學生確認常用材料與求助提示，約好再回看。'],nextReferences:['「先試這一個，告訴我哪裡還不方便。」','「常用的先放這裡，想調整時可以用約好的方式讓我知道。」'],outcomes:[['我想先試著選一個顏色。','我想把需要幫忙的開蓋步驟說清楚。'],['我拿到了，想再確認放回的位置。','有固定位置後，我比較知道可以怎麼開始。'],['我想試試這個擺放，再說哪裡要改。','我知道需要調整時怎麼告訴老師。']] })
+];
+
+
+const LEGACY_SCENARIO_IDS = Object.freeze(['primary-homework-v1', 'kindergarten-transition-v1', 'junior-group-v1', 'senior-presentation-v1', 'special-transition-v1']);
+const SCHOOL_LEVELS = Object.freeze([
+  { id: 'kindergarten', label: '幼兒園' }, { id: 'primary', label: '國小' },
+  { id: 'junior', label: '國中' }, { id: 'senior', label: '高中職' },
+  { id: 'special', label: '特殊教育' }
+]);
+const SCENARIO_MODES = Object.freeze({ choice: '單選題', text: '一句話回答', branch: '分段情境' });
+const isSchoolLevel = value => SCHOOL_LEVELS.some(level => level.id === value);
+const line = (role, text) => ({ role, kind: role === '老師' ? 'teacher' : 'student', text });
+const feedback = (reference, reason, caution) => ({ reference, reason, caution });
+
+// Original pilot exercises, not quotations from guidance documents or research.
+// Keep provenance separate from the answers; expand after educator review.
+const provenance = Object.freeze({ type: 'original-practice', review: 'pending-educator-review', version: 1 });
+const sharedFinalFeedback = [
+  feedback('「下次我們花一點時間，看看這個方法用起來怎麼樣。」', '把關心延續到下一次，確認今天的支持是否適合。', '約定應簡單、可執行，也保留調整做法的空間。'),
+  feedback('「你想先試哪一步？卡住時，可以怎麼讓我知道？」', '讓學生參與下一步與求助方式的安排。', '後續仍需觀察實際情況，不因一次對話就假設困難已解決。')
+];
+const primary = {
+  id: 'primary-homework-v1', level: 'primary', provenance,
+  title: '作業還沒完成的早晨',
+  background: '晨間收作業時，一位學生把作業簿壓在桌下，低著頭，遲遲沒有交出來。',
+  lines: [line('學生', '老師，我今天又沒寫完……'), line('老師', '你願意跟我說說，是哪裡卡住了嗎？'), line('學生', '我看了很久，還是不知道第一題要怎麼開始。')],
+  choices: ['先請學生說說哪裡卡住，了解他目前的想法。', '陪學生把第一題拆成一個可以開始的小步驟。', '先了解學生昨天做作業的時間與環境。'],
+  feedback: [
+    feedback('「你可以說說看，讀到哪一句開始不太明白嗎？」', '先聽學生描述理解的過程，讓後續協助有一個具體起點。', '詢問時留一點等待時間，避免把學生的沉默直接解讀成不願意。'),
+    feedback('「我們先一起看看第一題，你想先從哪一小步開始？」', '把眼前的任務縮小，邀請學生參與決定第一步。', '留給學生嘗試的空間，不急著代替他完成整題。'),
+    feedback('「昨天做作業的時候，有沒有什麼事情讓你很難開始？」', '先了解當時的安排與困難，再一起討論做得到的調整。', '在合適、能保護隱私的場合了解，不在同學面前追問家庭細節。')
+  ],
+  paths: [
+    { title: '先聽懂，卡在哪裡', background: '你選擇先了解學生的想法，學生試著說出自己不明白的地方。',
+      lines: [line('老師', '你可以說說看，讀到哪一句開始不太明白嗎？'), line('學生', '第一題有好多文字，我不知道它要我找什麼。')],
+      question: '接下來，你會怎麼陪學生釐清題意？',
+      choices: ['邀請學生用自己的話說說題目，再一起找出關鍵資訊。', '先示範怎麼讀題，請學生接著試一小段。'],
+      feedback: [feedback('「你先說說你看到什麼，我們一起找一個重點。」', '從已經理解的部分開始，確認需要補充哪一步。', '不必要求一次說完整，保留停頓與修正的空間。'), feedback('「我先讀一句給你聽，下一句換你試試看。」', '提供示範，再把練習機會交回學生。', '示範後仍要確認理解，避免只跟著模仿。')],
+      outcomes: ['我知道它要找什麼了，我想先自己試一題。', '老師讀一次後，我比較知道怎麼讀了，可以看我試嗎？'] },
+    { title: '一起找到可以開始的一步', background: '你邀請學生把第一題拆小，學生提出了一個開始的方法。',
+      lines: [line('老師', '先不急著做完，你想從哪一小步開始？'), line('學生', '我可以先畫出題目裡有的東西嗎？')],
+      question: '你會怎麼接住學生的這個想法？', choices: ['讓學生先試著畫，再一起看看畫出了哪些資訊。', '先一起畫一小部分，再請學生接著完成。'],
+      feedback: [feedback('「可以，你先畫畫看，我們等一下再一起看。」', '保留嘗試的主動性，並約定回看的時機。', '觀察過程比急著修正結果重要，必要時再補上提示。'), feedback('「我們先一起畫這一個，下一個換你試試。」', '共同開始，再逐步交回操作。', '留意自己是否做得太多，讓學生仍有實際參與。')],
+      outcomes: ['我畫好了，現在比較知道要怎麼算。', '一起畫過之後，我想自己把下一個畫出來。'] },
+    { title: '先了解生活裡的安排', background: '你選擇先了解昨天的情況，在一旁與學生簡短談談。',
+      lines: [line('老師', '昨天做作業的時候，有沒有什麼事讓你很難開始？'), line('學生', '我昨天要幫忙照顧弟弟，後來很晚才有時間。')],
+      question: '了解情況後，你會先討論哪一種支持？', choices: ['一起找一段在學校可以開始作業的時間。', '討論目前可行的一個小目標，再確認需要哪些支持。'],
+      feedback: [feedback('「我們一起找找，在學校什麼時候能先做一小段？」', '從實際可用的時間著手。', '先確認休息與其他安排，不把協助變成額外壓力。'), feedback('「先想一個今天做得到的小目標，好嗎？」', '讓目標與目前情況相符，也讓學生參與討論。', '若困難持續，依校內分工尋求適當支持。')],
+      outcomes: ['我想在放學前先做一小段，這樣比較有時間。', '今天我想先完成第一題，再跟你說哪裡需要幫忙。'] }
+  ]
+};
+
+// Each path is a possible continuation, not a predicted student outcome.
+function exercise(config) {
+  return { ...config, provenance,
+    lines: [line(config.role || '學生', config.opening), line('老師', config.invitation), line(config.role || '學生', config.concern)],
+    feedback: config.references.map((reference, i) => feedback(reference, config.reasons[i], config.caution)),
+    paths: config.continuations.map((path, i) => ({
+      title: ['先了解當下的需要', '一起試一個小步驟', '找到適合的支持'][i],
+      background: '沿著你剛才選擇的做法，對話繼續進行。',
+      lines: [line('老師', config.references[i].replaceAll('「', '').replaceAll('」', '')), line(config.role || '學生', path)],
+      question: config.nextQuestion, choices: config.nextChoices,
+      feedback: [feedback(config.nextReferences[0], '先保留表達與嘗試的空間，再一起回看需要什麼協助。', config.caution), feedback(config.nextReferences[1], '提供一點共同開始的支持，並持續確認對方的意願。', config.caution)],
+      outcomes: config.outcomes[i]
+    }))
+  };
+}
+const SCENARIO_QUESTIONS = Object.freeze([
+  primary,
+  exercise({ id: 'kindergarten-transition-v1', level: 'kindergarten', role: '幼兒', title: '積木時間快結束了',
+    background: '積木活動準備結束，一位幼兒抱著剛蓋好的作品，不願意開始收拾。其他幼兒也在等下一個活動。',
+    opening: '我還沒蓋好，不要收！', invitation: '你好像還想再蓋一下，可以讓我看看嗎？', concern: '我怕收起來，就沒有我的城堡了。',
+    choices: ['先蹲下來聽幼兒說說捨不得的地方。', '預告收拾順序，陪幼兒先收一小部分。', '一起想一個保留作品記憶的方法。'],
+    references: ['「你最想留下城堡的哪個地方呢？」', '「我們先收旁邊的積木，城堡留到最後一起收，好嗎？」', '「我們可以畫下城堡，記住下次想接著蓋的地方。」'],
+    reasons: ['先辨識幼兒在意的事情，再討論轉換活動。', '把轉換拆小，讓幼兒知道接下來會發生什麼。', '用可行的方式接住珍惜作品的感受。'],
+    caution: '保留等待與選擇的時間；不拉扯幼兒或急著拆掉作品。保留作品的安排也要考量空間與全班流程。',
+    continuations: ['我最喜歡這個門，還想加一個屋頂。', '那你可以陪我先收旁邊嗎？', '我想畫下來，下次再蓋一次。'],
+    nextQuestion: '接下來，你會怎麼陪幼兒轉換活動？', nextChoices: ['讓幼兒選一個做得到的小步驟，約好一起確認。', '先示範或陪做一小部分，再邀請幼兒接著試。'],
+    nextReferences: ['「你想先畫一筆，還是先收旁邊這幾塊？」', '「我先陪你做第一步，接下來你想試哪一個？」'],
+    outcomes: [['我想先畫這個門，再收積木。', '你陪我開始，我比較知道怎麼收。'], ['我先收這三塊，等一下再一起收城堡。', '一起收過旁邊後，我想試著收下一塊。'], ['我畫好門了，可以把圖放好嗎？', '你陪我畫完第一筆，我想自己畫屋頂。']] }),
+  exercise({ id: 'junior-group-v1', level: 'junior', title: '分組時，沒有人開口',
+    background: '分組討論開始後，一組學生一直沉默。其中一位學生把椅子稍微移開，其他人也沒有分配工作。',
+    opening: '老師，我不知道要做什麼。', invitation: '我們先看看，現在卡在哪一個地方？', concern: '大家都說隨便，我也不太敢講。',
+    choices: ['先私下了解學生不敢開口的原因。', '把討論拆成每人先寫一個點子的步驟。', '陪小組討論可以接受的分工方式。'],
+    references: ['「你願意先跟我說，哪個部分讓你不好開口嗎？」', '「先各自寫一個點子，再決定怎麼分享，好嗎？」', '「我們先列出工作，看看每個人願意試哪一項。」'],
+    reasons: ['了解學生的顧慮，避免把沉默視為不合作。', '降低同時公開發言的壓力。', '使分工可見，讓參與方式有討論空間。'],
+    caution: '避免公開點名責備或強迫揭露人際困難；若持續被排除，需另外了解與追蹤。',
+    continuations: ['我怕說了之後，又被說很奇怪。', '先寫下來，我比較有辦法想。', '我想整理資料，但不知道能不能選。'],
+    nextQuestion: '你會怎麼讓下一步更容易參與？', nextChoices: ['邀請學生選擇先寫下、私下說或向小組分享。', '陪小組示範一次傾聽與回應，再交回討論。'],
+    nextReferences: ['「你可以選一個現在比較自在的分享方式。」', '「我們先練習聽完一個點子，再說看到的重點。」'],
+    outcomes: [['我先寫下來，等一下再決定要不要分享。', '剛才有人聽我說完，我想再試一個點子。'], ['我寫好了，想先給同組一個人看看。', '試過一輪後，我比較知道怎麼接別人的話。'], ['我想先把資料整理在表格裡。', '一起確認分工後，我知道可以先做哪一項。']] }),
+  exercise({ id: 'senior-presentation-v1', level: 'senior', title: '報告前的一句「我不行」',
+    background: '分組報告前，一位學生留在座位上，告訴你不想上臺。距離這一組的報告還有一些時間。',
+    opening: '老師，我真的沒辦法上去。', invitation: '我們先在旁邊談談，你最擔心哪個部分？', concern: '我怕一緊張就什麼都忘記。',
+    choices: ['先了解學生擔心的具體情況。', '陪學生把報告拆成一段可準備的小內容。', '與學生討論符合學習目標的支持方式。'],
+    references: ['「是開始第一句，還是被大家看著的時候最難？」', '「先看看你準備的內容，挑一小段練習，好嗎？」', '「我們一起看看，有什麼安排能幫你參與這次練習。」'],
+    reasons: ['釐清困難，才能提供適合的協助。', '將眼前的挑戰拆小，保留嘗試機會。', '兼顧學習目標與當下需要。'],
+    caution: '不在同學面前逼問或承諾未確認的評分變更；後續安排需說明清楚並持續追蹤。',
+    continuations: ['第一句開始前，我最容易腦袋空白。', '如果只先練這一段，我可以試試。', '我可以先看提示卡，和組員一起開始嗎？'],
+    nextQuestion: '討論之後，你會怎麼支持學生試一小步？', nextChoices: ['讓學生選一段先練習，再一起回看感受。', '陪學生與組員確認提示與接話方式。'],
+    nextReferences: ['「你想先練哪一句？練過後我們再看看需要什麼。」', '「我們先約好卡住時怎麼示意、由誰接話。」'],
+    outcomes: [['我想先試著說開場這一句。', '有人知道怎麼接話，我比較能開始。'], ['我練過第一段了，想再看一下提示卡。', '和組員確認過後，我知道卡住時能怎麼做。'], ['我想先拿提示卡練習這一段。', '我們約好先由組員開場，再換我接下一句。']] }),
+  exercise({ id: 'special-transition-v1', level: 'special', title: '下一個活動還不清楚',
+    background: '課堂準備轉換活動，一位學生停在原本的位置。你還不確定學生是否理解接下來的安排，以及目前需要哪種協助。',
+    opening: '還不要，我不知道接下來做什麼。', invitation: '我們先一起看看接下來的安排。', concern: '我想先知道，這個做完會去哪裡。',
+    choices: ['先用學生熟悉的溝通方式確認他的理解與意願。', '用清楚的順序提示說明接下來的一小步。', '確認環境、時間或感官刺激是否需要調整。'],
+    references: ['「你可以用說的、指的，或平常用的方式告訴我。」', '「先把這一個放好，再一起看下一張活動提示。」', '「我們可以先找比較合適的位置，再確認下一步。」'],
+    reasons: ['先確認學生能理解也能表達，不預設特定溝通能力。', '讓轉換順序具體可見，減少不確定。', '把環境因素也納入觀察與討論。'],
+    caution: '依學生平常使用的支持方式、個別需要及團隊安排調整；不強拉轉換，也不以同一做法套用所有學生。',
+    continuations: ['我想先指給你看，我還要用這個。', '我知道下一張是什麼了，但想再等一下。', '這邊有點吵，我想換到旁邊看看。'],
+    nextQuestion: '你會怎麼確認這個支持是否合適？', nextChoices: ['用熟悉的溝通方式讓學生選一個可行的下一步。', '陪學生示範一小步，觀察回應後再調整。'],
+    nextReferences: ['「我們用你熟悉的方式，選一個現在能做的步驟。」', '「先一起試這一小步，不合適我們再調整。」'],
+    outcomes: [['我想先把這個放好，再看下一張。', '一起試過後，我知道可以先做哪一步。'], ['我想先等一下，再拿下一張提示。', '你陪我確認過，我想試著拿下一個物品。'], ['旁邊比較安靜，我想先在這裡看提示。', '調整位置後，我比較能看清楚下一個安排。']] }),
+  ...EXTRA_SCENARIO_CONFIGS.map(exercise)
+]);
+
+function scenarioNode(session, index = session.step) {
+  const question = SCENARIO_QUESTIONS.find(item => item.id === session.questionId);
+  if (!question) return null;
+  if (index === 0) return { ...question, question: session.mode === 'text' ? '如果你是老師，接下來會怎麼回應？' : '如果你是老師，你會先怎麼做？' };
+  const path = question.paths[session.choices[0] ?? 0];
+  if (index === 1) return path;
+  return {
+    title: '把今天的小進展留住', background: '沿著剛才的處理方式，對方說出了自己的下一步想法。',
+    lines: [line(question.level === 'kindergarten' ? '幼兒' : '學生', path.outcomes[session.choices[1] ?? 0]), line('老師', '好，我們一起想想，之後怎麼確認你需要的幫忙。')],
+    question: '最後，你會如何安排後續關心？', choices: ['約定下次簡短確認進度的時間。', '請對方說出接下來的小目標，約好遇到困難時怎麼求助。'], feedback: sharedFinalFeedback
+  };
+}
+function scenarioFeedback(session, index = session.step) {
+  const node = scenarioNode(session, index);
+  // Free text is a reflection exercise; it is never scored or evaluated by AI.
+  return node.feedback[session.mode === 'text' ? 0 : session.choices[index] ?? 0];
+}
+
+const pick = (items, random) => items[Math.max(0, Math.min(items.length - 1, Math.floor(random() * items.length)))];
+function availableScenarios(level, assignedIds = [], questions = SCENARIO_QUESTIONS) {
+  const assigned = new Set(assignedIds);
+  return questions.filter(item => item.level === level && !assigned.has(item.id));
+}
+function createScenario(level, random = Math.random, assignedIds = [], questions = SCENARIO_QUESTIONS) {
+  if (!isSchoolLevel(level)) return null;
+  const available = availableScenarios(level, assignedIds, questions);
+  if (!available.length) return null;
+  const question = pick(available, random);
+  return { version: 1, questionId: question.id, level, mode: pick(Object.keys(SCENARIO_MODES), random), step: 0, revealed: 1, choices: [null, null, null], confirmed: [false, false, false], answer: '' };
+}
+const scenarioComplete = session => !!session && (session.mode === 'branch' ? session.confirmed.every(Boolean) : session.confirmed[0] === true);
+function restoreScenario(input) {
+  if (!input || input.version !== 1 || !Object.hasOwn(SCENARIO_MODES, input.mode) || !SCENARIO_QUESTIONS.some(q => q.id === input.questionId && q.level === input.level)) return null;
+  const session = { version: 1, questionId: input.questionId, level: input.level, mode: input.mode, step: 0, revealed: 1, choices: [null, null, null], confirmed: [false, false, false], answer: typeof input.answer === 'string' ? input.answer.slice(0, 600) : '' };
+  for (let i = 0; i < (session.mode === 'branch' ? 3 : 1); i++) {
+    const value = input.choices?.[i];
+    if (Number.isInteger(value) && value >= 0 && value < scenarioNode(session, i).choices.length) session.choices[i] = value;
+    const valid = session.mode === 'text' ? !!session.answer.trim() : session.choices[i] !== null;
+    session.confirmed[i] = input.confirmed?.[i] === true && valid && (i === 0 || session.confirmed[i - 1]);
+  }
+  const maxStep = session.mode !== 'branch' ? 0 : session.confirmed[1] ? 2 : session.confirmed[0] ? 1 : 0;
+  session.step = Number.isInteger(input.step) ? Math.max(0, Math.min(maxStep, input.step)) : 0;
+  session.revealed = session.confirmed[session.step] ? scenarioNode(session).lines.length : Math.max(1, Math.min(scenarioNode(session).lines.length, Number(input.revealed) || 1));
+  return session;
+}
+function updateScenario(session, action) {
+  if (!session || !action || scenarioComplete(session)) return false;
+  const node = scenarioNode(session), index = session.step;
+  if (action.type === 'reveal' && session.revealed < node.lines.length) { session.revealed++; return true; }
+  if (action.type === 'next' && session.mode === 'branch' && session.confirmed[index] && index < 2) { session.step++; session.revealed = 1; return true; }
+  if (session.confirmed[index] || session.revealed < node.lines.length) return false;
+  if (action.type === 'choice' && session.mode !== 'text' && Number.isInteger(action.value) && action.value >= 0 && action.value < node.choices.length) { session.choices[index] = action.value; return true; }
+  if (action.type === 'answer' && session.mode === 'text' && typeof action.value === 'string') { session.answer = action.value.slice(0, 600); return true; }
+  if (action.type === 'confirm' && (session.mode === 'text' ? !!session.answer.trim() : session.choices[index] !== null)) { session.answer = session.answer.trim(); session.confirmed[index] = true; return true; }
+  return false;
+}
+
+const NOVICE_TASKS = [
+  { id: 'arrival', title: '歡迎來到小島', activity: 'onboarding.completed', description: '認識小島的功能與陪伴方式，完成第一次平台介紹。', location: '進入小島後，閱讀平台的新手介紹。' },
+  { id: 'weather', title: '今天的心情天氣', activity: 'mood.saved', description: '用一種天氣描述現在的心情，儲存第一筆心情紀錄。', location: '前往小島上的「心情氣象島」，選擇心情並儲存。' },
+  { id: 'intention', title: '教師的第一步', activity: 'intention.saved', description: '留下一句成為教師的初心，讓未來的自己可以回頭看看。', location: '從小島進入「教師初心」，寫下並儲存你的想法。' },
+  { id: 'scenario', title: '情境初體驗', activity: 'scenario.completed', description: '完成第一題教學情境練習，閱讀不同做法的回饋。', location: '前往情境練習，選擇一題作答並閱讀回饋。' },
+  { id: 'adventure', title: '勇敢踏出一步', activity: 'adventure.completed', description: '完成第一次教學大冒險，記下一個實際嘗試後的觀察。', location: '前往教學大冒險，嘗試一項行動後回報觀察。' },
+  { id: 'inspiration', title: '收好一個靈感', activity: 'resource.saved', description: '收藏第一份想在教學中使用的資源，替下一堂課留一點靈感。', location: '前往教學資源區，閱讀一則內容並加入收藏。' }
+];
+
+const DAILY_ONCE = [
+  { id: 'mood', kind: 'mood', title: '今天是什麼天氣？', icon: 'weather', activity: 'mood.saved', target: 1, description: '記錄現在的心情，選擇一個原因標籤，也可以選擇暫不說明。', location: '前往小島上的「心情氣象島」，記錄並儲存現在的心情。' },
+  { id: 'achievement', kind: 'achievement', title: '記下一件微小成就', icon: 'sparkles', activity: 'achievement.saved', target: 1, description: '留下一件今天做得不錯的小事，寫一句具體的紀錄就好。', location: '前往「微小成就」，寫下一件小事並儲存。' }
+];
+
+const DAILY_POOL = [
+  { id: 'inspiration-a', kind: 'inspiration', title: '收藏一個教學靈感', icon: 'bulb', activity: 'resource.saved', target: 1, description: '閱讀一則教學點子，收藏一個想嘗試的做法。', location: '前往教學資源區，選擇一則內容閱讀並收藏。' },
+  { id: 'inspiration-b', kind: 'inspiration', title: '替下一堂課找點靈感', icon: 'bulb', activity: 'resource.saved', target: 1, description: '找一份適合下次課堂的資源，放進自己的收藏。', location: '前往教學資源區，瀏覽適合的主題並收藏一則資源。' },
+  { id: 'inspiration-c', kind: 'inspiration', title: '收集兩個不同的點子', icon: 'bulb', activity: 'resource.saved', target: 2, description: '閱讀並收藏兩則不同的教學資源，為備課留下選擇。', location: '前往教學資源區，閱讀兩則不同內容並分別加入收藏。' },
+  { id: 'reflection-a', kind: 'reflection', title: '和過去的自己聊聊', icon: 'book', activity: 'reflection.saved', target: 1, description: '回看一筆舊紀錄，留下一個現在的新想法。', location: '前往個人紀錄區，開啟一筆舊紀錄並儲存新的反思。' },
+  { id: 'reflection-b', kind: 'reflection', title: '看看自己走過的路', icon: 'book', activity: 'reflection.saved', target: 1, description: '找一個曾經覺得困難的時刻，記下現在想對自己說的話。', location: '前往個人紀錄區，回看過去的事件並補上一則反思。' },
+  { id: 'reflection-c', kind: 'reflection', title: '留下一個新的發現', icon: 'book', activity: 'reflection.saved', target: 1, description: '回看自己的教學紀錄，記下一個現在才注意到的細節。', location: '前往個人紀錄區，閱讀一筆教學紀錄並儲存新的發現。' },
+  { id: 'care-a', kind: 'care', title: '留一點時間給自己', icon: 'leaf', activity: 'selfcare.completed', target: 1, description: '選一個適合當下的自我照顧行動，照自己的步調完成。', location: '前往自我照顧區，選擇一個小行動，完成後留下確認。' },
+  { id: 'care-b', kind: 'care', title: '為忙碌按一下暫停', icon: 'leaf', activity: 'selfcare.completed', target: 1, description: '暫時放下手邊的事，完成一個自己選擇的休息行動。', location: '前往自我照顧區，選擇一個休息方式，完成後確認。' },
+  { id: 'care-c', kind: 'care', title: '今天也照顧一下自己', icon: 'leaf', activity: 'selfcare.completed', target: 1, description: '看看現在需要什麼，選一個做得到的小行動照顧自己。', location: '前往自我照顧區，選擇並完成一個適合自己的行動。' },
+  { id: 'ideas-a', kind: 'ideas', title: '發想一個課堂提問', icon: 'pencil', activity: 'lessonidea.saved', target: 1, description: '從「生活中的聲音」出發，想出一個可以帶進課堂的問題。', location: '前往教學題材發想區，記下並儲存一個課堂提問。' },
+  { id: 'ideas-b', kind: 'ideas', title: '把日常變成教學題材', icon: 'pencil', activity: 'lessonidea.saved', target: 1, description: '從身邊的一件小事，發想一個與教學有關的活動或問題。', location: '前往教學題材發想區，儲存一則來自生活的教學構想。' },
+  { id: 'ideas-c', kind: 'ideas', title: '準備一個備用點子', icon: 'pencil', activity: 'lessonidea.saved', target: 1, description: '替下一堂課想一個簡單的備用活動，留著需要時使用。', location: '前往教學題材發想區，記錄並儲存一個活動構想。' },
+  { id: 'island-a', kind: 'island', title: '替小島換個小風景', icon: 'island', activity: 'island.updated', target: 1, description: '調整一處小島布置，儲存自己喜歡的樣子。', location: '回到小島，開啟布置功能，移動或更換一個擺設並儲存。' },
+  { id: 'island-b', kind: 'island', title: '整理一個喜歡的角落', icon: 'island', activity: 'island.updated', target: 1, description: '替小島的一個角落調整擺設，讓它更接近喜歡的模樣。', location: '回到小島的布置功能，調整一處擺設後儲存。' },
+  { id: 'island-c', kind: 'island', title: '讓小島有一點新意', icon: 'island', activity: 'island.updated', target: 1, description: '試著移動或更換一個擺設，留下今天的小變化。', location: '回到小島，使用布置功能調整一項擺設並儲存。' },
+  { id: 'outfit-a', kind: 'outfit', title: '今天想穿什麼呢', icon: 'shirt', activity: 'avatar.updated', target: 1, description: '為角色更換一件服飾或配件，儲存新的造型。', location: '前往角色外觀設定，更換一項服飾或配件後儲存。' },
+  { id: 'outfit-b', kind: 'outfit', title: '替角色換個新心情', icon: 'shirt', activity: 'avatar.updated', target: 1, description: '挑選一項喜歡的服飾或配件，搭配出今天的造型。', location: '前往角色外觀設定，調整搭配並儲存。' },
+  { id: 'outfit-c', kind: 'outfit', title: '試試不一樣的搭配', icon: 'shirt', activity: 'avatar.updated', target: 1, description: '更換角色的一項外觀，試一種不同的搭配。', location: '前往角色外觀設定，更換服飾或配件並儲存。' },
+  { id: 'game-a', kind: 'game', title: '玩一局，換換心情', icon: 'game', activity: 'minigame.completed', target: 1, description: '完成一局紓壓小遊戲，依照自己的步調遊玩。', location: '從小島進入紓壓小遊戲，選一款遊戲並完成一局。' },
+  { id: 'game-b', kind: 'game', title: '留一小段遊戲時間', icon: 'game', activity: 'minigame.completed', target: 1, description: '選一款想玩的紓壓小遊戲，輕鬆完成一局。', location: '前往紓壓小遊戲區，選擇喜歡的遊戲並完成一局。' },
+  { id: 'game-c', kind: 'game', title: '讓自己輕鬆一下', icon: 'game', activity: 'minigame.completed', target: 1, description: '暫時把待辦放在一旁，玩一局自己選擇的小遊戲。', location: '前往紓壓小遊戲區，依照遊戲提示完成一局。' }
+
+];
+
+const RAFFLE_ODDS = Object.freeze({
+  daily: Object.freeze({ common: 0.75, rare: 0.22, epic: 0.03 }),
+  achievement: Object.freeze({ common: 0.60, rare: 0.30, epic: 0.10 })
+});
+
+const RAFFLE_PRIZES = Object.freeze([
+  ...[
+    ['knit-beanie', '針織毛帽', '🧶'], ['sprout-clip', '嫩芽髮夾', '🌱'], ['straw-hat', '草編帽', '👒'],
+    ['beret', '柔軟貝雷帽', '🧢'], ['round-glasses', '圓框眼鏡', '👓'], ['sunglasses', '太陽眼鏡', '🕶️'],
+    ['star-cheek-patch', '星星臉貼', '⭐'], ['knit-scarf', '針織圍巾', '🧣']
+  ].map(([id, name, icon]) => ({ id, name, icon, tier: 'common' })),
+  ...[
+    ['flower-crown', '花朵冠圈', '🌼'], ['bandana', '印花頭巾', '🎀'], ['bowtie', '小領結', '👔'],
+    ['leaf-cape', '葉片披肩', '🍃'], ['warm-mug', '暖心茶杯', '☕'], ['teaching-notebook', '靈感手札', '📒'],
+    ['star-lantern', '星光提燈', '🏮']
+  ].map(([id, name, icon]) => ({ id, name, icon, tier: 'rare' })),
+  ...[
+    ['clover-bouquet', '幸運草花束', '🍀'], ['wooden-fish', '手作木魚', '🐟'], ['canvas-satchel', '帆布側背包', '🎒'],
+    ['leaf-backpack', '森林葉片背包', '🌿'], ['sunny-pinwheel', '晴日風車', '🌞']
+  ].map(([id, name, icon]) => ({ id, name, icon, tier: 'epic' }))
+]);
+
+const TASK_EVENTS = Object.freeze({
+  activity: 'teacher-tasks:activity',
+  complete: 'teacher-tasks:completed',
+  reward: 'teacher-tasks:reward-claimed',
+  close: 'teacher-tasks:closed',
+  open: 'teacher-tasks:open',
+  change: 'teacher-tasks:changed'
+});
+
+// Read-only compatibility catalog; never used for new daily assignments.
+const LEGACY_SCENARIO_TASKS = [
+  { id: 'scenario-a', kind: 'scenario', title: '情境任務：教室裡的小練習', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '讀一段教育現場的小情境，試著回應，並閱讀參考回饋。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' },
+  { id: 'scenario-b', kind: 'scenario', title: '情境任務：接住一個教學時刻', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '從一個校園互動時刻開始，想想可以怎麼處理。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' },
+  { id: 'scenario-c', kind: 'scenario', title: '情境任務：下一步怎麼回應', icon: 'conversation', activity: 'scenario.completed', target: 1, description: '練習一種處理方式，看看後續可以如何關心。', location: '點選這張每日任務卡，在中央視窗完成情境練習。' }
+];
+
+
+const STORAGE_KEY = 'teacher-tasks:journal:v1';
+const REWARDS = Object.freeze({ novice: 20, daily: 10 });
+const dayKeyAt = (timestamp = Date.now()) => new Date(timestamp + 2 * 3600000).toISOString().slice(0, 10);
+const nextResetAt = timestamp => Date.parse(dayKeyAt(timestamp) + 'T22:00:00.000Z');
+const iso = timestamp => new Date(timestamp).toISOString();
+const clone = value => JSON.parse(JSON.stringify(value));
+const CATALOG = [...DAILY_ONCE, ...DAILY_POOL, ...LEGACY_SCENARIO_TASKS];
+const ACTIVITY_TYPES = new Set([...CATALOG, ...NOVICE_TASKS].map(t => t.activity));
+
+class TaskEngine {
+  constructor({ state, now = () => Date.now(), random = Math.random, save = () => {}, onReward = () => {}, onComplete = () => {}, rewards = REWARDS } = {}) {
+    this.now = now;
+    this.random = random;
+    this.save = save;
+    this.onReward = onReward;
+    this.onComplete = onComplete;
+    this.rewards = { ...REWARDS, ...rewards };
+    this.state = this.restore(state);
+    this.syncCompletedDaily(false);
+    this.rollover();
+    this.persist();
+  }
+
+  restore(input) {
+    const fresh = { version: 1, dayKey: '', daily: [], novice: {}, seenEvents: [], recentKinds: [], recentVariants: [], points: 0, tickets: [], ticketGrants: [], prizeInventory: [], ticketDraws: [], sequence: 0, rewards: [], completedDaily: [], schoolLevel: null, scenarioHistoryVersion: 1, assignedScenarioIds: [], archivedScenarios: [] };
+    if (!input || input.version !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(input.dayKey || '')) return fresh;
+    try {
+      const s = clone(input);
+      s.archivedScenarios = Array.isArray(s.archivedScenarios) ? s.archivedScenarios.filter(t => t && typeof t.id === 'string').map(t => ({...t,scenario:restoreScenario(t.scenario)})).filter(t => t.scenario) : [];
+      s.schoolLevel = isSchoolLevel(s.schoolLevel) ? s.schoolLevel : null;
+      // Keep stable IDs even when a question is temporarily removed from the bank.
+      // Do not cap or reset this history at rollover, claim, or category change.
+      const assigned = new Set(Array.isArray(s.assignedScenarioIds) ? s.assignedScenarioIds.filter(id => typeof id === 'string' && id.length > 0 && id.length <= 200) : []);
+      // Older releases did not store past assignments. Retire their original five
+      // questions conservatively, while preserving any currently active exercise.
+      if (s.scenarioHistoryVersion !== 1) LEGACY_SCENARIO_IDS.forEach(id => assigned.add(id));
+      s.scenarioHistoryVersion = 1;
+      if (!Array.isArray(s.daily) || s.daily.length !== 3 || !s.daily.every(t => CATALOG.some(c => c.id === t.catalogId) && typeof t.id === 'string' && Number.isFinite(t.current) && Number.isFinite(t.target) && t.target > 0 && Number.isFinite(t.assignedAt))) return fresh;
+      if (new Set(s.daily.map(t => t.id)).size !== 3) return fresh;
+      s.daily.forEach(t => {
+        t.current = Math.max(0, Math.min(t.current, t.target));
+        t.entities = Array.isArray(t.entities) ? t.entities.slice(-20) : [];
+        t.claimedAt = Number.isFinite(t.claimedAt) ? t.claimedAt : null;
+        if (Number.isFinite(t.claimedAt)) { t.current = t.target; if (!Number.isFinite(t.completedAt)) t.completedAt = t.claimedAt; }
+        t.legacyClaim = t.legacyClaim === true && Number.isFinite(t.claimedAt);
+        if (this.template(t).kind === 'scenario') {
+          t.scenario = restoreScenario(t.scenario);
+          if (t.scenario) assigned.add(t.scenario.questionId);
+          if (!scenarioComplete(t.scenario) && !Number.isFinite(t.claimedAt)) { t.current = 0; t.completedAt = null; }
+        }
+      });
+      const activeKinds = s.daily.filter(t => !Number.isFinite(t.claimedAt)).map(t => this.template(t).kind);
+      if (new Set(activeKinds).size !== activeKinds.length) return fresh;
+      s.novice = s.novice && typeof s.novice === 'object' ? s.novice : {};
+      for (const key of Object.keys(s.novice)) {
+        const item = s.novice[key];
+        if (!NOVICE_TASKS.some(t => t.id === key) || !item || !Number.isFinite(item.completedAt)) delete s.novice[key];
+        else if (!Number.isFinite(item.claimedAt)) delete item.claimedAt;
+      }
+      s.seenEvents = Array.isArray(s.seenEvents) ? s.seenEvents.filter(x => typeof x === 'string').slice(-1000) : [];
+      s.recentKinds = Array.isArray(s.recentKinds) ? s.recentKinds.slice(-2) : [];
+      s.recentVariants = Array.isArray(s.recentVariants) ? s.recentVariants.slice(-12) : [];
+      s.rewards = Array.isArray(s.rewards) ? s.rewards.slice(-200) : [];
+      s.tickets = Array.isArray(s.tickets) ? s.tickets.filter(t => t && typeof t.id === 'string' && ['daily','achievement'].includes(t.source) && Number.isFinite(Date.parse(t.issuedAt))).slice(-500) : [];
+      s.ticketGrants = Array.isArray(s.ticketGrants) ? s.ticketGrants.filter(t => t && typeof t.id === 'string' && ['daily','achievement'].includes(t.source) && Number.isFinite(Date.parse(t.issuedAt))).slice(-500) : [];
+      s.prizeInventory = Array.isArray(s.prizeInventory) ? s.prizeInventory.filter(p => p && RAFFLE_PRIZES.some(item => item.id === p.itemId) && typeof p.id === 'string').slice(-500) : [];
+      s.ticketDraws = Array.isArray(s.ticketDraws) ? s.ticketDraws.filter(d => d && typeof d.id === 'string' && ['daily','achievement'].includes(d.source) && RAFFLE_PRIZES.some(item => item.id === d.itemId)).slice(-500) : [];
+      s.completedDaily = Array.isArray(s.completedDaily) ? s.completedDaily.filter(r => r?.scope === 'daily' && typeof r.taskId === 'string' && Number.isFinite(Date.parse(r.completedAt))) : [];
+      for (const item of [...s.rewards, ...s.completedDaily]) if (item.kind === 'scenario' && typeof item.questionId === 'string' && item.questionId.length <= 200) assigned.add(item.questionId);
+      s.archivedScenarios.forEach(t=>assigned.add(t.scenario.questionId));
+      s.assignedScenarioIds = [...assigned];
+      s.points = Number.isFinite(s.points) && s.points >= 0 ? s.points : 0;
+      s.sequence = Number.isInteger(s.sequence) && s.sequence >= 0 ? s.sequence : 0;
+      return s;
+    } catch { return fresh; }
+  }
+
+  template(instance) { return CATALOG.find(t => t.id === instance.catalogId); }
+  snapshot() { return clone(this.state); }
+  allNoviceClaimed() { return NOVICE_TASKS.every(t => Number.isFinite(this.state.novice[t.id]?.claimedAt)); }
+  persist() { this.save(this.snapshot()); }
+
+  syncCompletedDaily(notify = true) {
+    const existing = new Set(this.state.completedDaily.map(r => r.taskId));
+    const candidates = [
+      ...this.state.rewards.filter(r => r.scope === 'daily'),
+      ...this.state.daily.filter(t => t.current >= t.target && Number.isFinite(t.completedAt)).map(t => ({ scope: 'daily', taskId: t.id, kind: this.template(t).kind, completedAt: iso(t.completedAt) }))
+    ];
+    for (const item of candidates) {
+      if (existing.has(item.taskId)) continue;
+      const completion = { id: `daily:${item.taskId}`, taskId: item.taskId, scope: 'daily', kind: item.kind, completedAt: item.completedAt };
+      const questionId = item.questionId || this.state.daily.find(task => task.id === item.taskId)?.scenario?.questionId;
+      if (item.kind === 'scenario' && questionId) completion.questionId = questionId;
+      existing.add(item.taskId);
+      this.state.completedDaily.push(completion);
+      if (notify) { try { this.onComplete(clone(completion)); } catch { /* Host callbacks cannot undo a completion. */ } }
+    }
+  }
+
+  instance(template, now = this.now()) {
+    this.state.sequence += 1;
+    const instance = { id: `${this.state.dayKey}:${this.state.sequence}`, catalogId: template.id, current: 0, target: template.target, assignedAt: now, completedAt: null, claimedAt: null, entities: [] };
+    return instance;
+  }
+
+  archiveLegacyScenarios() {
+    let changed=false;
+    for(const task of this.state.daily) {
+      if(this.template(task).kind!=='scenario' || !task.scenario || this.state.archivedScenarios.some(t=>t.id===task.id)) continue;
+      this.state.archivedScenarios.push(clone(task)); changed=true;
+    }
+    return changed;
+  }
+
+  migrateSeparatedScenarios() {
+    let changed=false;
+    this.state.daily=this.state.daily.map(task=>{
+      if(this.template(task).kind!=='scenario') return task;
+      changed=true;
+      if(task.current>=task.target) {
+        if(!Number.isFinite(task.claimedAt)) {
+          this.award('daily',task.id,'scenario',true,task.completedAt ?? this.now());
+          task.claimedAt=this.now();
+        }
+        // Keep an earned slot occupied instead of granting a fourth task today.
+        return {...task,catalogId:DAILY_POOL[0].id,legacyClaim:true};
+      }
+      return this.instance(this.chooseRepeat(this.state.daily));
+    });
+    return changed;
+  }
+
+  migrateFixedDaily() {
+    if (this.state.dailyPolicy === 'fixed-three') return;
+    const todayRewards = () => this.state.rewards.filter(r => r.scope === 'daily' && r.dayKey === this.state.dayKey && typeof r.taskId === 'string' && Number.isFinite(Date.parse(r.claimedAt)) && CATALOG.some(t => t.kind === r.kind));
+    if (todayRewards().length) {
+      // Older versions replaced claimed cards. Preserve already-earned rewards,
+      // reconstruct their occupied slots, and never grant three extra tasks today.
+      for (const task of this.state.daily) {
+        if (task.current >= task.target && !Number.isFinite(task.claimedAt)) this.award('daily', task.id, this.template(task).kind, true, task.completedAt || this.now());
+      }
+      const rewards = [...new Map(todayRewards().map(r => [r.taskId, r])).values()].slice(0, 3);
+      const claimed = rewards.map(reward => {
+        const original = this.state.daily.find(t => t.id === reward.taskId);
+        const template = CATALOG.find(t => t.kind === reward.kind);
+        const completedAt = Number.isFinite(Date.parse(reward.completedAt)) ? Date.parse(reward.completedAt) : Date.parse(reward.claimedAt);
+        return original
+          ? { ...original, current: original.target, completedAt, claimedAt: Date.parse(reward.claimedAt) }
+          : { id: reward.taskId, catalogId: template.id, current: 1, target: 1, assignedAt: completedAt, completedAt, claimedAt: Date.parse(reward.claimedAt), entities: [], legacyClaim: true };
+      });
+      const pending = this.state.daily.filter(t => t.current < t.target && !claimed.some(c => c.id === t.id)).slice(0, 3 - claimed.length);
+      this.state.daily = [...claimed, ...pending];
+      while (this.state.daily.length < 3) this.state.daily.push(this.instance(this.chooseRepeat(this.state.daily)));
+    }
+    this.state.dailyPolicy = 'fixed-three';
+    this.persist();
+  }
+
+  chooseRepeat(active = [], excluded = '') {
+    const kinds = new Set(active.map(t => this.template(t)?.kind));
+    const eligible = DAILY_POOL;
+    let candidates = eligible.filter(t => !kinds.has(t.kind) && t.kind !== excluded && !this.state.recentKinds.includes(t.kind));
+    if (!candidates.length) candidates = eligible.filter(t => !kinds.has(t.kind) && t.kind !== excluded);
+    const fresh = candidates.filter(t => !this.state.recentVariants.includes(t.id));
+    if (fresh.length) candidates = fresh;
+    const index = Math.max(0, Math.min(candidates.length - 1, Math.floor(this.random() * candidates.length)));
+    return candidates[index];
+  }
+
+  rollover() {
+    const now = this.now(), key = dayKeyAt(now);
+    const archived=this.archiveLegacyScenarios();
+    this.syncCompletedDaily();
+    if (key === this.state.dayKey) {
+      this.migrateFixedDaily();
+      const migrated=this.migrateSeparatedScenarios();
+      if(archived || migrated)this.persist();
+      return migrated;
+    }
+    // A completed task never loses its reward just because the teacher left the page.
+    for (const task of this.state.daily) if (task.current >= task.target && !Number.isFinite(task.claimedAt)) this.award('daily', task.id, this.template(task).kind, true, task.completedAt || now);
+    this.state.dayKey = key;
+    this.state.dailyPolicy = 'fixed-three';
+    this.state.daily = DAILY_ONCE.map(t => this.instance(t, now));
+    this.state.daily.push(this.instance(this.chooseRepeat(this.state.daily), now));
+    this.persist();
+    return true;
+  }
+
+  recordActivity(event) {
+    this.rollover();
+    if (!event || typeof event.id !== 'string' || !event.id.trim() || event.id.length > 200 || !ACTIVITY_TYPES.has(event.type)) return { accepted: false, reason: 'invalid-event' };
+    if (this.state.seenEvents.includes(event.id)) return { accepted: false, reason: 'duplicate-event' };
+    const at = event.occurredAt == null ? this.now() : Date.parse(event.occurredAt);
+    if (!Number.isFinite(at) || at > this.now() + 60000) return { accepted: false, reason: 'invalid-time' };
+    this.state.seenEvents.push(event.id);
+    this.state.seenEvents = this.state.seenEvents.slice(-1000);
+    let changed = false;
+    const novice = NOVICE_TASKS.find(t => t.activity === event.type);
+    if (novice && !this.state.novice[novice.id]) {
+      this.state.novice[novice.id] = { completedAt: at };
+      changed = true;
+    }
+    for (const task of this.state.daily) {
+      const template = this.template(task);
+      if (template.kind === 'scenario' && (!scenarioComplete(task.scenario) || event.entityId !== task.id)) continue;
+      if (template.activity !== event.type || task.current >= task.target || at < task.assignedAt || dayKeyAt(at) !== this.state.dayKey) continue;
+      const entityId = typeof event.entityId === 'string' && event.entityId ? event.entityId.slice(0, 200) : event.id;
+      if (task.entities.includes(entityId)) continue;
+      task.entities.push(entityId);
+      task.current = Math.min(task.target, task.current + 1);
+      if (task.current >= task.target) task.completedAt = at;
+      changed = true;
+    }
+    this.syncCompletedDaily();
+    this.persist();
+    return { accepted: true, changed };
+  }
+
+  award(scope, taskId, kind, automatic = false, completedAt = this.now()) {
+    const rewardId = `${scope}:${taskId}`;
+    if (this.state.rewards.some(r => r.id === rewardId)) return null;
+    const amount = scope === 'daily' ? 1 : this.rewards[scope];
+    const reward = { id: rewardId, taskId, scope, kind, amount, currency: scope === 'daily' ? 'raffle-ticket' : 'growth', automatic, completedAt: iso(completedAt), claimedAt: iso(this.now()), dayKey: this.state.dayKey };
+    const questionId = this.state.daily.find(task => task.id === taskId)?.scenario?.questionId;
+    if (scope === 'daily' && kind === 'scenario' && questionId) reward.questionId = questionId;
+    if (scope === 'daily') {
+      const ticket = { id: `ticket:daily:${taskId}`, source: 'daily', issuedAt: reward.claimedAt, sourceId: taskId };
+      if (!this.state.ticketGrants.some(t => t.id === ticket.id)) {
+        this.state.tickets.push(ticket);
+        this.state.ticketGrants.push(ticket);
+      }
+      reward.ticketId = ticket.id;
+    } else this.state.points += amount;
+    this.state.rewards.push(reward);
+    this.state.rewards = this.state.rewards.slice(-200);
+    try { this.onReward(clone(reward)); } catch { /* A host listener cannot undo a committed reward. */ }
+    return reward;
+  }
+
+  grantTicket(source, sourceId) {
+    if (!['daily','achievement'].includes(source) || typeof sourceId !== 'string' || !sourceId.trim() || sourceId.length > 200) return null;
+    const id = `ticket:${source}:${sourceId}`;
+    if (this.state.ticketGrants.some(ticket => ticket.id === id)) return null;
+    const ticket = { id, source, sourceId, issuedAt: iso(this.now()) };
+    this.state.tickets.push(ticket);
+    this.state.ticketGrants.push(ticket);
+    this.state.ticketGrants = this.state.ticketGrants.slice(-500);
+    this.persist();
+    return clone(ticket);
+  }
+
+  drawTicket(source = 'daily') {
+    if (!['daily','achievement'].includes(source)) return null;
+    const index = this.state.tickets.findIndex(ticket => ticket.source === source);
+    if (index < 0) return null;
+    const odds = RAFFLE_ODDS[source];
+    const roll = Math.max(0, Math.min(0.999999999999, this.random()));
+    const tier = roll < odds.common ? 'common' : roll < odds.common + odds.rare ? 'rare' : 'epic';
+    const prizes = RAFFLE_PRIZES.filter(item => item.tier === tier);
+    const prize = prizes[Math.max(0, Math.min(prizes.length - 1, Math.floor(this.random() * prizes.length)))];
+    const [ticket] = this.state.tickets.splice(index, 1);
+    const drawnAt = iso(this.now());
+    const record = { id: `draw:${ticket.id}`, source, ticketId: ticket.id, itemId: prize.id, tier, drawnAt };
+    this.state.ticketDraws.push(record);
+    this.state.ticketDraws = this.state.ticketDraws.slice(-500);
+    this.state.prizeInventory.push({ id: `prize:${ticket.id}`, itemId: prize.id, tier, source, drawnAt });
+    this.state.prizeInventory = this.state.prizeInventory.slice(-500);
+    this.persist();
+    return { ...clone(record), item: clone(prize) };
+  }
+
+  claimNovice(id) {
+    this.rollover();
+    const item = this.state.novice[id];
+    if (!NOVICE_TASKS.some(t => t.id === id) || !item || Number.isFinite(item.claimedAt)) return null;
+    item.claimedAt = this.now();
+    const reward = this.award('novice', id, id, false, item.completedAt);
+    this.persist();
+    return reward;
+  }
+
+  claimDaily(id) {
+    this.rollover();
+    const index = this.state.daily.findIndex(t => t.id === id);
+    if (index < 0 || this.state.daily[index].current < this.state.daily[index].target || Number.isFinite(this.state.daily[index].claimedAt)) return null;
+    const item = this.state.daily[index], template = this.template(item);
+    const reward = this.award('daily', item.id, template.kind, false, item.completedAt);
+    if (!reward) return null;
+    item.claimedAt = this.now();
+    this.state.recentKinds = [...this.state.recentKinds, template.kind].slice(-2);
+    this.state.recentVariants = [...this.state.recentVariants, template.id].slice(-12);
+    this.persist();
+    return reward;
+  }
+}
+
+// Issue a badge ticket into the shared task ledger even if the task page is not mounted.
+function grantTicketToStorage(source, sourceId, options = {}) {
+  if (!['daily','achievement'].includes(source) || typeof sourceId !== 'string' || !sourceId.trim() || sourceId.length > 200) return null;
+  try {
+    const storage = options.storage || globalThis.localStorage;
+    if (!storage) return null;
+    const saved = JSON.parse(storage.getItem(STORAGE_KEY) || 'null');
+    const engine = new TaskEngine({
+      state: saved,
+      now: options.now || (() => Date.now()),
+      save: state => storage.setItem(STORAGE_KEY, JSON.stringify(state))
+    });
+    return engine.grantTicket(source, sourceId);
+  } catch {
+    return null;
+  }
+}
+
+function makeDemoState(view, timestamp = Date.now()) {
+  const engine = new TaskEngine({ now: () => timestamp, random: () => 0 });
+  const s = engine.state;
+  s.novice = {
+    arrival: { completedAt: timestamp - 86400000, claimedAt: timestamp - 86400000 + 3000 },
+    weather: { completedAt: timestamp - 60000 },
+    intention: { completedAt: timestamp - 3600000, claimedAt: timestamp - 3500000 },
+    scenario: { completedAt: timestamp - 30000 }
+  };
+  s.daily[0].current = 1; s.daily[0].completedAt = timestamp - 30000;
+  s.daily[1].current = 1; s.daily[1].completedAt = timestamp - 10000;
+  if (view === 'album') NOVICE_TASKS.forEach((task, i) => { s.novice[task.id] = { completedAt: timestamp - (6 - i) * 3600000, claimedAt: timestamp - (6 - i) * 3600000 + 1000 }; });
+  return engine.snapshot();
+}
+
+
+
+
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formatDate = timestamp => new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(timestamp)).replaceAll('/', '.');
+let moduleSequence = 0;
+const ICONS = {
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  conversation: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 2V11.5A8.5 8.5 0 0 1 9.5 3h3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M6 9h10M6 13h7"/>',
+  weather: '<path d="M16 3v2m5 3-1.5 1M8 4l1 2M3 9l2 1"/><path d="M13 12a4 4 0 1 1 6 3"/><path d="M8 20a4 4 0 1 1 1-7 5 5 0 0 1 9 3 3 3 0 0 1-1 4Z"/>',
+  sparkles: '<path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/><path d="M21 2v4m-2-2h4M3 19v3m-1.5-1.5h3"/>',
+  bulb: '<path d="M9 18h6m-5 3h4M8.5 14.5a6 6 0 1 1 7 0c-.8.7-1.5 1.5-1.5 3.5h-4c0-2-.7-2.8-1.5-3.5Z"/>',
+  book: '<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1m0-15c3-2 6-2 9-1v15c-3-1-6-1-9 1Zm-6 3h3m-3 4h3m6-4h3m-3 4h3"/>',
+  leaf: '<path d="M20 3C9 2 3 7 5 14s14 8 15-11Z"/><path d="M4 21c2-5 5-8 11-12"/>',
+  pencil: '<path d="m15 4 5 5M4 20l4-1L21 6a2.1 2.1 0 0 0-3-3L5 16Zm0 0h10m-7-3 2 2"/>',
+  island: '<path d="M3 20c4-3 14-3 18 0M12 18V8m0 0C7 7 6 4 6 4s5-1 6 4Zm0 0c0-4 5-5 5-5s1 4-5 5Zm0 0c4-1 7 1 7 1s-3 3-7-1"/>',
+  shirt: '<path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c-1 3-7 3-8 0Z"/>',
+  game: '<path d="M7 7h10c3 0 5 11 2 12-2 1-4-3-4-3H9s-2 4-4 3C2 18 4 7 7 7Z"/><path d="M8 10v5m-2.5-2.5h5m5-1h.01m2 2h.01"/>'
+};
+function icon(name) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.sparkles}</svg>`;
+}
+function plant(stage, index = 0) {
+  const tall = stage !== 'seedling';
+  const head = stage === 'flower'
+    ? `<g class="ttm-flower-head">${[0,72,144,216,288].map(angle => `<ellipse class="ttm-petal" cx="64" cy="23" rx="12" ry="18" transform="rotate(${angle} 64 40)"/>`).join('')}<circle class="ttm-flower-center" cx="64" cy="40" r="9"/></g>`
+    : stage === 'bud'
+      ? '<path class="ttm-bud-head" d="M64 33C43 43 49 65 63 68c18-1 21-25 1-35Z"/><path class="ttm-leaf" d="M52 61q12 9 24-1-1 17-13 12-8 0-11-11Z"/>'
+      : '';
+  return `<span class="ttm-plant ${index % 2 ? 'is-golden' : ''}" aria-hidden="true"><svg viewBox="0 0 128 136" fill="none"><ellipse class="ttm-earth" cx="64" cy="123" rx="48" ry="9"/><path class="ttm-stem" d="M63 123q-3-21 1-${tall ? '66' : '35'}"/><path class="ttm-leaf" d="M63 103C40 106 34 88 35 85c19-3 27 5 28 18Z"/><path class="ttm-leaf" d="M64 92C84 94 92 76 91 74 72 73 65 80 64 92Z"/>${head}</svg></span>`;
+}
+
+class TeacherTaskJournal {
+  constructor(root, options) {
+    this.root = root;
+    this.options = options;
+    this.prefix = `teacher-tasks-${++moduleSequence}`;
+    this.activeTab = 'newbie';
+    this.viewOriginalRoute = false;
+    this.destroyed = false;
+    this.dialogTask = null;
+    this.timers = new Set();
+    this.eventListeners = [];
+    this.storageKey = options.storageKey || STORAGE_KEY;
+    this.root.classList.add('ttm-root');
+    this.storage = null;
+    let saved;
+    if (!options.demo) {
+      try { this.storage = options.storage || window.localStorage; saved = JSON.parse(this.storage.getItem(this.storageKey) || 'null'); }
+      catch { saved = null; }
+    }
+    this.engine = new TaskEngine({
+      state: options.demo ? makeDemoState(options.previewView) : saved,
+      rewards: options.rewards || REWARDS,
+      save: state => { if (this.storage && !options.demo) { try { this.storage.setItem(this.storageKey, JSON.stringify(state)); } catch { this.storage = null; } } },
+      onReward: reward => queueMicrotask(() => { if (!this.destroyed) this.emit(TASK_EVENTS.reward, reward); }),
+      onComplete: completion => queueMicrotask(() => { if (!this.destroyed) this.emit(TASK_EVENTS.complete, completion); })
+    });
+    this.renderChrome();
+    this.activeTab = options.demo && options.previewView === 'album' ? 'newbie' : options.demo && options.previewView === 'daily' ? 'daily' : this.engine.allNoviceClaimed() ? 'daily' : 'newbie';
+    this.render();
+    this.bindEvents();
+    this.scheduleReset();
+  }
+
+  query(selector) { return this.root.querySelector(selector); }
+  emit(name, detail) { this.root.dispatchEvent(new CustomEvent(name, { detail: { module: 'teacher-tasks', demo: this.options.demo === true, ...detail }, bubbles: true, composed: true })); }
+  later(fn, delay) {
+    const timer = setTimeout(() => { this.timers.delete(timer); if (!this.destroyed) fn(); }, delay);
+    this.timers.add(timer); return timer;
+  }
+  listen(target, event, callback) { target.addEventListener(event, callback); this.eventListeners.push(() => target.removeEventListener(event, callback)); }
+
+  renderChrome() {
+    const p = this.prefix;
+    this.root.innerHTML = `<section class="ttm-shell" aria-label="任務手帳">
+      <header class="ttm-header"><div><p class="ttm-brand">師在不容易</p><h1 class="ttm-title">成長手帳</h1></div><div class="ttm-header-actions"><span class="ttm-ticket-count" aria-live="polite">🎟 抽獎券 <b data-ticket-count>0</b></span><button class="ttm-close" type="button" data-action="close" aria-label="關閉任務頁，返回小島">${icon('close')}</button></div></header>
+      <nav class="ttm-tabs" role="tablist" aria-label="任務分頁"><button class="ttm-tab" id="${p}-tab-newbie" type="button" role="tab" data-tab="newbie" aria-controls="${p}-newbie" aria-selected="true">新手任務</button><button class="ttm-tab" id="${p}-tab-daily" type="button" role="tab" data-tab="daily" aria-controls="${p}-daily" aria-selected="false">每日任務</button><button class="ttm-tab" id="${p}-tab-raffle" type="button" role="tab" data-tab="raffle" aria-controls="${p}-raffle" aria-selected="false">獎品抽選</button></nav>
+      <main class="ttm-ground"><section id="${p}-newbie" role="tabpanel" aria-labelledby="${p}-tab-newbie" class="ttm-newbie-panel"></section><section id="${p}-daily" role="tabpanel" aria-labelledby="${p}-tab-daily" class="ttm-daily-panel" hidden></section><section id="${p}-raffle" role="tabpanel" aria-labelledby="${p}-tab-raffle" class="ttm-raffle-panel" hidden></section><div class="ttm-grass-edge" aria-hidden="true"><span>〃</span><span>·</span><span>〃</span><span>·</span><span>〃</span></div></main>
+      <div class="ttm-floats" aria-hidden="true"></div><p class="ttm-toast" role="status" hidden></p><p class="ttm-sr" role="status" aria-live="polite"></p>
+      <dialog class="ttm-dialog" aria-labelledby="${p}-dialog-title"><div class="ttm-paper"><span class="ttm-paper-holes" aria-hidden="true"></span><p class="ttm-eyebrow ttm-dialog-kind"></p><h2 class="ttm-dialog-title" id="${p}-dialog-title"></h2><section class="ttm-detail-section"><h3>任務內容</h3><p class="ttm-description"></p></section><section class="ttm-detail-section"><h3>從哪裡進行</h3><p class="ttm-location"></p></section><div class="ttm-detail-footer"><span class="ttm-dialog-progress"></span><span class="ttm-dialog-reward"></span></div></div></dialog>
+    </section>`;
+  }
+
+  render(newBloomId = null) {
+    this.renderNewbie(newBloomId);
+    this.renderDaily();
+    this.renderRaffle();
+    this.updateTabState();
+    this.refreshDialog();
+  }
+
+  renderNewbie(newBloomId = null) {
+    const panel = this.query('.ttm-newbie-panel');
+    if (this.engine.allNoviceClaimed() && !this.viewOriginalRoute) {
+      const ordered = [...NOVICE_TASKS].sort((a,b) => this.engine.state.novice[a.id].completedAt - this.engine.state.novice[b.id].completedAt);
+      panel.innerHTML = `<div class="ttm-album-head"><div><p class="ttm-eyebrow">每一步，都值得留下</p><h2 class="ttm-heading">我的成長紀念冊</h2></div><button type="button" class="ttm-route-link" data-action="original-route">查看原本路線</button></div><div class="ttm-timeline" aria-label="依實際完成順序排列的任務紀念">${ordered.map((task,i) => `<article class="ttm-memory">${plant('flower',i)}<div><h3 class="ttm-memory-title">${escapeHTML(task.title)}</h3><div class="ttm-memory-meta"><span class="ttm-memory-seal">完成</span><time datetime="${new Date(this.engine.state.novice[task.id].completedAt).toISOString()}">${formatDate(this.engine.state.novice[task.id].completedAt)}</time></div></div></article>`).join('')}</div>`;
+      return;
+    }
+    panel.innerHTML = `<div class="ttm-section-head"><div><p class="ttm-eyebrow">照自己的步調，慢慢往前</p><h2 class="ttm-heading">讓第一朵花，從這裡開始</h2></div>${this.engine.allNoviceClaimed() ? '<button type="button" class="ttm-route-link" data-action="album">回到紀念冊</button>' : ''}</div><div class="ttm-garden"><svg class="ttm-trail" viewBox="0 0 800 620" preserveAspectRatio="none" aria-hidden="true"><path class="ttm-trail-main" d="M190 90C310 105 490 90 610 90C755 90 755 300 610 300C470 300 330 300 190 300C45 300 45 510 190 510C330 510 470 510 610 510"/><path class="ttm-trail-dots" d="M190 90C310 105 490 90 610 90C755 90 755 300 610 300C470 300 330 300 190 300C45 300 45 510 190 510C330 510 470 510 610 510"/></svg><div class="ttm-nodes">${NOVICE_TASKS.map((task,i) => {
+      const state = this.engine.state.novice[task.id];
+      const claimed = Number.isFinite(state?.claimedAt);
+      const ready = !!state && !claimed;
+      const stage = claimed ? 'flower' : ready ? 'bud' : 'seedling';
+      return `<div class="ttm-node${newBloomId === task.id ? ' ttm-new-bloom' : ''}"><button class="ttm-node-open" type="button" data-open-novice="${task.id}" aria-label="${escapeHTML(task.title)}，${claimed ? '已完成並領獎' : ready ? '已達成，可領獎' : '尚未完成'}，查看詳情">${plant(stage,i)}<span class="ttm-node-name">${escapeHTML(task.title)}</span></button>${ready ? `<button class="ttm-node-claim" type="button" data-claim-novice="${task.id}" aria-label="領取${escapeHTML(task.title)}的獎勵">領取獎勵</button>` : ''}${claimed ? `<span class="ttm-node-stamp" aria-hidden="true">完成</span><time class="ttm-node-date" datetime="${new Date(state.completedAt).toISOString()}">${formatDate(state.completedAt)}</time>` : ''}</div>`;
+    }).join('')}</div><span class="ttm-stone ttm-stone-one"></span><span class="ttm-stone ttm-stone-two"></span></div>`;
+  }
+
+  dailyMarkup(instance) {
+    const task = this.engine.template(instance), claimed = Number.isFinite(instance.claimedAt), ready = instance.current >= instance.target && !claimed;
+    const title = instance.legacyClaim ? '今日已完成的任務' : task.title;
+    return `<article class="ttm-task${claimed ? ' is-claimed' : ''}" data-instance="${instance.id}"><button class="ttm-icon-frame${ready ? ' is-ready' : ''}${claimed ? ' is-claimed' : ''}" type="button" data-daily-icon="${instance.id}" aria-label="${ready ? '領取獎勵：' : claimed ? '已領取獎勵，查看任務：' : '查看任務：'}${escapeHTML(title)}">${icon(task.icon)}${claimed ? '<span class="ttm-claimed-check" aria-hidden="true">✓</span>' : ''}</button><button class="ttm-task-open" type="button" data-open-daily="${instance.id}" aria-label="查看${escapeHTML(title)}的詳情"><span class="ttm-task-title">${escapeHTML(title)}</span><span class="ttm-task-state"><span class="ttm-task-progress">${instance.current}／${instance.target}</span>${claimed ? '<span class="ttm-claimed-label">已領取</span>' : ''}</span></button></article>`;
+  }
+  renderDaily() {
+    const allClaimed=this.engine.state.daily.every(t=>Number.isFinite(t.claimedAt));
+    this.query('.ttm-daily-panel').innerHTML=`<div class="ttm-section-head"><div><p class="ttm-eyebrow">一點點，就很好</p><h2 class="ttm-heading">今天，做一件小事</h2></div><p class="ttm-refresh-time">每日 3 項・06:00 更新</p></div><div class="ttm-list" aria-label="今天固定的三個每日任務">${this.engine.state.daily.map(t=>this.dailyMarkup(t)).join('')}</div>${allClaimed?'<p class="ttm-daily-finished" role="status">今天的三個任務都完成了，明天早上 6 點再來看看。</p>':''}`;
+  }
+
+  renderRaffle() {
+    const count = source => this.engine.state.tickets.filter(ticket => ticket.source === source).length;
+    const recent = [...this.engine.state.prizeInventory].reverse().slice(0, 8).map(item => {
+      const prize = RAFFLE_PRIZES.find(row => row.id === item.itemId);
+      if (!prize) return '';
+      return `<article class="ttm-prize-item ttm-tier-${item.tier}"><span class="ttm-prize-icon">${prize.icon}</span><span>${escapeHTML(prize.name)}</span><small>${item.tier === 'common' ? '小島日常小物' : item.tier === 'rare' ? '精緻收藏品' : '稀有主題物'}</small></article>`;
+    }).join('');
+    const oddsMarkup = source => {
+      const odds = RAFFLE_ODDS[source];
+      return `<div class="ttm-odds-row"><span>小島日常小物 <small>8 款</small></span><b>${Math.round(odds.common * 100)}%</b></div><div class="ttm-odds-row"><span>精緻收藏品 <small>7 款</small></span><b>${Math.round(odds.rare * 100)}%</b></div><div class="ttm-odds-row"><span>稀有主題物 <small>5 款</small></span><b>${Math.round(odds.epic * 100)}%</b></div>`;
+    };
+    this.query('.ttm-raffle-panel').innerHTML = `<div class="ttm-section-head"><div><p class="ttm-eyebrow">一張券，抽一份小島禮物</p><h2 class="ttm-heading">獎品抽選</h2><p class="ttm-page-description">先抽獎品級別，再從該級物品中等機率抽出一款。</p></div></div><div class="ttm-raffle-grid"><article class="ttm-raffle-card"><div class="ttm-raffle-card-head"><span class="ttm-raffle-stamp">每日</span><h3>每日任務抽獎券</h3></div><p class="ttm-ticket-balance">目前有 <strong>${count('daily')}</strong> 張</p><div class="ttm-odds-list">${oddsMarkup('daily')}</div><button class="ttm-draw-button" type="button" data-draw-source="daily" ${count('daily') ? '' : 'disabled'}>抽一張每日券</button></article><article class="ttm-raffle-card"><div class="ttm-raffle-card-head"><span class="ttm-raffle-stamp ttm-stamp-achievement">徽章</span><h3>成就徽章抽獎券</h3></div><p class="ttm-ticket-balance">目前有 <strong>${count('achievement')}</strong> 張</p><div class="ttm-odds-list">${oddsMarkup('achievement')}</div><button class="ttm-draw-button" type="button" data-draw-source="achievement" ${count('achievement') ? '' : 'disabled'}>抽一張徽章券</button></article></div><section class="ttm-prize-shelf"><div class="ttm-prize-shelf-head"><div><p class="ttm-eyebrow">抽中的禮物會收進這裡</p><h3>我的獎品</h3></div><span>${this.engine.state.prizeInventory.length} 件</span></div>${recent ? `<div class="ttm-prize-inventory">${recent}</div>` : '<p class="ttm-prize-empty">完成任務或成就解鎖抽獎券，來抽一份小島禮物吧。</p>'}</section>`;
+  }
+
+  updateTabState() {
+    this.root.querySelectorAll('[data-tab]').forEach(button => {
+      const selected = button.dataset.tab === this.activeTab;
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+    this.query('.ttm-newbie-panel').hidden = this.activeTab !== 'newbie';
+    this.query('.ttm-daily-panel').hidden = this.activeTab !== 'daily';
+    this.query('.ttm-raffle-panel').hidden = this.activeTab !== 'raffle';
+    this.query('[data-ticket-count]').textContent = this.engine.state.tickets.length;
+  }
+  selectTab(tab, focus = false) {
+    if (!['newbie','daily','raffle'].includes(tab)) return;
+    this.closeDetails();
+    this.activeTab = tab;
+    this.query('.ttm-floats').replaceChildren();
+    this.updateTabState();
+    if (focus) this.query(`[data-tab="${tab}"]`).focus();
+  }
+
+  bindEvents() {
+    this.listen(this.root, 'click', event => {
+      const target = event.target.closest('button');
+      if (!target || !this.root.contains(target)) return;
+      if (target.dataset.tab) this.selectTab(target.dataset.tab);
+      else if (target.dataset.drawSource) this.drawTicket(target.dataset.drawSource);
+      else if (target.dataset.openNovice) this.openDetails('novice', target.dataset.openNovice);
+      else if (target.dataset.claimNovice) this.claimNovice(target.dataset.claimNovice, target);
+      else if (target.dataset.openDaily) this.openDetails('daily', target.dataset.openDaily);
+      else if (target.dataset.dailyIcon) {
+        const task = this.engine.state.daily.find(t => t.id === target.dataset.dailyIcon);
+        if (!task) return;
+        if (task.current >= task.target && !Number.isFinite(task.claimedAt)) this.claimDaily(task.id, target);
+        else this.openDetails('daily', task.id);
+      } else if (target.dataset.action === 'close') this.close();
+      else if (target.dataset.action === 'original-route') { this.viewOriginalRoute = true; this.renderNewbie(); }
+      else if (target.dataset.action === 'album') { this.viewOriginalRoute = false; this.renderNewbie(); }
+    });
+    this.listen(this.query('.ttm-tabs'), 'keydown', event => {
+      if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) {
+        event.preventDefault();
+        const tabs = ['newbie','daily','raffle'];
+        const current = tabs.indexOf(this.activeTab);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        this.selectTab(tabs[next], true);
+      }
+    });
+    const dialog = this.query('.ttm-dialog');
+    this.listen(dialog, 'click', event => {
+      const r = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) this.closeDetails();
+    });
+    this.listen(dialog, 'cancel', event => { event.preventDefault(); this.closeDetails(); });
+    this.listen(window, TASK_EVENTS.activity, event => this.recordActivity(event.detail));
+    this.listen(window, TASK_EVENTS.open, event => this.open(event.detail));
+    this.listen(window, 'focus', () => this.checkReset());
+    this.listen(document, 'visibilitychange', () => { if (document.visibilityState === 'visible') this.checkReset(); });
+    this.listen(window, 'storage', event => {
+      if (this.options.demo || event.key !== this.storageKey || !event.newValue) return;
+      try { this.engine.state = this.engine.restore(JSON.parse(event.newValue)); this.engine.rollover(); this.render(); }
+      catch { /* Ignore unrelated or incomplete storage writes. */ }
+    });
+  }
+
+  openDetails(scope, id) {
+    if (this.checkReset()) return;
+    const instance = scope === 'daily' ? this.engine.state.daily.find(task => task.id === id) : null;
+    this.dialogTask = { scope, id };
+    if (!this.refreshDialog()) return;
+    const dialog = this.query('.ttm-dialog');
+    if (this.dialogCloseTimer) { clearTimeout(this.dialogCloseTimer); this.timers.delete(this.dialogCloseTimer); }
+    if (!dialog.open) dialog.showModal();
+    requestAnimationFrame(() => { if (!this.destroyed && this.dialogTask) dialog.classList.add('is-visible'); });
+  }
+  refreshDialog() {
+    if (!this.dialogTask) return false;
+    const { scope, id } = this.dialogTask;
+    const instance = scope === 'daily' ? this.engine.state.daily.find(t => t.id === id) : null;
+    const task = scope === 'novice' ? NOVICE_TASKS.find(t => t.id === id) : instance && this.engine.template(instance);
+    if (!task) { this.closeDetails(); return false; }
+    const state = this.engine.state.novice[id];
+    this.query('.ttm-dialog-kind').textContent = scope === 'novice' ? '新手任務' : '每日任務';
+    this.query('.ttm-dialog-title').textContent = instance?.legacyClaim ? '今日已完成的任務' : task.title;
+    this.query('.ttm-description').textContent = instance?.legacyClaim ? '這項今日任務已完成並領獎，完成紀錄已保留。' : task.description;
+    this.query('.ttm-location').textContent = task.location;
+    this.query('.ttm-dialog-progress').textContent = scope === 'daily' ? `任務進度 ${instance.current}／${instance.target}${Number.isFinite(instance.claimedAt) ? '・已領取' : ''}` : Number.isFinite(state?.claimedAt) ? '已完成並領獎' : state ? '已達成，於花苞旁領獎' : '尚未完成';
+    this.query('.ttm-dialog-reward').textContent = scope === 'daily' ? '完成獎勵 🎟 抽獎券 1 張' : `獎勵 ✦ 成長點數 ${this.engine.rewards.novice}`;
+    return true;
+  }
+  closeDetails(immediate = false) {
+    const dialog = this.query('.ttm-dialog');
+    if (!dialog?.open) return;
+    this.dialogTask = null;
+    dialog.classList.remove('is-visible');
+    if (this.dialogCloseTimer) { clearTimeout(this.dialogCloseTimer); this.timers.delete(this.dialogCloseTimer); }
+    if (immediate) dialog.close();
+    else this.dialogCloseTimer = this.later(() => dialog.close(), 250);
+  }
+
+  floatReward(anchor, reward) {
+    const r = anchor.getBoundingClientRect(), shell = this.query('.ttm-shell').getBoundingClientRect();
+    const float = document.createElement('span');
+    float.className = 'ttm-reward-float';
+    float.textContent = reward.currency === 'raffle-ticket' ? '🎟 抽獎券 +1' : `✦ 成長點數 +${reward.amount}`;
+    float.style.left = Math.max(8, Math.min(r.left - shell.left, shell.width - 180)) + 'px';
+    float.style.top = Math.max(10, r.top - shell.top - 4) + 'px';
+    this.query('.ttm-floats').append(float);
+    this.later(() => float.remove(), 1400);
+    this.query('.ttm-sr').textContent = reward.currency === 'raffle-ticket' ? '已獲得一張抽獎券。' : `已獲得 ${reward.amount} 成長點數。`;
+  }
+  claimNovice(id, anchor) {
+    if (this.checkReset()) return;
+    const reward = this.engine.claimNovice(id);
+    if (!reward) return;
+    this.floatReward(anchor, reward);
+    this.renderNewbie(id);
+    this.emitChanged();
+    const followup = this.query(`[data-open-novice="${id}"]`) || this.query('[data-tab="newbie"]');
+    followup.focus({ preventScroll: true });
+  }
+  claimDaily(id, anchor) {
+    if (this.checkReset()) return;
+    const reward = this.engine.claimDaily(id);
+    if (!reward) return;
+    this.floatReward(anchor, reward);
+    this.renderDaily();
+    this.renderRaffle();
+    this.updateTabState();
+    this.query(`[data-daily-icon="${id}"]`).focus({ preventScroll: true });
+    this.emitChanged();
+  }
+
+  recordActivity(event) {
+    this.checkReset();
+    const result = this.engine.recordActivity(event);
+    if (result.accepted && result.changed) { this.render(); this.scheduleReset(); this.emitChanged(); }
+    return result;
+  }
+  emitChanged() { this.emit(TASK_EVENTS.change, { dayKey: this.engine.state.dayKey, noviceCompleted: Object.keys(this.engine.state.novice).length, noviceClaimed: Object.values(this.engine.state.novice).filter(t => Number.isFinite(t.claimedAt)).length, dailyIds: this.engine.state.daily.map(t => t.id) }); }
+  checkReset() {
+    const previousRewards = this.engine.state.rewards.length;
+    if (!this.engine.rollover()) return false;
+    this.closeDetails(true);
+    this.render();
+    this.scheduleReset();
+    if (this.engine.state.rewards.length > previousRewards) this.toast('昨天達成的每日任務已折成抽獎券，今天也照自己的步調來。');
+    this.emitChanged();
+    return true;
+  }
+  scheduleReset() {
+    clearTimeout(this.resetTimer);
+    this.resetTimer = setTimeout(() => this.checkReset(), Math.max(100, nextResetAt(Date.now()) - Date.now() + 100));
+  }
+  toast(text) {
+    const toast = this.query('.ttm-toast'); toast.textContent = text; toast.hidden = false;
+    this.later(() => { toast.hidden = true; }, 4500);
+  }
+  open(request = {}) {
+    const requestedView = ['daily','newbie','raffle'].includes(request?.view) ? request.view : null;
+    this.closeDetails(true);
+    this.root.hidden = false;
+    this.checkReset();
+    this.viewOriginalRoute = requestedView === 'newbie';
+    this.activeTab = requestedView || (this.engine.allNoviceClaimed() ? 'daily' : 'newbie');
+    this.render();
+    this.query(`[data-tab="${this.activeTab}"]`).focus({ preventScroll: true });
+  }
+  close() {
+    this.closeDetails(true);
+    this.root.hidden = true;
+    this.emit(TASK_EVENTS.close, {});
+    this.options.onClose?.();
+  }
+  getState() { return this.engine.snapshot(); }
+  grantTicket(source, sourceId) {
+    const ticket = this.engine.grantTicket(source, sourceId);
+    if (ticket) { this.renderRaffle(); this.updateTabState(); this.emit('teacher-tasks:ticket-granted', ticket); }
+    return ticket;
+  }
+  drawTicket(source) {
+    const result = this.engine.drawTicket(source);
+    if (!result) return null;
+    const tier = result.tier === 'epic' ? '稀有主題物' : result.tier === 'rare' ? '精緻收藏品' : '小島日常小物';
+    this.renderRaffle();
+    this.updateTabState();
+    this.toast(`抽中了「${result.item.name}」！${tier}已收進獎品欄。`);
+    this.emit('teacher-tasks:prize-drawn', result);
+    this.emitChanged();
+    return result;
+  }
+  destroy() {
+    this.destroyed = true;
+    clearTimeout(this.resetTimer);
+    this.timers.forEach(clearTimeout);
+    this.eventListeners.forEach(remove => remove());
+    this.closeDetails(true);
+    this.root.replaceChildren();
+    this.root.classList.remove('ttm-root');
+  }
+}
+
+function mountTeacherTasks(root, options = {}) {
+  if (!(root instanceof HTMLElement)) throw new TypeError('mountTeacherTasks requires a root HTMLElement.');
+  const journal = new TeacherTaskJournal(root, options);
+  return Object.freeze({
+    open: request => journal.open(request),
+    close: () => journal.close(),
+    grantTicket: (source, sourceId) => journal.grantTicket(source, sourceId),
+    recordActivity: event => journal.recordActivity(event),
+    getState: () => journal.getState(),
+    destroy: () => journal.destroy()
+  });
+}
+
+return {mountTeacherTasks,grantTicketToStorage};})();
+const {grantTicketToStorage}=window.__teacherTaskPreview;
+const CATEGORIES = [
+  { id:'care', name:'心情照顧與復原' },
+  { id:'practice', name:'任務練習與遊戲成長' },
+  { id:'teaching', name:'教學共創與資源' },
+  { id:'support', name:'同儕交流支持' }
+];
+
+// 只啟用目前可與現有專案對接的項目。主平台完成其他功能後，以 enabledFeatures 開放。
+const DEFAULT_FEATURES = ['mood','daily','novice','scenario'];
+const FEATURES = [
+  { id:'mood', category:'care', name:'心情紀錄', unit:'筆', icon:'weather', event:'mood.saved', unique:true, levels:[5,15,30,60], first:'第一筆心情', message:'願意看見感受，就是照顧自己的開始。', reward:'天氣', kind:'island' },
+  { id:'events', category:'care', name:'事件整理', unit:'件', icon:'book', event:'event.saved', unique:true, levels:[3,10,20,30], first:'把經驗留在這裡', message:'那些走過的時刻，都值得被好好安放。', reward:'手帳', kind:'island' },
+  { id:'intention', category:'care', name:'教師初心', unit:'次', icon:'sprout', event:'intention.saved', first:'記得最初的心情', message:'把最初的心意留下，陪伴往後的自己。', reward:'初心', kind:'avatar' },
+  { id:'garden', category:'care', name:'成長花園', unit:'次', icon:'flower', event:'garden.flower-created', first:'第一朵復原花', message:'照自己的步調，讓成長慢慢開花。', reward:'花園', kind:'island' },
+  { id:'memory', category:'care', name:'回憶收藏與星空樹洞', unit:'次', icon:'star', event:'memory.saved', first:'收藏一份溫暖', message:'把支持與鼓勵收好，需要時再回來看看。', reward:'星光', kind:'island' },
+  { id:'selfcare', category:'care', name:'自我照顧', unit:'次', icon:'leaf', event:'selfcare.completed', first:'把時間留給自己', message:'願意照顧自己，也是一件值得紀念的事。', reward:'休息', kind:'avatar' },
+  { id:'micro', category:'care', name:'微小成就', unit:'次', icon:'star', event:'achievement.saved', first:'看見一點微光', message:'今天做得不錯的小事，也是實實在在的努力。', reward:'微光', kind:'island' },
+  { id:'login', category:'practice', name:'小島足跡', unit:'天', icon:'home', levels:[7,30,60,100], first:'初次來到這裡', message:'謝謝你願意回來，為自己留一點時間。', reward:'小島', kind:'island' },
+  { id:'daily', category:'practice', name:'每日小步', unit:'個', icon:'checklist', levels:[5,15,30,60], first:'完成第一件小事', message:'一件件完成的小事，都在陪你慢慢往前。', reward:'小步', kind:'avatar' },
+  { id:'scenario', category:'practice', name:'情境任務', unit:'個', icon:'scenario', event:'scenario.completed', unique:true, levels:[3,10,20,30], first:'勇敢試著回應', message:'每一次練習，都在替未來的自己多準備一點勇氣。', reward:'情境', kind:'island' },
+  { id:'novice', category:'practice', name:'新手任務', unit:'次', icon:'flower', first:'第一段旅程', message:'第一段路已經走過，接著可以依自己的步調探索。', reward:'啟程', kind:'island' },
+  { id:'game', category:'practice', name:'紓壓小遊戲', unit:'次', icon:'game', event:'minigame.completed', first:'休息一局也很好', message:'為自己留一小段輕鬆的時間。', reward:'遊戲', kind:'avatar' },
+  { id:'island', category:'practice', name:'小島布置', unit:'次', icon:'home', event:'island.updated', first:'我的安心角落', message:'留下一處自己喜歡的風景。', reward:'布置', kind:'island' },
+  { id:'avatar', category:'practice', name:'角色外觀', unit:'次', icon:'shirt', event:'avatar.updated', first:'今天喜歡的模樣', message:'選一個今天喜歡的樣子，陪自己出發。', reward:'造型', kind:'avatar' },
+  { id:'ideas', category:'teaching', name:'教學題材發想', unit:'個', icon:'bulb', event:'lessonidea.saved', unique:true, levels:[3,10,20,30], first:'一個點子發芽了', message:'一個小小的構想，也能長成課堂裡的新風景。', reward:'靈感', kind:'island' },
+  { id:'cocreate', category:'teaching', name:'共同發想', unit:'個', icon:'chat', event:'cocreation.published', unique:true, levels:[3,10,20,30], first:'分享第一個點子', message:'把新點子分享出去，讓教學有更多可能。', reward:'共創', kind:'avatar' },
+  { id:'resources', category:'teaching', name:'教學資源收藏', unit:'次', icon:'book', event:'resource.saved', first:'口袋裡的一份靈感', message:'為下一堂課，留下一份可用的支持。', reward:'閱讀', kind:'island' },
+  { id:'support', category:'support', name:'同儕交流支持', unit:'次', icon:'heart', event:'support.published', first:'讓支持被聽見', message:'一份願意分享的支持，也可能照亮另一個人。', reward:'陪伴', kind:'avatar' }
+];
+
+const BADGES = FEATURES.flatMap(feature => [
+  { id:`${feature.id}:first`, feature:feature.id, category:feature.category, title:feature.first, target:1, tier:0, first:true, icon:feature.icon },
+  ...(feature.levels || []).map((target,i)=>({id:`${feature.id}:${target}`,feature:feature.id,category:feature.category,title:`${feature.name}・${target}${feature.unit}`,target,tier:i+1,first:false,icon:feature.icon}))
+]);
+const FEATURE_BY_ID = Object.fromEntries(FEATURES.map(f=>[f.id,f]));
+const BADGE_BY_ID = Object.fromEntries(BADGES.map(b=>[b.id,b]));
+
+// Semantic destinations for the island host, not guessed deployment URLs.
+// The host resolves module/view to its actual panel or page in onNavigate.
+function destinationForBadge(badgeId) {
+  const badge=BADGE_BY_ID[badgeId];
+  if(!badge) return null;
+  const feature=FEATURE_BY_ID[badge.feature];
+  const taskViews={daily:'daily',novice:'newbie'};
+  const view=taskViews[feature.id] || (feature.id==='scenario'?'list':feature.id==='mood'?'create':'main');
+  return {badgeId:badge.id,feature:feature.id,module:taskViews[feature.id]?'teacher-tasks':feature.id,view,title:feature.name};
+}
+
+// 每個徽章解鎖後給一張成就抽獎券；實際獎品與機率由成長手帳抽選。
+function rewardFor(badge) {
+  return { id:`ticket:achievement:${badge.id}`, badgeId:badge.id, source:'achievement', kind:'raffle-ticket', name:'成就徽章抽獎券', amount:1 };
+}
+
+
+const STORAGE_KEY = 'teacher-badges:collection:v1';
+const loginDayAt = timestamp => new Date(timestamp + 8*3600000).toISOString().slice(0,10);
+const clone = value => structuredClone(value);
+const validId = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 300;
+
+class AchievementEngine {
+  constructor({state, enabledFeatures=DEFAULT_FEATURES, now=()=>Date.now(), save=()=>{}, onChange=()=>{}}={}) {
+    this.now=now; this.save=save; this.onChange=onChange;
+    this.enabled=new Set(enabledFeatures.filter(id=>FEATURE_BY_ID[id]));
+    this.state={version:1,records:Object.fromEntries(FEATURES.map(f=>[f.id,[]])),proofs:{},unlocks:{},inventory:{},seen:[]};
+    if(state?.version===1) {
+      for(const feature of FEATURES) {
+        const rows=Array.isArray(state.records?.[feature.id]) ? state.records[feature.id] : [];
+        for(const row of rows) this.addFact(feature.id,row?.id,row?.at);
+        const proof=this.timestamp(state.proofs?.[feature.id]);
+        if(proof) this.state.proofs[feature.id]=proof;
+      }
+      this.state.seen=Array.isArray(state.seen) ? [...new Set(state.seen.filter(validId))] : [];
+      // Reconstruct awards from validated facts, rather than trusting edited saved counters.
+      for(const badge of BADGES) {
+        const saved=state.unlocks?.[badge.id];
+        const at=this.timestamp(saved?.earnedAt);
+        if(at && this.count(badge)>=badge.target) this.grant(badge,at,saved.source==='history'?'history':'activity');
+      }
+    }
+    this.evaluate('history');
+  }
+  timestamp(value) {
+    if(value==null) return null;
+    const at=typeof value==='number' ? value : Date.parse(value);
+    return Number.isFinite(at) && at>0 && at<=this.now()+60000 ? at : null;
+  }
+  addFact(feature,id,at) {
+    const time=this.timestamp(at);
+    if(!FEATURE_BY_ID[feature] || !validId(id) || !time) return false;
+    const records=this.state.records[feature];
+    if(records.some(r=>r.id===id)) return false;
+    // Login facts use a Taipei calendar date as ID, even when loaded from storage.
+    if(feature==='login' && id!==loginDayAt(time)) return false;
+    records.push({id,at:time});
+    return true;
+  }
+  count(badge) {
+    const count=this.state.records[badge.feature].length;
+    return badge.first ? Math.min(1,count || (this.state.proofs[badge.feature]?1:0)) : count;
+  }
+  grant(badge,earnedAt,source) {
+    this.state.unlocks[badge.id]={earnedAt,source};
+    const reward=rewardFor(badge);
+    this.state.inventory[reward.id]={...reward,unlockedAt:earnedAt};
+  }
+  evaluate(source='activity') {
+    const earned=[];
+    for(const badge of BADGES) {
+      if(!this.enabled.has(badge.feature) || this.state.unlocks[badge.id] || this.count(badge)<badge.target) continue;
+      const dates=this.state.records[badge.feature].map(r=>r.at).sort((a,b)=>a-b);
+      const earnedAt=badge.first ? Math.min(dates[0] || Infinity,this.state.proofs[badge.feature] || Infinity) : dates[badge.target-1];
+      this.grant(badge,earnedAt,source); earned.push(badge.id);
+    }
+    return earned;
+  }
+  commit(source='activity') {
+    const earned=this.evaluate(source);
+    const snapshot=this.getState(); this.save(snapshot); this.onChange({state:snapshot,earned,source});
+    return {accepted:true,earned};
+  }
+  recordActivity(event, {commit=true}={}) {
+    const feature=FEATURES.find(f=>f.event===event?.type);
+    if(!feature || !validId(event?.id)) return {accepted:false,reason:'invalid-event'};
+    if(event.isNew===false || event.action==='updated' || event.action==='reply') return {accepted:false,reason:'not-new'};
+    if(this.state.seen.includes(event.id)) return {accepted:false,reason:'duplicate-event'};
+    const at=this.timestamp(event.occurredAt ?? this.now());
+    if(!at) return {accepted:false,reason:'invalid-time'};
+    // Cumulative content and scenario metrics require stable entity IDs to avoid
+    // counting edits or repeated attempts at the same scenario as new progress.
+    if(feature.unique && !validId(event.entityId)) return {accepted:false,reason:'missing-entity-id'};
+    const added=this.addFact(feature.id,event.entityId || event.id,at);
+    this.state.seen.push(event.id);
+    if(commit) return {...this.commit(),changed:added};
+    return {accepted:true,changed:added};
+  }
+  recordLogin({occurredAt=this.now(),verified=false}={}, {commit=true}={}) {
+    const at=this.timestamp(occurredAt);
+    if(!verified || !at) return {accepted:false,reason:'unverified-login'};
+    const added=this.addFact('login',loginDayAt(at),at);
+    if(!added) return {accepted:false,reason:'already-counted-day'};
+    return commit ? this.commit() : {accepted:true};
+  }
+  recordDailyCompletion(detail,{commit=true}={}) {
+    if(detail?.scope!=='daily') return {accepted:false,reason:'not-daily'};
+    const id=validId(detail.taskId) ? `daily:${detail.taskId}` : detail.id;
+    const added=this.addFact('daily',id,detail.completedAt);
+    // The deployed scenario module stores the stable question ID in its
+    // completion ledger. Count that case once, independently of task rewards.
+    const scenarioAdded=detail.kind==='scenario' && validId(detail.questionId)
+      ? this.addFact('scenario',detail.questionId,detail.completedAt) : false;
+    if(!added && !scenarioAdded) return {accepted:false,reason:'invalid-or-duplicate-completion'};
+    return commit ? this.commit() : {accepted:true};
+  }
+  importHistory({activities=[],logins=[],dailyCompletions=[],firstCompletions=[]}={}, {source='history'}={}) {
+    for(const event of activities) this.recordActivity(event,{commit:false});
+    for(const login of logins) this.recordLogin(login,{commit:false});
+    for(const detail of dailyCompletions) this.recordDailyCompletion(detail,{commit:false});
+    for(const proof of firstCompletions) {
+      const at=this.timestamp(proof?.completedAt);
+      if(FEATURE_BY_ID[proof?.feature] && at) this.state.proofs[proof.feature]=Math.min(this.state.proofs[proof.feature] || Infinity,at);
+    }
+    return this.commit(source);
+  }
+  setEnabledFeatures(ids) {
+    this.enabled=new Set(ids.filter(id=>FEATURE_BY_ID[id]));
+    return this.commit('history');
+  }
+  mergeState(state,{commit=true}={}) {
+    if(state?.version!==1) return {accepted:false};
+    for(const feature of FEATURES) {
+      for(const row of Array.isArray(state.records?.[feature.id])?state.records[feature.id]:[]) this.addFact(feature.id,row?.id,row?.at);
+      const at=this.timestamp(state.proofs?.[feature.id]);
+      if(at) this.state.proofs[feature.id]=Math.min(at,this.state.proofs[feature.id] || Infinity);
+    }
+    this.state.seen=[...new Set([...this.state.seen,...(Array.isArray(state.seen)?state.seen.filter(validId):[])])];
+    for(const badge of BADGES) {
+      const saved=state.unlocks?.[badge.id], at=this.timestamp(saved?.earnedAt);
+      if(at && !this.state.unlocks[badge.id] && this.count(badge)>=badge.target) this.grant(badge,at,saved.source==='history'?'history':'activity');
+    }
+    return commit ? this.commit('history') : {accepted:true};
+  }
+  getState() { return clone(this.state); }
+  getVisibleBadges() { return BADGES.filter(b=>this.enabled.has(b.feature)).map(b=>({...b,count:this.count(b),earned:this.state.unlocks[b.id] || null,reward:rewardFor(b)})); }
+}
+
+// Only import verifiable records. Novice proofs unlock a first badge without inventing
+// a cumulative content count whose record ID was never saved by the task module.
+function historyFromTasks(state) {
+  if(state?.version!==1) return {};
+  const dailyCompletions=[...(Array.isArray(state.completedDaily)?state.completedDaily:[]),...(Array.isArray(state.rewards)?state.rewards:[])].filter(r=>r?.scope==='daily');
+  for(const task of Array.isArray(state.daily)?state.daily:[]) {
+    if(Number.isFinite(task.current) && task.current>=task.target && Number.isFinite(task.completedAt)) dailyCompletions.push({scope:'daily',taskId:task.id,completedAt:task.completedAt});
+  }
+  const firstCompletions=[];
+  for(const [key,feature] of [['weather','mood'],['intention','intention'],['inspiration','resources'],['scenario','scenario']]) {
+    const item=state.novice?.[key]; if(Number.isFinite(item?.completedAt)) firstCompletions.push({feature,completedAt:item.completedAt});
+  }
+  const novice=['arrival','weather','intention','scenario','adventure','inspiration'].map(id=>state.novice?.[id]?.completedAt);
+  if(novice.every(at=>Number.isFinite(at))) firstCompletions.push({feature:'novice',completedAt:Math.max(...novice)});
+  return {dailyCompletions,firstCompletions};
+}
+
+// Standalone practice contributes scenario facts, never daily completion facts.
+function historyFromScenarios(state) {
+  if(state?.version!==1) return {};
+  return {activities:(Array.isArray(state.completed)?state.completed:[]).filter(row=>validId(row?.questionId)).map(row=>({id:`scenario-practice:${row.questionId}`,entityId:row.questionId,type:'scenario.completed',occurredAt:row.completedAt}))};
+}
+
+const paths={
+  weather:'<path d="M16 3v2m5 3-2 1M8 4l1 2M3 9l2 1"/><path d="M13 12a4 4 0 1 1 6 3" fill="#f5dfa0"/><path d="M8 20a4 4 0 1 1 1-7 5 5 0 0 1 9 3 3 3 0 0 1-1 4Z" fill="var(--ab-white, #fffffb)"/>',
+  sprout:'<path d="M12 22V9M12 15C3 16 3 6 3 6s10-1 9 9M12 10c9 1 9-9 9-9s-9-1-9 9" fill="#adc296"/>',
+  book:'<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1m0-15c3-2 6-2 9-1v15c-3-1-6-1-9 1Z" fill="#f6f0d7"/><path d="M6 8h3m-3 4h3m6-4h3m-3 4h3"/>',
+  bulb:'<path d="M9 18h6m-5 3h4M8.5 14.5a6 6 0 1 1 7 0c-.8.7-1.5 1.5-1.5 3.5h-4c0-2-.7-2.8-1.5-3.5Z" fill="#f4dfaa"/><path d="M12 14v-4m-2-1 2 2 2-2"/>',
+  chat:'<path d="M4 3h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-6 4v-5a2 2 0 0 1-2-2V5a2 2 0 0 1 3-2Z" fill="#f0ecd9"/><path d="M6 8h11M6 13h7"/>',
+  scenario:'<path d="M3 3h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#edf1e7"/><path d="M19 9h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2v2l-4-2h-5a2 2 0 0 1-2-2v-2"/><path d="m6 8 2 2 4-4"/>',
+  home:'<path d="m2 11 10-9 10 9M5 9v13h14V9" fill="#e3ecd7"/><path d="M10 22v-8h5v8M7 5V2h3"/>',
+  checklist:'<rect x="4" y="4" width="16" height="18" rx="2" fill="var(--ab-white, #fffffb)"/><path d="M9 2h6v4H9ZM7 12l2 2 3-4m2 3h3M7 18h10"/>',
+  star:'<path d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1Z" fill="#f3df9f"/>',
+  flower:'<path d="M12 23v-8m0 5c-6 1-7-4-7-4s7-1 7 4" fill="#a8bd90"/><path d="M12 5c-4-8-10-1-5 3-8 1-5 9 1 6-1 8 8 8 8 0 7 3 9-5 2-7 4-7-4-11-6-2Z" fill="#e4bba5"/><circle cx="12" cy="10" r="2.5" fill="#d4b67d"/>',
+  game:'<path d="M7 7h10c3 0 5 11 2 12-2 1-4-3-4-3H9s-2 4-4 3C2 18 4 7 7 7Z" fill="#e4ecd7"/><path d="M8 10v5m-2.5-2.5h5m5-1h.01m2 2h.01"/>',
+  shirt:'<path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c-1 3-7 3-8 0Z" fill="#e8d9c8"/>',
+  leaf:'<path d="M20 3C9 2 3 7 5 14s14 8 15-11Z" fill="#adc296"/><path d="M4 21c2-5 5-8 11-12"/>',
+  heart:'<path d="M12 21 3 12C-4 3 7-2 12 6c5-8 16-3 9 6Z" fill="#e7c4b2"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  ticket:'<path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V6Z" fill="#f4ead4"/><path d="M12 7v2m0 2v2m0 2v2"/>',
+  check:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7 12 3 3 7-7" stroke="var(--ab-white, #fffffb)" stroke-width="2"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>'
+};
+function icon(name,cls='') { return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.sprout}</svg>`; }
+const leaf=(x,y,angle)=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="9" transform="rotate(${angle} ${x} ${y})" fill="#a8bd90" stroke="#7b946d" stroke-width="1"/>`;
+const flower=(x,y)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(angle=>`<ellipse cx="0" cy="-4" rx="3.5" ry="5.5" transform="rotate(${angle})" fill="#e4bba5" stroke="#c8a189" stroke-width=".6"/>`).join('')}<circle r="2.5" fill="#c6ae71"/></g>`;
+function emblem(badge,cls='') {
+  const tier=badge.tier;
+  const branches=tier>=2 ? `<path d="M58 108C25 101 19 81 24 57M70 108c33-7 39-27 34-51"/>${[[29,81,-35],[38,96,-45],[25,66,-25],[99,81,35],[90,96,45],[103,66,25]].map(a=>leaf(...a)).join('')}` : leaf(46,99,-40)+leaf(82,99,40);
+  return `<svg class="ab-emblem ${cls}" viewBox="0 0 128 128" fill="none" stroke="#91a67b" stroke-width="1.8" aria-hidden="true"><circle cx="64" cy="64" r="57" fill="#f9faf3"/>${tier>=2?'<circle cx="64" cy="64" r="52"/>':''}<g stroke-linecap="round">${branches}</g>${tier===3?'<path d="M22 57c-10-11-4-16 0-20 7 5 10 13 0 20ZM106 57c10-11 4-16 0-20-7 5-10 13 0 20Z" fill="#e4bba5" stroke="#c8a189"/>':''}${tier>=4?flower(24,49)+flower(104,49)+flower(42,94)+flower(86,94):''}<svg x="38" y="30" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="var(--ab-green, #58765b)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${paths[badge.icon] || paths.sprout}</svg>${tier===0?'<path d="M64 99V82m0 8c-12 0-12-9-12-9s12-1 12 9m0-4c12 0 12-9 12-9s-12-1-12 9" fill="#a8bd90" stroke="#7b946d"/>':''}</svg>`;
+}
+// One shared ticket illustration for every achievement reward, including offline previews.
+function ticketArt() {
+  return `<svg class="ab-reward-ticket" viewBox="0 0 180 108" role="img" aria-label="成就抽獎券"><path d="M14 12h152a8 8 0 0 1 8 8v22a12 12 0 0 0 0 24v22a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V66a12 12 0 0 0 0-24V20a8 8 0 0 1 8-8Z" fill="#f4e6c5" stroke="#b69b68" stroke-width="2"/><path d="M133 20v68" stroke="#b69b68" stroke-width="2" stroke-dasharray="4 5"/><rect x="22" y="24" width="98" height="60" rx="8" fill="#fffaf0" stroke="#d8c39a"/><path d="m72 31 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#8eaa83" stroke="#59745b" stroke-width="1.5"/><text x="71" y="77" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#59745b">抽獎券</text><path d="M147 34v40m6-40v40m6-40v40" stroke="#b69b68" stroke-width="2"/></svg>`;
+}
+function decoration(reward,cls='') {
+  const avatar=reward.kind==='avatar';
+  return `<svg class="ab-decoration ${cls}" viewBox="0 0 128 128" fill="none" stroke="#81976e" stroke-width="2" aria-hidden="true">${avatar?'<path d="m44 76-9 42 24-13 11 16 10-43" fill="#d5dfbd"/><circle cx="64" cy="55" r="37" fill="#f4efd6"/><circle cx="64" cy="55" r="31"/>':'<ellipse cx="64" cy="115" rx="24" ry="5" fill="#dce4ce"/><path d="M60 66h8v47h-8Z" fill="#c8d5af"/><path d="M17 65 31 14h66l14 51Z" fill="#fbf4d4"/><path d="m25 78-7 8m86-8 7 8" stroke="#e7d58b"/>'}<svg x="44" y="31" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--ab-green, #58765b)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${paths[reward.icon] || paths.sprout}</svg></svg>`;
+}
+
+
+const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const formatDate=timestamp=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(timestamp).replaceAll('/','.');
+let instance=0;
+
+class TeacherAchievements {
+  constructor(root,options) {
+    this.root=root; this.options=options; this.prefix=`teacher-badges-${++instance}`;
+    this.storageKey=options.storageKey || STORAGE_KEY; this.taskStorageKey=options.taskStorageKey || 'teacher-tasks:journal:v1';this.scenarioStorageKey=options.scenarioStorageKey || 'teacher-tasks:scenarios:v1';
+    this.category=options.category || 'care'; this.listeners=[]; this.toastIds=[]; this.dialogId=null; this.destroyed=false;
+    this.navigating=false; this.navigationMessage='';
+    this.root.classList.add('ab-root'); this.storage=null; let saved=null;
+    if(!options.demo) {
+      try { this.storage=options.storage || window.localStorage; saved=JSON.parse(this.storage.getItem(this.storageKey) || 'null'); }
+      catch { this.storage=null; this.storageFailed=true; }
+    }
+    this.engine=new AchievementEngine({
+      state:options.initialState || saved,enabledFeatures:options.enabledFeatures || DEFAULT_FEATURES,
+      save:state=>{if(this.storage) {try {this.storage.setItem(this.storageKey,JSON.stringify(state));}catch {this.storageFailed=true;this.storage=null;}}},
+      onChange:change=>this.changed(change)
+    });
+    this.renderShell(); this.bind(); this.render();
+    if(!options.demo && options.importTaskHistory!==false) this.syncTaskHistory();
+    if(options.history) this.engine.importHistory(options.history);
+    // A visit to this page is not treated as a login. Only the verified host session can
+    // enable automatic midnight/focus login recording, or call recordLogin directly.
+    if(options.authenticated===true) this.setAuthenticated(true);
+  }
+  query(selector) {return this.root.querySelector(selector);}
+  listen(target,name,callback) {target.addEventListener(name,callback);this.listeners.push(()=>target.removeEventListener(name,callback));}
+  emit(name,detail) {this.root.dispatchEvent(new CustomEvent(name,{detail:{module:'teacher-badges',...detail},bubbles:true,composed:true}));}
+  renderShell() {
+    const p=this.prefix;
+    this.root.innerHTML=`<section class="ab-shell" aria-label="成就收藏冊">
+      <header class="ab-header"><div class="ab-heading"><span class="ab-header-mark">${icon('star')}</span><div><p class="ab-brand">師在不容易</p><h1 class="ab-title">成就收藏冊</h1></div></div><div class="ab-header-actions"><button class="ab-close" type="button" data-action="close" aria-label="收好成就收藏冊">${icon('close')}</button></div></header>
+      <div class="ab-toolbar"><div class="ab-tabs" role="tablist" aria-label="徽章分類"></div></div>
+      <main class="ab-ground" id="${p}-panel" role="tabpanel"><p class="ab-storage-note" hidden>目前無法在此瀏覽器保存進度，離開前請確認平台同步。</p><p class="ab-total" aria-live="polite"></p><p class="ab-context"></p><div class="ab-sections"></div><p class="ab-footer">${icon('leaf')}<span>照自己的步調，慢慢收藏。</span></p></main>
+    </section>
+    <dialog class="ab-dialog" aria-labelledby="${p}-detail-title"><div class="ab-paper"></div></dialog>
+    <aside class="ab-toast" aria-label="新獲得的徽章" hidden></aside><p class="ab-sr ab-announcement" role="status" aria-live="polite"></p>`;
+  }
+  card(badge) {
+    const feature=FEATURE_BY_ID[badge.feature];
+    const status=badge.earned ? `${icon('check')}<span>已獲得</span>` : `<span>${Math.min(badge.count,badge.target)} / ${badge.target} ${badge.first?'次':feature.unit}</span>`;
+    const spoken=badge.earned?'已獲得':`進度 ${Math.min(badge.count,badge.target)}，目標 ${badge.target}${badge.first?'次':feature.unit}`;
+    return `<button type="button" class="ab-card ${badge.first?'ab-first-card ':''}${badge.earned?'ab-earned':''}" data-badge="${badge.id}" aria-label="${escapeHTML(badge.title)}，${spoken}，查看詳情" aria-haspopup="dialog" aria-expanded="${this.dialogId===badge.id}">${emblem(badge)}<span class="ab-card-copy"><span class="ab-card-name">${escapeHTML(badge.title)}</span><span class="ab-card-status">${status}</span></span></button>`;
+  }
+  render() {
+    const focused=document.activeElement?.dataset?.badge;
+    const visible=this.engine.getVisibleBadges();
+    const categories=CATEGORIES.filter(c=>visible.some(b=>b.category===c.id));
+    if(!categories.some(c=>c.id===this.category)) this.category=categories[0]?.id || '';
+    const tabs=this.query('.ab-tabs');
+    const focusedTab=document.activeElement?.dataset?.category;
+    tabs.innerHTML=categories.map(c=>`<button type="button" class="ab-tab" role="tab" id="${this.prefix}-tab-${c.id}" data-category="${c.id}" aria-selected="${c.id===this.category}" aria-controls="${this.prefix}-panel" tabindex="${c.id===this.category?0:-1}">${c.name}</button>`).join('');
+    const panel=this.query('.ab-ground');
+    if(this.category) panel.setAttribute('aria-labelledby',`${this.prefix}-tab-${this.category}`);
+    else panel.removeAttribute('aria-labelledby');
+    if(focusedTab) this.query(`[data-category="${focusedTab}"]`)?.focus({preventScroll:true});
+    const badges=visible.filter(b=>b.category===this.category);
+    const first=badges.filter(b=>b.first), cumulative=badges.filter(b=>!b.first);
+    const firstComplete=first.length>0 && first.every(b=>b.earned);
+    const sections=[{id:'first',name:'首次紀念',badges:first},{id:'growth',name:'累積成長',badges:cumulative}];
+    if(firstComplete) sections.reverse();
+    this.query('.ab-sections').innerHTML=badges.length?sections.filter(s=>s.badges.length).map(s=>`<section class="ab-section" data-section="${s.id}" aria-labelledby="${this.prefix}-${s.id}"><h2 class="ab-section-title" id="${this.prefix}-${s.id}">${s.name}</h2><div class="ab-grid ${s.id==='first'?'ab-first-grid':''}">${s.badges.map(b=>this.card(b)).join('')}</div></section>`).join(''):'<p class="ab-empty">收藏冊準備好了。新的成長足跡，會在功能開放後加入這裡。</p>';
+    const featureIds=[...new Set(badges.map(b=>b.feature))];
+    const counts=featureIds.filter(id=>FEATURE_BY_ID[id].levels).map(id=>{
+      const feature=FEATURE_BY_ID[id];
+      return `${feature.name}累積 ${this.engine.state.records[id].length} ${feature.unit}${id==='login'?'・不必連續':''}`;
+    });
+    this.query('.ab-context').textContent=counts.join('　／　') || '每一小步，都值得被看見。';
+    this.query('.ab-total').textContent=`本類已收藏 ${badges.filter(b=>b.earned).length} 枚`;
+    this.query('.ab-storage-note').hidden=!this.storageFailed;
+    if(this.dialogId) this.renderDetails();
+    if(focused && !this.query('.ab-dialog').open) this.query(`[data-badge="${focused}"]`)?.focus({preventScroll:true});
+  }
+  renderDetails() {
+    const badge=this.engine.getVisibleBadges().find(b=>b.id===this.dialogId);
+    if(!badge) {this.closeDetails();return;}
+    const feature=FEATURE_BY_ID[badge.feature], reward=badge.reward;
+    const condition=badge.first ? (badge.feature==='novice'?'完成全部 6 項新手任務':badge.feature==='scenario'?'首次完成情境任務並閱讀回饋':`首次完成${feature.name}`) : badge.feature==='login'?`累積登入 ${badge.target} 天，不必連續` : badge.feature==='daily'?`累積完成 ${badge.target} 個每日任務，達標就計入` : badge.feature==='scenario'?`完成 ${badge.target} 個不同的情境任務並閱讀回饋` : badge.feature==='cocreate'?`成功發布 ${badge.target} 個新點子` : `累積儲存 ${badge.target} ${feature.unit}新${feature.name}`;
+    const closeWasFocused=this.query('[data-action="close-dialog"]')===document.activeElement;
+    this.query('.ab-paper').innerHTML=`<div class="ab-detail-head"><div><p class="ab-eyebrow">${badge.first?'首次紀念徽章':'累積成長徽章'}</p><h2 class="ab-detail-title" id="${this.prefix}-detail-title">${escapeHTML(badge.title)}</h2></div><button class="ab-close" type="button" data-action="close-dialog" aria-label="關閉徽章詳情">${icon('close')}</button></div>
+      <div class="ab-detail-art ${badge.earned?'':'ab-unearned'}">${emblem(badge)}</div><p class="ab-message">${feature.message}</p>
+      <section class="ab-detail-section"><h3>解鎖條件</h3><button type="button" class="ab-condition-link" data-action="navigate-task" aria-label="${escapeHTML(condition)}，前往${escapeHTML(feature.name)}" aria-busy="${this.navigating}" ${this.navigating?'disabled':''}>${escapeHTML(this.navigating?`正在前往${feature.name}…`:condition)}</button><p class="ab-navigation-message" role="status" ${this.navigationMessage?'':'hidden'}>${escapeHTML(this.navigationMessage)}</p></section>
+      <section class="ab-detail-section ab-detail-progress">${badge.earned?`<span class="ab-card-status">${icon('check')}已獲得</span><time class="ab-date" datetime="${new Date(badge.earned.earnedAt).toISOString()}">獲得日期 ${formatDate(badge.earned.earnedAt)}</time>`:`<span>目前進度 ${Math.min(badge.count,badge.target)} / ${badge.target} ${badge.first?'次':feature.unit}</span>`}</section>
+      <section class="ab-detail-section"><h3>成就獎勵</h3><div class="ab-ticket-reward">${ticketArt()}<div><strong>${escapeHTML(reward.name)} × 1</strong><p>小島日常小物 60%・精緻收藏品 30%・稀有主題物 10%</p></div></div></section>
+      <p class="ab-inventory-status">每枚徽章限領一張成就抽獎券，可至成長手帳的「獎品抽選」查看券數並抽獎。</p>`;
+    if(closeWasFocused) this.query('[data-action="close-dialog"]')?.focus({preventScroll:true});
+  }
+  openDetails(id) {
+    const badge=this.engine.getVisibleBadges().find(b=>b.id===id); if(!badge) return;
+    this.dialogId=id; this.navigationMessage=''; this.renderDetails();
+    const dialog=this.query('.ab-dialog'); if(!dialog.open) dialog.showModal();
+    this.root.querySelectorAll('[data-badge]').forEach(el=>el.setAttribute('aria-expanded',String(el.dataset.badge===id)));
+    this.query('[data-action="close-dialog"]')?.focus({preventScroll:true});
+  }
+  closeDetails() {const dialog=this.query('.ab-dialog');if(dialog.open)dialog.close();}
+  finishDetails() {
+    const previous=this.dialogId;this.dialogId=null;
+    this.root.querySelectorAll('[data-badge]').forEach(el=>el.setAttribute('aria-expanded','false'));
+    if(!this.root.hidden) (this.query(`[data-badge="${previous}"]`) || this.query('.ab-tab[aria-selected="true"]'))?.focus({preventScroll:true});
+  }
+  async navigateToTask() {
+    if(this.navigating || !this.dialogId) return false;
+    const destination=destinationForBadge(this.dialogId);
+    if(!destination) return false;
+    this.navigating=true;this.navigationMessage='';this.renderDetails();
+    try {
+      let result=typeof this.options.onNavigate==='function' ? await this.options.onNavigate({...destination}) : false;
+      if(this.destroyed) return false;
+      if(result!==true && result?.handled!==true) {
+        const request=new CustomEvent('teacher-badges:navigate',{detail:{module:'teacher-badges',destination:{...destination}},bubbles:true,composed:true,cancelable:true});
+        this.root.dispatchEvent(request);
+        result=request.defaultPrevented;
+      }
+      if(result!==true && result?.handled!==true) {
+        this.navigationMessage=this.options.demo?'此功能入口尚未連結；目前可先試用每日任務與新手任務的跳轉。':'目前尚未連結此功能入口，請稍後再試。';
+        return false;
+      }
+      const dialog=this.query('.ab-dialog');
+      const closed=dialog.open?new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true})):Promise.resolve();
+      this.closeDetails();this.root.hidden=true;this.dismissToast();
+      await closed;
+      if(this.destroyed) return false;
+      if(result?.scrollTarget instanceof HTMLElement && result.scrollTarget.isConnected) result.scrollTarget.scrollIntoView({block:'start',behavior:'auto'});
+      if(result?.focusTarget instanceof HTMLElement && result.focusTarget.isConnected) result.focusTarget.focus({preventScroll:true});
+      this.emit('teacher-badges:navigated',{destination:{...destination}});
+      return true;
+    } catch {
+      this.navigationMessage='目前無法開啟此功能，請稍後再試。';
+      return false;
+    } finally {
+      this.navigating=false;
+      if(!this.destroyed && this.query('.ab-dialog').open) {
+        this.renderDetails();this.query('.ab-condition-link')?.focus({preventScroll:true});
+      }
+    }
+  }
+  changed({state,earned,source}) {
+    if(this.destroyed) return;
+    this.render();
+    const ticketResults=[];
+    for(const id of earned) {
+      const badge=BADGE_BY_ID[id],reward=state.inventory[rewardFor(badge).id];
+      let ticket=null;
+      try {ticket=this.options.onEarn?.({badgeId:id,reward,source}) || null;} catch {}
+      ticketResults.push({badgeId:id,granted:!!ticket});
+      this.emit('teacher-badges:earned',{id:`badge:${id}`,badgeId:id,earnedAt:state.unlocks[id].earnedAt,reward,ticket,historical:source==='history'});
+    }
+    if(earned.length) this.notify(earned,source,ticketResults);
+    this.emit('teacher-badges:changed',{earned,source});
+  }
+  notify(ids,source,ticketResults=[]) {
+    this.toastIds=[...new Set([...this.toastIds,...ids])];
+    this.toastSource=source;clearTimeout(this.toastDelay);
+    this.toastDelay=setTimeout(()=>{
+      if(this.destroyed) return;
+      const all=this.toastIds, badge=BADGE_BY_ID[all[all.length-1]], granted=ticketResults.every(item=>item.granted);
+      if(!badge) return;
+      const title=source==='history'?`補收到 ${all.length} 枚徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`:all.length>1?`獲得 ${all.length} 枚徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`:`已獲得徽章${granted?'與抽獎券':'（抽獎券尚未同步）'}`;
+      this.query('.ab-toast').innerHTML=`<div class="ab-toast-art">${emblem(badge)}${granted?`<span class="ab-toast-ticket">${icon('ticket')}</span>`:''}</div><div class="ab-toast-copy"><p class="ab-toast-title">${title}</p><p class="ab-toast-name">${escapeHTML(badge.title)}</p></div><button type="button" class="ab-toast-detail" data-toast-badge="${badge.id}">查看詳情</button><button type="button" class="ab-toast-dismiss" data-action="dismiss-toast" aria-label="關閉獲得提示">${icon('close')}</button>`;
+      this.query('.ab-toast').hidden=false;this.query('.ab-announcement').textContent=`${title}。${badge.title}`;
+      clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>this.dismissToast(),9000);
+    },200);
+  }
+  dismissToast() {
+    const wasFocused=this.query('.ab-toast')?.contains(document.activeElement);
+    this.query('.ab-toast').hidden=true;this.toastIds=[];clearTimeout(this.toastTimer);
+    if(wasFocused && !this.root.hidden) this.query('.ab-tab[aria-selected="true"]')?.focus({preventScroll:true});
+  }
+  pull() {
+    if(!this.storage) return;
+    try {this.engine.mergeState(JSON.parse(this.storage.getItem(this.storageKey) || 'null'),{commit:false});}catch{}
+  }
+  recordActivity(event) {this.pull();return this.engine.recordActivity(event);}
+  recordDailyCompletion(detail) {this.pull();return this.engine.recordDailyCompletion(detail);}
+  recordLogin(detail) {
+    this.pull();
+    if(detail?.verified===true && this.engine.timestamp(detail.occurredAt ?? Date.now()) && !this.engine.enabled.has('login')) this.engine.setEnabledFeatures([...this.engine.enabled,'login']);
+    return this.engine.recordLogin(detail);
+  }
+  importHistory(history,options) {this.pull();return this.engine.importHistory(history,options);}
+  syncTaskHistory({source='history'}={}) {
+    if(!this.storage) return;
+    try {const state=JSON.parse(this.storage.getItem(this.taskStorageKey) || 'null');if(state)this.importHistory(historyFromTasks(state),{source});}catch{}
+    try {const state=JSON.parse(this.storage.getItem(this.scenarioStorageKey) || 'null');if(state)this.importHistory(historyFromScenarios(state),{source});}catch{}
+  }
+  setAuthenticated(authenticated) {
+    this.authenticated=authenticated===true;clearTimeout(this.loginTimer);
+    if(!this.authenticated) return;
+    this.recordLogin({verified:true});
+    const now=Date.now(),next=(Math.floor((now+8*3600000)/86400000)+1)*86400000-8*3600000;
+    this.loginTimer=setTimeout(()=>this.setAuthenticated(this.authenticated),Math.max(100,next-now+100));
+  }
+  bind() {
+    this.listen(this.query('.ab-tabs'),'keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      const tabs=[...this.root.querySelectorAll('.ab-tab')];if(!tabs.length)return;
+      event.preventDefault();
+      const index=tabs.findIndex(tab=>tab.dataset.category===this.category);
+      const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      this.category=tabs[next].dataset.category;this.render();
+      this.query(`[data-category="${this.category}"]`)?.focus();
+    });
+    this.listen(this.root,'click',event=>{
+      const button=event.target.closest('button');if(!button || !this.root.contains(button))return;
+      if(button.dataset.category) {this.category=button.dataset.category;this.render();this.query(`[data-category="${this.category}"]`)?.focus({preventScroll:true});}
+      else if(button.dataset.badge) this.openDetails(button.dataset.badge);
+      else if(button.dataset.toastBadge) {const id=button.dataset.toastBadge;this.dismissToast();this.openDetails(id);}
+      else if(button.dataset.action==='close') this.close();
+      else if(button.dataset.action==='close-dialog') this.closeDetails();
+      else if(button.dataset.action==='navigate-task') this.navigateToTask();
+      else if(button.dataset.action==='dismiss-toast') this.dismissToast();
+    });
+    const dialog=this.query('.ab-dialog');
+    this.listen(dialog,'click',event=>{const r=dialog.getBoundingClientRect();if(event.target===dialog && (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom))this.closeDetails();});
+    this.listen(dialog,'close',()=>this.finishDetails());
+    this.listen(window,'teacher-tasks:activity',event=>{if(event.detail?.demo && !this.options.demo)return;this.recordActivity(event.detail);});
+    this.listen(window,'teacher-badges:activity',event=>this.recordActivity(event.detail));
+    this.listen(window,'teacher-tasks:completed',event=>{if(event.detail?.demo && !this.options.demo)return;this.recordDailyCompletion(event.detail);});
+    this.listen(window,'teacher-tasks:reward-claimed',event=>{if(event.detail?.demo && !this.options.demo)return;this.recordDailyCompletion(event.detail);});
+    this.listen(window,'teacher-tasks:changed',event=>{if(event.detail?.demo && !this.options.demo)return;this.syncTaskHistory({source:'activity'});});
+    this.listen(window,'teacher-badges:login',event=>this.recordLogin(event.detail));
+    this.listen(window,'focus',()=>{if(this.authenticated)this.setAuthenticated(true);this.syncTaskHistory();});
+    this.listen(window,'storage',event=>{if(event.key===this.storageKey){try{this.engine.mergeState(JSON.parse(event.newValue || 'null'),{commit:false});this.render();}catch{}}else if(event.key===this.taskStorageKey || event.key===this.scenarioStorageKey)this.syncTaskHistory();});
+    this.listen(document,'visibilitychange',()=>{if(document.visibilityState==='visible' && this.authenticated)this.setAuthenticated(true);});
+    this.listen(this.query('.ab-toast'),'pointerenter',()=>clearTimeout(this.toastTimer));
+    this.listen(this.query('.ab-toast'),'focusin',()=>clearTimeout(this.toastTimer));
+  }
+  setEnabledFeatures(ids) {return this.engine.setEnabledFeatures(ids);}
+  open() {this.root.hidden=false;this.syncTaskHistory();this.render();this.query('.ab-tab[aria-selected="true"]')?.focus({preventScroll:true});}
+  close() {this.closeDetails();this.root.hidden=true;this.emit('teacher-badges:closed',{});this.options.onClose?.();}
+  getState() {return this.engine.getState();}
+  getInventory() {return structuredClone(Object.values(this.engine.state.inventory));}
+  destroy() {this.destroyed=true;this.closeDetails();this.listeners.forEach(remove=>remove());for(const timer of [this.toastDelay,this.toastTimer,this.loginTimer])clearTimeout(timer);this.root.replaceChildren();this.root.classList.remove('ab-root');}
+}
+
+function mountTeacherAchievements(root,options={}) {
+  if(!(root instanceof HTMLElement))throw new TypeError('mountTeacherAchievements requires a root HTMLElement.');
+  const collection=new TeacherAchievements(root,options);
+  return Object.freeze(Object.fromEntries(['open','close','destroy','recordActivity','recordDailyCompletion','recordLogin','importHistory','setEnabledFeatures','setAuthenticated','getState','getInventory','openDetails'].map(name=>[name,collection[name].bind(collection)])));
+}
+
+const params=new URLSearchParams(location.search || "?demo=1"),demo=params.get('demo')==='1';
+const now=Date.now(),previewEngine=new AchievementEngine({enabledFeatures:[...DEFAULT_FEATURES,'login']});
+if(demo) previewEngine.importHistory({
+  activities:[
+    ...Array.from({length:17},(_,i)=>({id:`demo-mood-${i}`,entityId:`demo-mood-${i}`,type:'mood.saved',occurredAt:now-(17-i)*86400000})),
+    ...Array.from({length:2},(_,i)=>({id:`demo-scenario-${i}`,entityId:`demo-scenario-${i}`,type:'scenario.completed',occurredAt:now-(2-i)*3600000}))
+  ],
+  logins:Array.from({length:33},(_,i)=>({verified:true,occurredAt:now-(33-i)*86400000})),
+  dailyCompletions:Array.from({length:22},(_,i)=>({scope:'daily',taskId:`demo-daily-${i}`,completedAt:now-(22-i)*3600000}))
+});
+const root=document.querySelector('#achievement-app'),rest=document.querySelector('#host-rest');
+const taskRoot=document.querySelector('#task-preview');
+let taskPreview=null;
+
+async function navigatePreviewTask(destination) {
+  if(destination.module==='scenario') return false;
+  if(false) {
+    const url=new URL('../scenario-practice/',document.baseURI);
+    if(demo)url.searchParams.set('demo','1');
+    location.assign(url.href);
+    return {handled:true};
+  }
+  // Reuse the existing task module. Other features are connected by the island
+  // host through onNavigate once their actual panels or URLs are available.
+  if(destination.module!=='teacher-tasks') return false;
+  let tasksModule=window.__teacherTaskPreview;
+  if(!tasksModule) {
+    if(!document.querySelector('[data-preview-task-style]')) {
+      await new Promise((resolve,reject)=>{
+        const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('../daily-tasks/daily-tasks.css',document.baseURI).href;link.dataset.previewTaskStyle='true';
+        link.onload=resolve;link.onerror=()=>{link.remove();reject(new Error('Task styles unavailable'));};
+        document.head.append(link);
+      });
+    }
+    tasksModule=await import('../daily-tasks/daily-tasks.js');
+  }
+  if(!taskPreview) taskPreview=tasksModule.mountTeacherTasks(taskRoot,{
+    demo,
+    previewView:demo?'daily':null,
+    onClose(){
+      taskRoot.hidden=true;document.querySelector('#task-navigation-note').hidden=true;
+      collection.open();root.scrollIntoView({block:'start',behavior:'auto'});
+    }
+  });
+  taskPreview.open({view:destination.view});
+  const note=document.querySelector('#task-navigation-note');
+  note.hidden=true;
+  return {handled:true,scrollTarget:taskRoot,focusTarget:taskRoot.querySelector('[role="tab"][aria-selected="true"]')};
+}
+const collection=mountTeacherAchievements(root,{
+  demo,initialState:demo?previewEngine.getState():undefined,
+  enabledFeatures:demo?[...DEFAULT_FEATURES,'login']:DEFAULT_FEATURES,
+  category:params.get('category') || 'care',
+  onEarn:({badgeId})=>{
+    if(demo)return null;
+    const journal=window.teacherTaskJournal || window.__teacherTaskPreview;
+    return typeof journal?.grantTicket==='function'
+      ? journal.grantTicket('achievement',badgeId)
+      : grantTicketToStorage('achievement',badgeId);
+  },
+  onNavigate:navigatePreviewTask,
+  onClose(){rest.hidden=false;document.querySelector('#reopen').focus();}
+});
+// Convert previously earned badge rewards once; the task ledger deduplicates stable badge IDs.
+if(!demo) for(const badgeId of Object.keys(collection.getState().unlocks)) grantTicketToStorage('achievement',badgeId);
+document.querySelector('#reopen').addEventListener('click',()=>{rest.hidden=true;collection.open();});
+window.teacherAchievements=collection;
+
+})();</script></body>
+</html>

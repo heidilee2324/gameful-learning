@@ -1,6 +1,6 @@
 import { CATEGORIES, FEATURES, BADGE_BY_ID, FEATURE_BY_ID, DEFAULT_FEATURES, rewardFor, destinationForBadge } from './achievements-data.js';
 import { AchievementEngine, STORAGE_KEY, historyFromTasks, historyFromScenarios } from './achievements-engine.js';
-import { emblem, icon } from './achievements-art.js';
+import { emblem, icon, ticketArt } from './achievements-art.js';
 
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const formatDate=timestamp=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(timestamp).replaceAll('/','.');
@@ -87,7 +87,7 @@ class TeacherAchievements {
       <div class="ab-detail-art ${badge.earned?'':'ab-unearned'}">${emblem(badge)}</div><p class="ab-message">${feature.message}</p>
       <section class="ab-detail-section"><h3>解鎖條件</h3><button type="button" class="ab-condition-link" data-action="navigate-task" aria-label="${escapeHTML(condition)}，前往${escapeHTML(feature.name)}" aria-busy="${this.navigating}" ${this.navigating?'disabled':''}>${escapeHTML(this.navigating?`正在前往${feature.name}…`:condition)}</button><p class="ab-navigation-message" role="status" ${this.navigationMessage?'':'hidden'}>${escapeHTML(this.navigationMessage)}</p></section>
       <section class="ab-detail-section ab-detail-progress">${badge.earned?`<span class="ab-card-status">${icon('check')}已獲得</span><time class="ab-date" datetime="${new Date(badge.earned.earnedAt).toISOString()}">獲得日期 ${formatDate(badge.earned.earnedAt)}</time>`:`<span>目前進度 ${Math.min(badge.count,badge.target)} / ${badge.target} ${badge.first?'次':feature.unit}</span>`}</section>
-      <section class="ab-detail-section"><h3>成就獎勵</h3><div class="ab-ticket-reward"><span class="ab-ticket-icon">${icon('ticket')}</span><div><strong>${escapeHTML(reward.name)} × 1</strong><p>小島日常小物 60%・精緻收藏品 30%・稀有主題物 10%</p></div></div></section>
+      <section class="ab-detail-section"><h3>成就獎勵</h3><div class="ab-ticket-reward">${ticketArt()}<div><strong>${escapeHTML(reward.name)} × 1</strong><p>小島日常小物 60%・精緻收藏品 30%・稀有主題物 10%</p></div></div></section>
       <p class="ab-inventory-status">每枚徽章限領一張成就抽獎券，可至成長手帳的「獎品抽選」查看券數並抽獎。</p>`;
     if(closeWasFocused) this.query('[data-action="close-dialog"]')?.focus({preventScroll:true});
   }

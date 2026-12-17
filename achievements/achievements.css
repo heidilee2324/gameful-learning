@@ -106,6 +106,10 @@
 .ab-root .ab-ticket-icon { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 16px; background: #f3e8cf; color: #786548; }
 .ab-root .ab-ticket-icon svg { width: 30px; height: 30px; }
 .ab-root .ab-ticket-reward strong { display: block; }
+.ab-root .ab-reward-ticket { width: 144px; height: auto; flex: none; }
+.ab-root .ab-ticket-reward > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .ab-root .ab-reward-ticket { width: 104px; } }
+@media (max-width: 360px) { .ab-root .ab-ticket-reward { flex-direction: column; } }
 .ab-root .ab-ticket-reward p { margin-top: 3px; color: var(--ab-muted); font-size: .875rem; font-weight: 400; }
 .ab-root .ab-toast-art { position: relative; }
 .ab-root .ab-toast-ticket { position: absolute; right: -7px; bottom: -3px; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ab-white); border-radius: 50%; background: #f3e8cf; color: #786548; }

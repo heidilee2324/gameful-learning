@@ -6,6 +6,7 @@
 - 範例模式：https://heidilee2324.github.io/gameful-learning/achievements/?demo=1
 - 從儲存庫根目錄執行 `node tools/serve-site.mjs`，開啟 `http://localhost:4175/gameful-learning/achievements/`。
 - 機制檢查：`node --test achievements/tests/achievements.test.mjs`。無須安裝套件或編譯。
+- 離線預覽：從根目錄執行 `node tools/build-achievements-preview.mjs`，再開啟 `成就收藏冊-離線預覽.html`。所有成就獎勵共用內嵌 SVG 抽獎券插圖，無須另行下載圖片；離線版可操作成長手帳，情境練習需使用正式網站。
 
 ## 功能與資料
 
