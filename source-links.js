@@ -28,10 +28,12 @@
     wrapper.append(link, copy, status, address);
 
     copy.addEventListener("click", async () => {
+      address.hidden = false;
+      address.focus();
+      address.select();
       try {
         await navigator.clipboard.writeText(link.href);
-        address.hidden = true;
-        status.textContent = "已複製。請貼到 Chrome、Edge 或 Safari 的網址列開啟。";
+        status.textContent = "請將連結貼到 Chrome、Edge 或 Safari 開啟。若未自動複製，可複製下方網址。";
       } catch {
         // Clipboard access may also be restricted inside an embedded preview.
         address.hidden = false;
